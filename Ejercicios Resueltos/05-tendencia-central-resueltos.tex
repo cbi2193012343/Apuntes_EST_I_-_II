@@ -1,0 +1,107 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:5}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 05-R01 FUENTE I15 NIVEL guiado
+\begin{ejercicio}\label{ej:05-R01}
+\textit{Desigualdad en el acceso a educación media superior} \cite{I15}.
+
+Cinco jóvenes registran tiempos diarios de traslado a la escuela de $10,12,14,16,18$ minutos (datos simulados).
+
+Calcule e interprete la media.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Se suman las cinco observaciones: $10+12+14+16+18=70$. El tamaño es $n=5$, por lo que $\bar x=70/5=14$ minutos. El total se repartiría en cinco partes de 14 sin cambiar su suma. La media describe estas cinco unidades; para hablar de una población mayor se necesitaría justificar su selección. Como cada valor se mide en la misma unidad, la suma y la media conservan una interpretación cuantitativa.
+\medskip
+
+% EJERCICIO 05-R02 FUENTE I04 NIVEL guiado
+\begin{ejercicio}\label{ej:05-R02}
+\textit{Crimen organizado en el Centro Histórico} \cite{I04}.
+
+Cinco residentes registran puntuaciones didácticas de percepción de inseguridad de $12,10,48,14,16$ en una escala de 0 a 100. Ordene los datos, calcule media y mediana y explique su diferencia.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La lista ordenada es $10,12,14,16,48$. Con cinco datos, la posición central es $(5+1)/2=3$: mediana 14. La suma es 100 y la media $100/5=20$. El valor 48 eleva la media, mientras la posición central permanece en 14. La media informa sobre el total por unidad; la mediana sobre el centro del orden. El valor extremo debe revisarse como posible dato real o error, sin descartarlo por su sola distancia.
+\medskip
+
+% EJERCICIO 05-R03 FUENTE I11 NIVEL guiado
+\begin{ejercicio}\label{ej:05-R03}
+\textit{Movilidad intergeneracional de egresados} \cite{I11}.
+
+Para una categoría ordenada de posición económica de origen de seis egresados, las respuestas simuladas son bajo, medio, medio, alto, medio, alto.
+
+Determine moda y categoría mediana.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Los conteos son bajo 1, medio 3 y alto 2. La moda es medio porque aparece tres veces. Ordenando las seis respuestas: bajo, medio, medio, medio, alto, alto. Las posiciones centrales 3 y 4 son ambas medio, de modo que la categoría mediana también es medio. No calculamos un promedio numérico de códigos: las distancias entre bajo, medio y alto no están establecidas.
+\medskip
+
+% EJERCICIO 05-R04 FUENTE I18 NIVEL guiado
+\begin{ejercicio}\label{ej:05-R04}
+\textit{Feminicidios en León, 2016-2020} \cite{I18}.
+
+En un ejemplo didáctico, 10 zonas tienen tasa media de 20 registros de violencia contra mujeres por cien mil mujeres y otras 30 zonas, media de 40.
+
+Calcule la media \emph{de las 40 tasas zonales}, dando el mismo peso a cada zona.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La suma de tasas zonales del primer grupo se recupera multiplicando tamaño por media: $10(20)=200$. El segundo suma $30(40)=1\,200$. La suma de tasas es 1\,400 entre 40 zonas, de modo que la media de tasas zonales es $\bar x=1\,400/40=35$ registros por cien mil mujeres. Promediar 20 y 40 daría 30, pero asignaría igual peso a grupos de tamaños distintos. Para calcular la \emph{tasa poblacional conjunta} harían falta los registros y la población de mujeres en cada zona; ponderar por número de zonas no sustituye esos denominadores.
+\medskip
+
+% EJERCICIO 05-R05 FUENTE I07 NIVEL guiado
+\begin{ejercicio}\label{ej:05-R05}
+\textit{Ingresos y programas del Bienestar} \cite{I07}.
+
+Una tabla didáctica del ingreso mensual de diez hogares rurales, en miles de pesos, tiene clases $[0,10)$, $[10,20)$, $[20,30)$ con frecuencias 2, 5 y 3.
+
+Estime la media agrupada e indique qué información falta para obtenerla exactamente.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las marcas de clase son 5, 15 y 25. Multiplicar por frecuencias da $2(5)=10$, $5(15)=75$ y $3(25)=75$. La suma aproximada es 160 y el total 10; $\bar x\approx160/10=16$ miles de pesos. Sustituimos cada observación por el punto medio de su intervalo. La media exacta requiere los valores originales o, al menos, su suma por intervalo. Conocer sólo frecuencias y límites no determina esa suma.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:05-R20}
+\textbf{Tiempo de traslado (datos simulados).} En un campus, diez estudiantes tienen media de 8 minutos; en otro, treinta tienen media de 12 minutos.
+\begin{enumerate}[label=\alph*)]
+\item Recupere la suma de minutos de cada grupo y la media de los cuarenta estudiantes.
+\item Compare con el promedio simple de 8 y 12; explique cuál contesta la pregunta sobre estudiantes.
+\item Indique qué dato adicional necesitaría para calcular la mediana conjunta.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Las sumas son $10(8)=80$ y $30(12)=360$ minutos. Para describir a los cuarenta estudiantes, la media conjunta es
+\[
+\bar x=\frac{80+360}{10+30}=11\ \text{minutos}.
+\]
+El promedio simple de medias, $(8+12)/2=10$ minutos, respondería a una pregunta sobre \emph{campus} como unidades, pues les da el mismo peso. Para obtener la mediana de estudiantes se necesitan los tiempos individuales ordenados o información equivalente; dos medias y tamaños no determinan las posiciones centrales.\medskip
+
+\begin{ejercicio}\label{ej:05-R21}
+\textbf{Ingreso mensual en miles de pesos (datos simulados).} Los diez valores ordenados son $4,5,5,6,6,7,7,8,9,43$.
+\begin{enumerate}[label=\alph*)]
+\item Calcule media y mediana, y explique su diferencia.
+\item Recalcule ambas sin el último registro, sólo como análisis de sensibilidad.
+\item Elija una medida para describir un ingreso típico y justifique qué haría con el valor 43.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} La suma es 100, de modo que la media es 10; la mediana es $(6+7)/2=6.5$. Sin 43, la suma es 57 y hay nueve registros: media $57/9\approx6.33$ y mediana 6. El valor alto arrastra la media mucho más que la mediana. Para describir el centro de estos ingresos asimétricos informaría la mediana y también la media para hacer visible el peso de la cola superior. Revisaría si 43 es un dato válido antes de cualquier exclusión; retirarlo sólo para mejorar el aspecto del resultado sería injustificado.\medskip
+
+\begin{ejercicio}\label{ej:05-R22}
+\textbf{Evolución de la matrícula (datos simulados).} Una escuela parte de 1\,000 estudiantes. La matrícula crece 20\% el primer año, cae 20\% el segundo y crece 25\% el tercero. Calcule la matrícula final y el crecimiento anual constante equivalente. Compare con el promedio aritmético de las tres tasas.
+\end{ejercicio}
+\noindent\textbf{Solución.} Los factores anuales son $1.20$, $0.80$ y $1.25$. La matrícula final resulta de encadenarlos:
+\[
+1\,000(1.20)(0.80)(1.25)=1\,200\ \text{estudiantes}.
+\]
+El factor anual constante equivalente es la media geométrica:
+\[
+G=[(1.20)(0.80)(1.25)]^{1/3}=1.20^{1/3}\approx1.06266.
+\]
+Por tanto, la tasa equivalente es $G-1\approx6.27\%$ anual. El promedio aritmético de las tasas, $(20-20+25)/3\approx8.33\%$, no reproduce el total; el descenso del segundo año actúa sobre una base ya modificada.\medskip
+
+\begin{ejercicio}\label{ej:05-R23}
+\textbf{Tramitación de expedientes (datos simulados).} Dos oficinas atienden 120 expedientes cada una. Sus ritmos son 20 y 30 expedientes por hora, respectivamente. Halle el ritmo conjunto por hora de trabajo y explique por qué no corresponde promediar los dos ritmos sin más.
+\end{ejercicio}
+\noindent\textbf{Solución.} Cada oficina procesa el mismo volumen. Sus tiempos son $120/20=6$ y $120/30=4$ horas. La tasa conjunta se obtiene con el total de expedientes y de horas:
+\[
+\frac{120+120}{6+4}=24\ \text{expedientes por hora}.
+\]
+Equivale a la media armónica $H=2/(1/20+1/30)=24$. La media aritmética, 25, asignaría igual peso a oficinas que trabajaron duraciones distintas.\medskip

@@ -1,0 +1,135 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:13}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 13-R01 FUENTE I07 NIVEL guiado
+\begin{ejercicio}\label{ej:13-R01}
+\textit{Ingresos y programas del Bienestar} \cite{I07}.
+
+Dos muestras aleatorias independientes de diez hogares rurales, beneficiarios y no beneficiarios, tienen varianzas de ingreso mensual de 36 y 9 (miles de pesos)$^2$. Bajo normalidad de ingresos en cada población, contraste igualdad bilateral a 5\% con cuantiles F 0.248386 y 4.025994.
+
+Explique por qué la asimetría habitual de ingresos haría preferible una revisión mediante Levene.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Con el orden de grupos fijado, la razón es
+\[
+F=\frac{36}{9}=4,\qquad gl_1=gl_2=9.
+\]
+Está entre los cortes 0.248386 y 4.025994. El valor p bilateral es aproximadamente $2P(F_{9,9}\ge4)=0.05100$, por lo que no se rechaza igualdad a 5\%. Esto no demuestra varianzas iguales: la razón estimada es 4 y la evidencia queda cerca del umbral. La prueba F exige normalidad; ante asimetría o extremos, Levene centrada en medianas compara distancias absolutas y suele ser más resistente.
+\medskip
+
+% EJERCICIO 13-R02 FUENTE I14 NIVEL guiado
+\begin{ejercicio}\label{ej:13-R02}
+\textit{Actitudes universitarias hacia la IA generativa} \cite{I14}.
+
+En una muestra de estudiantes de psicología, A indica semestres iniciales y B semestres avanzados. Para la respuesta ``tiene autorización docente para usar IA'', los conteos sí/no son A: 30/10 y B: 20/40.
+
+Contraste independencia a 5\% con chi cuadrada y calcule $V$ de Cramér.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Primero se identifican los totales: 40 y 60 por fila, 50 y 50 por columna, con $n=100$. Bajo independencia, las frecuencias esperadas son
+\[
+E_{A,\text{sí}}=E_{A,\text{no}}=\frac{40(50)}{100}=20,
+\qquad
+E_{B,\text{sí}}=E_{B,\text{no}}=\frac{60(50)}{100}=30.
+\]
+Todas superan 5. Ahora se suman las cuatro contribuciones:
+\[
+\chi^2=\frac{(30-20)^2}{20}+\frac{(10-20)^2}{20}
+       +\frac{(20-30)^2}{30}+\frac{(40-30)^2}{30}
+       \approx16.6667.
+\]
+Los grados de libertad son $(2-1)(2-1)=1$. El valor p es aproximadamente $0.0000446$, por lo que se rechaza independencia al 5\%. La magnitud descriptiva es
+\[
+V=\sqrt{\frac{16.6667}{100}}\approx0.4082.
+\]
+Las proporciones afirmativas son $30/40=75\%$ en A y $20/60\approx33.33\%$ en B. La asociación describe estos grupos; no establece el efecto causal de permitir el uso de IA.
+\medskip
+
+% EJERCICIO 13-R03 FUENTE I03 NIVEL guiado
+\begin{ejercicio}\label{ej:13-R03}
+\textit{Posición socioeconómica, discriminación y color de piel en México} \cite{I03}.
+
+Seis personas adultas responden antes y después una escala de experiencias de discriminación; las diferencias después menos antes son $1,2,3,4,5,6$ puntos y los pares son independientes entre personas.
+
+Resuelva las pruebas bilaterales exactas de signos y Wilcoxon bajo sus respectivos supuestos, a 5\%.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} No hay diferencias cero. En la prueba de signos, las seis son positivas; bajo mediana cero y continuidad, cada dirección tiene probabilidad 0.5. Los dos resultados igualmente extremos son todas positivas o todas negativas:
+\[
+p_{\mathrm{signos}}=2(0.5)^6=0.03125.
+\]
+Para Wilcoxon, los valores absolutos ya están ordenados y tienen rangos 1 a 6. Entonces
+\[
+W^+=1+2+3+4+5+6=21,\qquad W^-=0.
+\]
+Bajo simetría e independencia, las 64 asignaciones de signos son equiprobables; sólo dos dan separación máxima y el valor p bilateral también es 0.03125. Ambas pruebas rechazan a 5\% en este caso, pero Wilcoxon utiliza rangos y exige un supuesto de simetría adicional.
+\medskip
+
+% EJERCICIO 13-R04 FUENTE I10 NIVEL guiado
+\begin{ejercicio}\label{ej:13-R04}
+\textit{Desplazamiento interno forzado por violencia} \cite{I10}.
+
+Dos grupos independientes de hogares desplazados tienen tiempos desde la salida de A: $1,2,3$ y B: $4,5,6$ meses, como datos didácticos.
+
+Calcule Mann--Whitney bilateral exacta. Después explique qué método usaría para tres grupos independientes con tiempos ordinalizados.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Los rangos conjuntos son 1 a 6 y los de A suman $R_A=6$. Así,
+\[
+U_A=6-\frac{3(4)}2=0,\qquad U_B=3(3)-0=9.
+\]
+Bajo igualdad de distribuciones continuas hay $\binom63=20$ asignaciones equiprobables de tres rangos a A. Dos dan separación completa en una u otra dirección; el valor p bilateral exacto es $2/20=0.10$. No se rechaza a 5\%, aunque todos los valores de A sean menores. Para tres grupos independientes, Kruskal--Wallis compara rangos conjuntos; interpretarlo como diferencia de medianas exige formas comparables.
+\medskip
+
+% EJERCICIO 13-R05 FUENTE I17 NIVEL guiado
+\begin{ejercicio}\label{ej:13-R05}
+\textit{Actitudes hacia lesbianas y hombres homosexuales} \cite{I17}.
+
+Cinco estudiantes tienen rangos pareados de dos subescalas de actitudes:
+\[
+(1,2),\ (2,1),\ (3,3),\ (4,5),\ (5,4).
+\]
+
+Calcule Spearman. Después, ajuste una recta a las tres observaciones $(1,2),(2,3),(3,5)$, donde $x$ e $y$ son puntuaciones de las dos subescalas. Ninguna asociación demuestra causalidad.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las diferencias de rangos son $-1,1,0,-1,1$ y sus cuadrados suman 4. Sin empates, la correlación de Spearman es
+\[
+r_s=1-\frac{6(4)}{5(5^2-1)}=0.8.
+\]
+Indica asociación monótona positiva en los cinco pares observados, sin establecer una relación poblacional o causal. Para ajustar la recta, $\bar x=2$ y $\bar y=10/3$. Los productos centrados suman 3 y los cuadrados de $x$ suman 2. Así,
+\[
+b_1=\frac32=1.5,\qquad
+b_0=\frac{10}{3}-1.5(2)=\frac13,
+\qquad \widehat y=\frac13+1.5x.
+\]
+Cuando $x=2$, la predicción es $10/3$ y el residuo observado es $3-10/3=-1/3$. La pendiente describe una asociación dentro del rango medido.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:13-R20}
+\textbf{Información sobre un servicio (datos simulados).} En dos grupos independientes de 20 personas, A tiene 8 respuestas afirmativas y 12 negativas; B tiene 2 afirmativas y 18 negativas. Suponga que cada persona aparece una sola vez.
+\begin{enumerate}[label=\alph*)]
+\item Calcule porcentajes por grupo y frecuencias esperadas bajo independencia.
+\item Calcule $\chi^2$, sus grados de libertad y $V$ de Cramér. Use $p\approx0.0285$ para $\chi^2=4.8$ con un grado.
+\item Decida a 5\% e interprete sin atribuir causalidad.
+\item Si otra tabla del mismo tipo tuviera sólo cuatro respuestas afirmativas entre 20 personas en total, explique qué condición comprobaría antes de usar la aproximación chi cuadrada.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Los porcentajes afirmativos son $8/20=40\%$ y $2/20=10\%$. Con diez afirmativas y treinta negativas entre 40 unidades, los esperados por cada fila de tamaño 20 son
+\[
+E_{\text{sí}}=\frac{20(10)}{40}=5,\qquad
+E_{\text{no}}=\frac{20(30)}{40}=15.
+\]
+Todos alcanzan cinco. Las cuatro contribuciones suman
+\[
+\chi^2=\frac95+\frac9{15}+\frac95+\frac9{15}=4.8,
+\qquad gl=1,
+\qquad V=\sqrt{\frac{4.8}{40}}\approx0.346.
+\]
+Como $p\approx0.0285<0.05$, se rechaza independencia bajo el modelo; la asociación observada no prueba un efecto causal del grupo. Con sólo cuatro afirmativas en total, algunos esperados serían menores de cinco y habría que considerar una prueba exacta.\medskip
+
+\begin{ejercicio}\label{ej:13-R21}
+\textbf{Elección de procedimiento (datos simulados).} Se tienen: (i) dos grupos independientes de diez personas con tabla sí/no A: $3/7$, B: $1/9$; (ii) ocho personas con puntuaciones ordinales antes y después; (iii) tres grupos independientes con respuestas ordinales. Elija un procedimiento para cada caso y justifique una condición que habría que revisar.
+\end{ejercicio}
+\noindent\textbf{Solución.} En (i) hay cuatro ``sí'' entre veinte personas: los esperados afirmativos son $10(4)/20=2$ por grupo, menores que cinco. La aproximación chi cuadrada del capítulo no es apropiada; se consideraría Fisher exacta con unidades independientes. En (ii) hay pares: la prueba de signos aprovecha su dirección sin exigir distancias numéricas entre categorías. Wilcoxon sólo sería razonable si las magnitudes de las diferencias fueran interpretables y se defendiera su simetría. En (iii) Kruskal--Wallis compara rangos de tres grupos independientes; habría que revisar cómo se manejan empates y evitar presentar sin más el resultado como diferencia exclusiva de medianas.\medskip

@@ -1,0 +1,90 @@
+\Needspace{12\baselineskip}\subsection*{La pregunta estadística y los datos}\phantomsection\label{resueltos:1}
+\subsubsection*{Ejemplos breves}
+
+% EJERCICIO 01-R01 FUENTE I01 NIVEL guiado
+\begin{ejercicio}\label{ej:01-R01}
+\textit{Neurodiversidad en la educación superior} \cite{I01}.
+
+Una revisión de artículos examina investigaciones publicadas siguiendo criterios de selección y análisis. Sus unidades documentales son los estudios revisados.
+
+Una lista contiene 800 estudiantes de un territorio y periodo definidos. Se seleccionan al azar 80 y 24 cumplen la condición «recibió un ajuste educativo».
+
+Identifique población, muestra, unidad, variable y proporción observada.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La población delimitada contiene las 800 unidades de la lista; la muestra, las 80 seleccionadas. Cada unidad es un caso individual del tipo indicado. La variable binaria registra si cumple la condición. Con $n=80$ y 24 casos afirmativos, $\hat p=24/80=0.30=30\%$. El 30\% es un estadístico de la muestra. La proporción de las 800 unidades es un parámetro desconocido. La selección aleatoria permite plantear una inferencia, pero aquí sólo hemos calculado el resumen muestral.
+\medskip
+
+% EJERCICIO 01-R02 FUENTE I08 NIVEL guiado
+\begin{ejercicio}\label{ej:01-R02}
+\textit{TDAH en universitarios mexicanos} \cite{I08}.
+
+En dos periodos comparables, la proporción que cumple «superó el umbral didáctico de un cuestionario de detección» pasa de 20 de 100 a 30 de 100.
+
+Calcule el cambio en puntos porcentuales y el cambio relativo.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las proporciones son $20/100=0.20$ y $30/100=0.30$. En puntos porcentuales, la resta es $30-20=10$. Para el cambio relativo, la base es el primer porcentaje: $(30-20)/20=0.5=50\%$. La condición aumentó diez puntos porcentuales y su frecuencia relativa se multiplicó por 1.5. Un cambio relativo de 50\% no significa que haya aumentado 50 puntos. La comparación presupone la misma definición de la condición y poblaciones comparables.
+\medskip
+
+% EJERCICIO 01-R03 FUENTE I15 NIVEL guiado
+\begin{ejercicio}\label{ej:01-R03}
+\textit{Desigualdad en el acceso a educación media superior} \cite{I15}.
+
+Se invita a 120 jóvenes. Responden 90 y 36 cumplen «accedió a educación media superior». Una nota afirma que «40\% de toda la población cumple la condición».
+
+Examine la afirmación y calcule la respuesta obtenida.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Entre quienes respondieron, $36/90=0.40$. La respuesta a la invitación fue $90/120=0.75=75\%$. Dividir 36 entre 120 produciría 30\%, pero trataría tácitamente a las 30 unidades sin respuesta como negativas. La nota debe decir «40\% de las 90 unidades que respondieron». Para generalizar habría que justificar la selección inicial y estudiar las diferencias entre respondientes y no respondientes. El dato disponible no establece la proporción poblacional.
+\medskip
+
+% EJERCICIO 01-R04 FUENTE I04 NIVEL guiado
+\begin{ejercicio}\label{ej:01-R04}
+\textit{Crimen organizado en el Centro Histórico} \cite{I04}.
+
+Una encuesta sobre percepción de inseguridad reúne 2\,000 respuestas de personas disponibles. Otra selecciona al azar 200 personas de un marco completo. ¿Cuál tiene una base de selección más defendible?
+
+Distinga tamaño y sesgo.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El segundo diseño tiene una base probabilística identificable si el marco cubre la población y la selección se ejecutó correctamente. El primero puede excluir sistemáticamente unidades de acceso difícil. Un tamaño de 2\,000 hace más estable la descripción de lo observado, pero no corrige esa exclusión. Para comparar los estudios se revisan cobertura, respuesta y medición, además de sus tamaños. No puede afirmarse que el segundo tenga menor error total sin esa información, aunque su selección facilita una inferencia al marco.
+\medskip
+
+% EJERCICIO 01-R05 FUENTE I11 NIVEL guiado
+\begin{ejercicio}\label{ej:01-R05}
+\textit{Movilidad intergeneracional de egresados} \cite{I11}.
+
+Dos grupos observacionales de personas egresadas presentan distintos valores de el ingreso mensual. El grupo A tiene acceso a un recurso y B no. Redacte una conclusión descriptiva y un diseño que ayude a investigar una explicación causal.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La conclusión descriptiva es que el valor observado de la variable difiere entre los grupos con y sin acceso al recurso, dentro de la población y periodo estudiados. El acceso podría coexistir con otras características, como ubicación o recursos previos. Cuando sea viable y ético, una asignación aleatoria del acceso, con medición comparable y seguimiento de pérdidas, ayuda a evaluar su efecto. En un estudio observacional se pueden medir y ajustar factores previos, pero la explicación causal seguiría dependiendo de supuestos sobre diferencias no observadas.
+\medskip
+
+\subsubsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:01-R20}
+\textbf{Abandono de estudios (datos simulados).} Una universidad tiene 1\,200 estudiantes de primer ingreso. Un cuestionario voluntario recibe 180 respuestas y 60 personas reportan intención de abandonar. Se quiere afirmar que una beca reducirá el abandono.
+\begin{enumerate}[label=\alph*)]
+\item Defina población, unidad de análisis, variable observada y estadístico calculable.
+\item Calcule el porcentaje observado y distinga ``intención'' de abandono efectivo.
+\item Señale dos problemas para generalizarlo a los 1\,200 estudiantes.
+\item Proponga un diseño que permita evaluar el efecto de la beca y una conclusión válida con los datos actuales.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} La población delimitada son los 1\,200 estudiantes; cada estudiante es una unidad. La variable registrada es la respuesta sobre intención de abandonar y el estadístico es $\hat p=60/180=1/3\approx33.33\%$ entre quienes respondieron. La intención puede no convertirse en abandono efectivo: habría que consultar registros de permanencia en un periodo definido. La autoselección y las 1\,020 no respuestas impiden asumir representatividad. Para estudiar un efecto, se definirían elegibilidad, asignación de beca y resultado posterior; cuando sea viable, una asignación aleatoria entre elegibles permitiría comparar grupos con seguimiento de pérdidas. Por ahora sólo se describe a las 180 personas que respondieron; no se ha estimado un efecto causal.\medskip
+
+\begin{ejercicio}\label{ej:01-R21}
+\textbf{Dos sedes universitarias (datos simulados).} Cada sede invita a 200 estudiantes a responder si conoce un servicio de apoyo. En A responden 160, con 64 respuestas afirmativas; en B responden 100, con 50 afirmativas. Calcule las tasas de respuesta, los porcentajes afirmativos entre respondientes y los límites posibles entre invitadas. Indique cuál comparación es descriptiva y por qué no basta para afirmar que una sede informa mejor.
+\end{ejercicio}
+\noindent\textbf{Solución.} De 200 invitaciones por sede, respondieron 160 en A y 100 en B. Sus tasas de respuesta son, respectivamente, $160/200=80\%$ y $100/200=50\%$. Entre quienes respondieron, los porcentajes afirmativos son
+\[
+A:\ \frac{64}{160}=40\%,
+\qquad B:\ \frac{50}{100}=50\%.
+\]
+Si todas las personas sin respuesta fueran negativas o, en el otro extremo, afirmativas, los límites entre invitaciones serían
+\[
+A:\ \left[\frac{64}{200},\frac{64+40}{200}\right]=[32\%,52\%],
+\qquad
+B:\ \left[\frac{50}{200},\frac{50+100}{200}\right]=[25\%,75\%].
+\]
+Comparar 40\% con 50\% describe sólo a quienes respondieron. Los intervalos se superponen y las sedes pueden diferir en composición, difusión y disposición a participar.\medskip

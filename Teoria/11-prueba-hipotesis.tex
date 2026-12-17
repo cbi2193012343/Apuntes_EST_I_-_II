@@ -1,0 +1,90 @@
+\section{Hipótesis, evidencia y decisiones}\label{teoria:11}
+
+\begin{cajadefinicion}{hipótesis nula y alternativa}
+Una \textbf{prueba de hipótesis} compara datos con una afirmación sobre la población. La \textbf{hipótesis nula}, $H_0$, fija una referencia; la \textbf{alternativa}, $H_1$, expresa la diferencia que interesa detectar. Para una media, $H_0:\mu=\mu_0$ contrasta el valor de referencia $\mu_0$. Una alternativa bilateral es $H_1:\mu\ne\mu_0$; una unilateral puede ser $\mu>\mu_0$ o $\mu<\mu_0$.
+\end{cajadefinicion}
+La dirección se decide antes de examinar los resultados. Para evaluar si un programa redujo tiempos de espera, la alternativa ``menor'' debe derivarse de esa pregunta y no elegirse después de observar un promedio bajo.
+
+\paragraph{Una distancia estandarizada.}
+Un \textbf{estadístico de prueba} compara la diferencia observada con su variación esperada bajo $H_0$. Con desviación conocida y modelo normal,
+\begin{cajaformula}{estadístico z para una media}
+\[
+ z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}.
+\]
+\end{cajaformula}
+Si $\bar x=52$, $\mu_0=50$, $\sigma=10$ y $n=100$, el error estándar es 1 y $z=2$. La media observada está dos errores estándar por encima de la referencia. Con desviación desconocida se usa $t=(\bar x-\mu_0)/(s/\sqrt n)$ y, bajo normalidad e independencia, una t con $n-1$ grados de libertad.
+
+\paragraph{Valor p y decisión.}
+\begin{cajadefinicion}{valor p}
+El \textbf{valor p} es la probabilidad, calculada bajo $H_0$ y los supuestos, de obtener un estadístico al menos tan extremo como el observado en la dirección de $H_1$. Para una prueba z bilateral, $p_{\mathrm{valor}}=2[1-\Phi(|z|)]$. Con $z=2$, resulta aproximadamente 0.0455. La notación $p_{\mathrm{valor}}$ distingue este resultado de una proporción poblacional $p$.
+\end{cajadefinicion}
+
+El \textbf{nivel de significancia} $\alpha$ fija el umbral de decisión; si $p_{\mathrm{valor}}\le\alpha$, se rechaza $H_0$. Con $\alpha=0.05$, el ejemplo rechaza la igualdad exacta de medias. Si no se rechaza, los datos no aportan evidencia suficiente contra la referencia; eso no prueba igualdad. El valor p tampoco es la probabilidad de que $H_0$ sea cierta.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/11-valor-p.pdf}
+\caption{Prueba bilateral con $z=2$. El valor p suma el área a la derecha de 2 y a la izquierda de $-2$ bajo la distribución de referencia. Describe resultados al menos tan extremos bajo $H_0$; no representa la probabilidad de que $H_0$ sea verdadera.}
+\label{fig:11-valor-p}
+\end{figure}
+
+\paragraph{Errores y potencia.}
+Un \textbf{error de tipo I} consiste en rechazar una hipótesis nula verdadera. El procedimiento controla su probabilidad mediante $\alpha$ bajo sus condiciones. Un \textbf{error de tipo II} consiste en no rechazarla cuando una alternativa concreta es verdadera; su probabilidad se representa por $\beta$, que se lee «beta». La \textbf{potencia} $1-\beta$ depende del efecto considerado, la dispersión, el tamaño y la prueba. No es un número único para todas las alternativas.
+\begin{cajadefinicion}{errores de decisión y potencia}
+Tipo I: rechazar $H_0$ cuando es verdadera. Tipo II: no rechazar $H_0$ bajo una alternativa concreta verdadera. Potencia: probabilidad de rechazar $H_0$ bajo esa alternativa, igual a $1-\beta$.
+\end{cajadefinicion}
+
+Por ejemplo, en una prueba unilateral que rechaza si $Z>1.645$, supongamos que bajo una alternativa $Z$ tiene distribución normal de media 2 y desviación 1. La potencia es $\Prob(Z>1.645)=1-\Phi(-0.355)\approx0.639$. La probabilidad de tipo II correspondiente es aproximadamente 0.361.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/11-potencia.pdf}
+\caption{Prueba unilateral que rechaza para $z>1.645$. La región de rechazo permanece fija. Su probabilidad es aproximadamente 0.05 bajo la nula y 0.639 bajo la alternativa normal de media 2 y desviación 1. En la segunda gráfica, el área no sombreada es la probabilidad de error de tipo II para esa alternativa.}
+\label{fig:11-potencia}
+\end{figure}
+
+\paragraph{Una proporción frente a una referencia.}
+Para $H_0:p=p_0$, el estadístico aproximado es
+\begin{cajaformula}{estadístico z para una proporción}
+\[
+ z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}.
+\]
+\end{cajaformula}
+El denominador utiliza $p_0$ porque describe variación bajo la hipótesis nula. Se comprueba que $np_0$ y $n(1-p_0)$ sean suficientemente grandes; con conteos pequeños se prefiere una prueba binomial exacta. Los datos deben aportar observaciones independientes bajo el diseño o modelo utilizado.
+
+\paragraph{Magnitud y decisiones múltiples.}
+Un resultado estadísticamente significativo puede corresponder a una diferencia pequeña en términos sociales. Se informa la estimación, su unidad, un intervalo y los límites del diseño. Probar muchas hipótesis aumenta la posibilidad de rechazos casuales. La corrección de Bonferroni compara cada valor p con $\alpha/m$ para $m$ pruebas planificadas, controlando la probabilidad de al menos un error de tipo I. Para cuatro pruebas y $\alpha=0.05$, el umbral individual es 0.0125. Véanse \cite{wackerly}, capítulo 10, y \cite{mendenhall}, pruebas de hipótesis.
+
+\paragraph{La pregunta detrás de toda prueba.}
+Lo observado en la muestra, ¿refleja una diferencia poblacional o puede explicarse como variación aleatoria bajo una referencia? La prueba parte de una hipótesis nula que representa ``sin cambio'', ``sin diferencia'' o ``sin asociación'', y pregunta qué tan compatible es el resultado con esa referencia.
+
+\begin{ejemplo}[Programa de mediación escolar]
+Antes de un programa, el promedio de reportes de conducta disruptiva era $\mu_0=14.2$ por semana. Después del programa se quiere saber si bajó. Las hipótesis son
+\[
+H_0:\mu=14.2,\qquad H_1:\mu<14.2.
+\]
+La alternativa es unilateral a la izquierda porque la pregunta se formuló antes de ver los datos y espera reducción.
+\end{ejemplo}
+
+\paragraph{Consecuencias de los errores.}
+En ciencias sociales, los errores estadísticos tienen consecuencias sustantivas. Un error de tipo I puede llevar a afirmar que una intervención funciona cuando no lo hace, asignando recursos a una política ineficaz. Un error de tipo II puede llevar a abandonar una intervención útil o a no detectar una desigualdad real por falta de potencia.
+
+\nota{
+El nivel de significancia no es sólo una convención técnica. También expresa qué tipo de error se está dispuesto a tolerar bajo un diseño determinado. En algunos problemas, un falso positivo puede ser más grave; en otros, no detectar un daño real puede tener mayor costo social.
+}
+
+\paragraph{Siete pasos prácticos.}
+Una prueba de hipótesis puede organizarse así:
+\begin{enumerate}[label=\arabic*)]
+    \item Formular la pregunta y el parámetro.
+    \item Plantear $H_0$ y $H_1$ antes de mirar el resultado.
+    \item Elegir $\alpha$ y justificarlo.
+    \item Verificar supuestos y tipo de prueba.
+    \item Calcular el estadístico de prueba.
+    \item Obtener valor p o región de rechazo.
+    \item Concluir con estimación, incertidumbre, decisión y significado sustantivo.
+\end{enumerate}
+
+\par\medskip\noindent\hyperref[resueltos:11]{Ejercicios resueltos, pág.~\pageref*{resueltos:11}}. \hyperref[propuestos:11]{Ejercicios propuestos, pág.~\pageref*{propuestos:11}}.

@@ -1,0 +1,137 @@
+\section{Distintas maneras de describir el centro}\label{teoria:5}
+
+Un conjunto de tiempos de traslado necesita una descripción de su centro. ``El tiempo típico'' puede referirse a un reparto equilibrado del total, a la observación central o al valor más frecuente. Cada pregunta conduce a una medida diferente.
+
+\paragraph{La media como reparto.}
+La \textbf{media aritmética} reparte la suma de las cantidades por igual entre las observaciones. Se representa por $\bar x$, que se lee ``media de x''. Para $n$ valores muestrales $x_1,\ldots,x_n$, se calcula
+\begin{cajaformula}{media aritmética muestral}
+\[
+ \bar x=\frac{x_1+\cdots+x_n}{n}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+\]
+\end{cajaformula}
+En una encuesta didáctica con datos simulados, cinco estudiantes registran traslados de $10,12,14,16,18$ minutos. La suma es 70 minutos y la media es $70/5=14$ minutos. Puede interpretarse como el tiempo que correspondería a cada estudiante si el total se repartiera por igual. No significa que alguno haya tardado exactamente 14 minutos. La media conserva la unidad de los datos. La media poblacional se representa por $\mu$, letra griega que se lee «mu», y utiliza todas las $N$ unidades de la población definida.
+
+La media usa cada valor. Si el 18 se sustituye por 48, la suma aumenta 30 y la media aumenta $30/5=6$, hasta 20. Esta sensibilidad es útil para describir el total distribuido, aunque un valor extremo puede alejar la media de la experiencia de muchas personas. Antes de interpretar un extremo se revisa si es válido o corresponde a un error.
+
+\paragraph{Mediana y moda.}
+\begin{cajadefinicion}{mediana y moda}
+La \textbf{mediana} es el centro de los datos ordenados. Con un número impar de observaciones, ocupa la posición $(n+1)/2$. Con un número par de datos cuantitativos se promedian los valores en las posiciones $n/2$ y $n/2+1$. Para $10,12,14,16,48$ es 14; para $10,12,16,48$ es $(12+16)/2=14$. Puede no coincidir con una observación.
+
+En categorías ordinales, la mediana se expresa mediante categorías centrales sin suponer distancias iguales. La \textbf{moda} es el valor o categoría de mayor frecuencia. Puede haber varias modas; si todos los valores aparecen igual número de veces, no hay una moda que destaque. Es la medida de centro compatible con categorías nominales.
+\end{cajadefinicion}
+
+Con empates, no es correcto afirmar que exactamente el 50\% de las observaciones está \emph{estrictamente} por debajo y otro 50\% estrictamente por encima de la mediana. En un registro de tipo de apoyo solicitado, la moda identifica la demanda más frecuente; una media de códigos numéricos asignados a las categorías no tendría sentido.
+
+Por ejemplo, cinco hogares reportan ingresos mensuales simulados de $8,9,10,11,52$ miles de pesos. La mediana es 10 mil pesos, el ingreso del hogar que queda en el centro al ordenar los cinco. La media es $90/5=18$ mil pesos porque el ingreso alto eleva la suma. La mediana ayuda a describir la posición central de los hogares, mientras la media expresa el ingreso total dividido entre cinco. Responden preguntas distintas.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/05-media-mediana.pdf}
+\caption{La escala horizontal es la misma en ambas filas. Al cambiar un solo tiempo, la media pasa de 14 a 20 minutos, mientras la mediana permanece en 14. El valor extremo modifica el total repartido sin cambiar la posición central de esta lista.}
+\label{fig:05-media-mediana}
+\end{figure}
+
+\paragraph{Frecuencias y pesos.}
+\begin{cajaformula}{media con frecuencias o pesos}
+Si un valor $x_j$ aparece $f_j$ veces, se calcula $\bar x=\sum_j f_jx_j/\sum_j f_j$. Con dos observaciones de 10 y tres de 20, la media es $(2\cdot10+3\cdot20)/5=16$. El punto centrado $\cdot$ indica multiplicación.
+
+Una \textbf{media ponderada} asigna pesos no negativos $w_i$, cuya suma es positiva:
+\[
+ \bar x_w=\frac{\sum_i w_ix_i}{\sum_i w_i}.
+\]
+\end{cajaformula}
+Para unir un grupo de 10 personas con media 20 y otro de 30 con media 40, el promedio conjunto es $(10\cdot20+30\cdot40)/40=35$. El promedio simple de las dos medias, 30, daría el mismo peso a grupos de tamaños distintos. En encuestas, un peso puede indicar cuántas unidades poblacionales representa una observación.
+
+\paragraph{Datos agrupados y elección.}
+\begin{cajaformula}{media de datos agrupados}
+Si sólo conocemos intervalos, sustituimos cada valor desconocido por su marca de clase $m_j$ y obtenemos $\bar x\approx\sum_jf_jm_j/n$. El símbolo $\approx$ significa ``aproximadamente igual''. La media exacta no se recupera de la tabla agrupada. Tampoco puede reconstruirse sin supuestos la posición exacta de cada dato dentro de un intervalo.
+\end{cajaformula}
+
+Para ingresos muy asimétricos, la mediana suele describir mejor la posición central, mientras que la media informa sobre el total por persona. Una \textbf{asimetría} es la falta de equilibrio de la distribución a ambos lados de su centro. Informar ambas medidas permite reconocer diferencias. Ninguna medida de centro describe por sí sola la desigualdad entre las observaciones. Véanse \cite{levin}, medidas de tendencia central, y \cite{mendenhall}, capítulo 2.
+
+\paragraph{Media poblacional y media muestral.}
+Si se conocen todos los valores de una población numérica $X_1,\ldots,X_N$, la media poblacional es
+\begin{cajaformula}{media poblacional y muestral}
+\[
+\mu=\frac{1}{N}\sum_{i=1}^{N}X_i.
+\]
+Si se observa sólo una muestra $x_1,\ldots,x_n$, la media muestral es
+\[
+\bar x=\frac{1}{n}\sum_{i=1}^{n}x_i.
+\]
+\end{cajaformula}
+La diferencia no está en la operación, sino en el alcance: $\mu$ describe a toda la población definida; $\bar x$ describe a la muestra y suele usarse para estimar $\mu$. Un \hyperref[ejemplo:descriptores-traslado]{cálculo completo con frecuencias y medidas de dispersión} aparece en el capítulo siguiente.
+
+\Needspace{11\baselineskip}
+\begin{ejemplo}[Media poblacional]
+Un comité vecinal de 16 integrantes responde una escala didáctica de cohesión grupal de 1 a 5, en la que un valor mayor expresa mayor cohesión percibida:
+\[
+3,4,4,5,3,4,2,4,5,3,4,4,3,5,4,3.
+\]
+Como se observó a todo el comité, estos datos forman la población. La suma es 60 y
+\[
+\mu=\frac{60}{16}=3.75.
+\]
+El puntaje promedio de cohesión en ese comité es 3.75.
+\end{ejemplo}
+
+\begin{ejemplo}[Media muestral]
+En una muestra de 15 estudiantes se mide la intención de cooperación mediante una puntuación didáctica en puntos, donde un valor mayor indica mayor intención:
+\[
+12,14,11,15,13,12,14,10,13,16,12,11,14,13,12.
+\]
+La suma es 192, por lo que
+\[
+\bar x=\frac{192}{15}=12.8.
+\]
+El promedio describe a la muestra observada; para extenderlo a una población se requiere justificar el diseño de selección.
+\end{ejemplo}
+
+\paragraph{Promedios para cambios y tasas.}
+\begin{cajadefinicion}{media geométrica}
+Para $n$ factores positivos $g_1,\ldots,g_n$, la media geométrica es
+\[
+G=(g_1g_2\cdots g_n)^{1/n}.
+\]
+Si los factores son $1+r_t$, el crecimiento medio por periodo es $G-1$. Un factor cero o negativo impide esta forma real de la media geométrica.
+\end{cajadefinicion}
+Por ejemplo, un índice didáctico de cobertura de un programa comunitario inicia en 100 puntos. En un año aumenta 20\% y llega a 120 puntos. Al siguiente cae 10\% de esos 120 y queda en 108:
+\[
+100(1.20)(0.90)=108\ \text{puntos}.
+\]
+Para expresar ese cambio acumulado como una tasa anual constante, se promedian geométricamente los factores $1.20$ y $0.90$:
+\[
+G=\sqrt{1.20\cdot0.90}=\sqrt{1.08}\approx1.0392,
+\qquad G-1\approx3.92\%\ \text{anual}.
+\]
+La media aritmética de las tasas sería $5\%$, pero crecer 5\% cada año daría $100(1.05)^2\approx110.25$ puntos, no los 108 observados. La diferencia se debe a que cada cambio porcentual se aplica sobre un valor distinto.
+
+\Needspace{18\baselineskip}
+\begin{cajadefinicion}{media armónica}
+Para tasas positivas $v_1,\ldots,v_n$ aplicadas a \emph{cantidades iguales} de exposición o trabajo, la media armónica es
+\[
+H=\frac{n}{\sum_{i=1}^{n}1/v_i}.
+\]
+Al promediar tasas, primero debe precisarse qué cantidad permanece igual. Si los periodos de tiempo son iguales, corresponde la media aritmética de las tasas.
+\end{cajadefinicion}
+En un ejemplo didáctico, dos brigadas procesan 120 expedientes cada una. Una trabaja a 20 y la otra a 30 expedientes por hora. La primera tarda $120/20=6$ horas y la segunda $120/30=4$ horas. Como ambas procesan el mismo número de expedientes, la tasa conjunta es
+\[
+\frac{120+120}{6+4}=24\ \text{expedientes por hora}.
+\]
+Coincide con la media armónica $2/(1/20+1/30)=24$ expedientes por hora. La media aritmética, 25, no es la tasa conjunta: la brigada más lenta ocupa más horas para procesar los mismos 120 expedientes. En cambio, si ambas brigadas trabajaran el mismo número de horas, para promediar sus tasas correspondería la media aritmética.
+
+\Needspace{26\baselineskip}
+\begin{cajadefinicion}{criterios para elegir y reportar el centro}
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Media aritmética.} Úsela para cantidades cuantitativas cuando interesa el total dividido entre el número de observaciones. Todas cuentan, así que los valores extremos pueden desplazarla. La media con frecuencias usa $\sum_j f_jx_j/\sum_j f_j$. La media ponderada usa $\sum_iw_ix_i/\sum_iw_i$ cuando las observaciones representan cantidades distintas. Con datos agrupados, las marcas de clase dan una estimación, no la media exacta.
+\item \textbf{Mediana.} Úsela para señalar el centro de datos ordenados, sobre todo si la distribución es asimétrica o tiene valores extremos. Sirve para cantidades y categorías ordinales. No exige que las distancias entre categorías sean iguales.
+\item \textbf{Moda.} Úsela para identificar el valor o la categoría que más se repite. Es la medida de centro aplicable a categorías nominales. Puede haber varias modas o ninguna categoría que destaque.
+\item \textbf{Media geométrica.} Úsela para resumir factores positivos que se multiplican entre periodos, como cambios porcentuales acumulados en una matrícula o un índice social. $G-1$ expresa el factor como tasa media por periodo. Un factor cero o negativo no admite esta media geométrica real.
+\item \textbf{Media armónica.} Úsela para promediar tasas positivas cuando a cada tasa corresponde la misma cantidad de trabajo, distancia o exposición. Si la cantidad igual son los periodos de tiempo, corresponde la media aritmética de las tasas.
+\item \textbf{Población y muestra.} La media poblacional $\mu$ resume todas las unidades de la población definida. La media muestral $\bar x$ resume la muestra y puede estimar $\mu$ si el diseño de selección permite esa inferencia.
+\end{itemize}
+Para ingresos u otras variables muy asimétricas, reportar media y mediana juntas permite distinguir el promedio por persona de la posición central. Ninguna medida de centro describe por sí sola toda la distribución ni la desigualdad entre sus observaciones.
+\end{cajadefinicion}
+
+\par\medskip\noindent\hyperref[resueltos:5]{Ejercicios resueltos, pág.~\pageref*{resueltos:5}}. \hyperref[propuestos:5]{Ejercicios propuestos, pág.~\pageref*{propuestos:5}}.

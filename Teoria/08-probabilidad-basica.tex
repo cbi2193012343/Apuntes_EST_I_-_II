@@ -1,0 +1,117 @@
+\section{Eventos, conteo y probabilidades}\label{teoria:8}
+
+La probabilidad sirve para razonar sobre resultados que todavía no conocemos. Si seleccionamos al azar un registro de una lista, podemos preguntar si tiene cierta característica. La lista y el mecanismo de selección determinan qué probabilidades tienen sentido.
+
+\paragraph{Conjuntos como lenguaje de eventos.}
+Un \textbf{conjunto} es una colección de elementos que comparten una característica. En ciencias sociales, esos elementos pueden ser personas, hogares, escuelas, colonias, entrevistas, expedientes o respuestas de una encuesta. Si un elemento pertenece al conjunto $A$, escribimos $x\in A$; si no pertenece, $x\notin A$.
+
+\begin{ejemplo}[Conjunto en una encuesta]
+Sea $A$ el conjunto de estudiantes que respondieron un cuestionario sobre estrés académico. Si Juana contestó, entonces $\text{Juana}\in A$. Si Omar no contestó, entonces $\text{Omar}\notin A$.
+\end{ejemplo}
+
+\begin{ejemplo}[Evento como conjunto]
+Sea $\Omega$ el conjunto de todas las personas encuestadas en una colonia y sea
+\[
+A=\{\text{personas que asistieron a la última asamblea vecinal}\}.
+\]
+Entonces $A^c$ reúne a las personas encuestadas que no asistieron. El complemento siempre se interpreta dentro del universo $\Omega$.
+\end{ejemplo}
+
+\paragraph{Subconjuntos y condiciones más específicas.}
+Decimos que $A$ es subconjunto de $B$, y escribimos $A\subseteq B$, si todo elemento de $A$ también pertenece a $B$. Una forma práctica de comprobarlo es preguntar: ``si alguien cumple $A$, ¿automáticamente cumple $B$?''.
+
+\begin{ejemplo}[Subconjunto]
+Sea $B$ el conjunto de estudiantes de la UAM-I y sea $A$ el conjunto de estudiantes de Psicología Social de la UAM-I. Toda persona que está en $A$ también está en $B$, por lo tanto $A\subseteq B$.
+\end{ejemplo}
+
+\begin{ejemplo}[Cuando no hay subconjunto]
+Sea $A$ el conjunto de personas que reportan estrés alto y $B$ el conjunto de personas con empleo informal. En general, $A\not\subseteq B$ y $B\not\subseteq A$, porque puede haber estrés alto en empleo formal y empleo informal sin estrés alto.
+\end{ejemplo}
+
+\paragraph{Cardinalidad.}
+La \textbf{cardinalidad} de un conjunto es cuántos elementos tiene. Se escribe $|A|$. Si $A$ reúne a 18 personas que reportan estrés alto dentro de $\Omega$ con 60 encuestadas, entonces $|A|=18$ y $|\Omega|=60$. Si la selección es uniforme,
+\[
+\Prob(A)=\frac{|A|}{|\Omega|}=\frac{18}{60}=0.30.
+\]
+Este cociente conecta directamente conteo, proporción y probabilidad.
+
+\paragraph{Eventos y operaciones.}
+\begin{cajadefinicion}{espacio muestral y eventos}
+El \textbf{espacio muestral} $\Omega$ reúne resultados posibles. Un \textbf{evento} es un subconjunto de esos resultados. Para eventos $A$ y $B$, $A\cup B$ significa que ocurre al menos uno; $A\cap B$, que ocurren ambos; $A^c$, que no ocurre $A$. La \textbf{cardinalidad} $|A|$ cuenta elementos. Si todos los resultados elementales son equiprobables,
+\[
+ \Prob(A)=\frac{|A|}{|\Omega|}.
+\]
+\end{cajadefinicion}
+En una lista de 50 unidades, 20 cumplen $A$, 15 cumplen $B$ y 8 cumplen ambos. La unión tiene $20+15-8=27$: al sumar los dos primeros conteos, los ocho compartidos habían entrado dos veces. Así, $\Prob(A\cup B)=27/50=0.54$.
+
+En general, $\Prob(A^c)=1-\Prob(A)$ y
+\begin{cajaformula}{unión de eventos}
+\[
+ \Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B).
+\]
+\end{cajaformula}
+Los eventos \textbf{mutuamente excluyentes} no pueden ocurrir juntos. Si ambos tienen probabilidad positiva, ser excluyentes impide que sean independientes.
+
+\paragraph{Condicionar e identificar independencia.}
+La \textbf{probabilidad condicional} restringe el universo a los casos donde ocurrió $B$:
+\begin{cajaformula}{probabilidad condicional}
+\[
+ \Prob(A\mid B)=\frac{\Prob(A\cap B)}{\Prob(B)},\qquad \Prob(B)>0.
+\]
+\end{cajaformula}
+En la lista, $\Prob(A\mid B)=8/15\approx0.5333$, mientras $\Prob(A)=20/50=0.4$. La barra vertical se lee ``dado''. La \textbf{independencia} exige $\Prob(A\cap B)=\Prob(A)\Prob(B)$; conocer un evento no cambia la probabilidad del otro. La diferencia anterior muestra dependencia en esa distribución.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/08-eventos.pdf}
+\caption{En la lista de 50 unidades, $A$ incluye 20 y $B$ incluye 15; ocho pertenecen a ambos. Al condicionar por $B$, el denominador pasa a 15 y $\Prob(A\mid B)=8/15$. Las regiones son esquemáticas: sus áreas dibujadas no representan las frecuencias.}
+\label{fig:08-eventos}
+\end{figure}
+
+\paragraph{Contar combinaciones.}
+Para elegir $k$ unidades distintas de $n$ sin importar el orden se utilizan \textbf{combinaciones}.
+El \textbf{factorial} $n!$ es el producto $n(n-1)\cdots1$, con la convención $0!=1$. El número de combinaciones se denota por $\binom{n}{k}$ y se calcula mediante
+\begin{cajaformula}{combinaciones sin orden}
+\[
+ \binom{n}{k}=\frac{n!}{k!(n-k)!}.
+\]
+\end{cajaformula}
+Elegir dos personas entre cuatro produce $\binom42=6$ parejas. Si importa quién ocupa cada cargo, hay $4\cdot3=12$ asignaciones: son selecciones ordenadas. Sin reemplazo, las selecciones sucesivas suelen ser dependientes porque cambia la lista disponible.
+
+\paragraph{Probabilidad total y Bayes.}
+Si $B$ y $B^c$ dividen la población, $\Prob(A)=\Prob(A\mid B)\Prob(B)+\Prob(A\mid B^c)\Prob(B^c)$. La \textbf{regla de Bayes} invierte el condicionamiento:
+\begin{cajaformula}{regla de Bayes}
+\[
+ \Prob(B\mid A)=\frac{\Prob(A\mid B)\Prob(B)}{\Prob(A)},\qquad\Prob(A)>0.
+\]
+\end{cajaformula}
+Supongamos $\Prob(B)=0.4$, $\Prob(A\mid B)=0.6$ y $\Prob(A\mid B^c)=0.2$. La probabilidad total es $0.6(0.4)+0.2(0.6)=0.36$ y $\Prob(B\mid A)=0.24/0.36=2/3$. Confundir $\Prob(A\mid B)$ con $\Prob(B\mid A)$ cambia el denominador y la pregunta.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/08-arbol-bayes.pdf}
+\caption{Árbol del ejemplo de probabilidad total. Se multiplican las probabilidades de cada camino. Los dos caminos que terminan en $A$ suman $0.24+0.12=0.36$; entre ellos, la parte que pasa por $B$ es $0.24/0.36=2/3$. Cada bifurcación tiene probabilidades que suman uno.}
+\label{fig:08-arbol-bayes}
+\end{figure}
+
+\paragraph{Repeticiones y valor esperado.}
+Una variable \textbf{binomial} $Y$ cuenta éxitos en $m$ ensayos independientes con la misma probabilidad $p$. ``Éxito'' sólo nombra el evento contado. La \textbf{esperanza} $\E(Y)$ es el promedio teórico a largo plazo y $\Var(Y)$ denota la varianza de ese conteo. Para $k=0,\ldots,m$,
+\begin{cajaformula}{distribución binomial}
+\[
+ \Prob(Y=k)=\binom{m}{k}p^k(1-p)^{m-k},\quad
+ \E(Y)=mp,\quad\Var(Y)=mp(1-p).
+\]
+\end{cajaformula}
+Con $m=3$, $p=0.2$, la probabilidad de exactamente uno es $3(0.2)(0.8)^2=0.384$, y la esperanza es 0.6; no necesita ser un entero. Para una variable discreta cualquiera con esperanza finita, $\E(Y)=\sum_y y\Prob(Y=y)$: se multiplica cada valor posible por su probabilidad y se suman esos productos. Véase \cite{wackerly}, capítulos 2 y 3.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/08-binomial.pdf}
+\caption{Distribución binomial con tres ensayos independientes y probabilidad de éxito $p=0.2$. La suma de las cuatro probabilidades es 1. El valor esperado es $0.6$: describe un promedio entre repeticiones, aunque cada conteo observado sea entero.}
+\label{fig:08-binomial}
+\end{figure}
+
+\par\medskip\noindent\hyperref[resueltos:8]{Ejercicios resueltos, pág.~\pageref*{resueltos:8}}. \hyperref[propuestos:8]{Ejercicios propuestos, pág.~\pageref*{propuestos:8}}.

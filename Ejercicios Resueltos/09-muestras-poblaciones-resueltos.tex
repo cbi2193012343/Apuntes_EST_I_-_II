@@ -1,0 +1,107 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:9}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 09-R01 FUENTE I11 NIVEL guiado
+\begin{ejercicio}\label{ej:09-R01}
+\textit{Movilidad intergeneracional de egresados} \cite{I11}.
+
+Una población didáctica de mil egresados se estratifica por tipo de institución: 600 de instituciones públicas y 400 de privadas. Distribuya una muestra de 100 proporcionalmente e indique cómo seleccionar personas dentro de cada estrato para estudiar movilidad económica.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La fracción muestral es $100/1\,000=0.1$. Corresponden $100(600/1\,000)=60$ y $100(400/1\,000)=40$. Dentro de cada estrato se selecciona una muestra aleatoria simple de esos tamaños. Reunir personas accesibles hasta completar 60 y 40 produciría cuotas, no la selección probabilística especificada. El total $60+40=100$ verifica la asignación.
+\medskip
+
+% EJERCICIO 09-R02 FUENTE I18 NIVEL guiado
+\begin{ejercicio}\label{ej:09-R02}
+\textit{Feminicidios en León, 2016-2020} \cite{I18}.
+
+Una muestra aleatoria hipotética de 36 zonas de León, tratadas como independientes, tiene desviación $s=12$ registros por cien mil mujeres en su tasa de violencia.
+
+Estime el error estándar de la media de tasas zonales y el que tendría con 144 zonas bajo igual dispersión. Indique por qué la cercanía espacial puede invalidar la independencia.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Con 36, $\widehat{SE}=s/\sqrt n=12/\sqrt{36}=12/6=2$ registros por cien mil mujeres. Con 144, $12/\sqrt{144}=12/12=1$. Cuadruplicar el tamaño reduce el error estándar a la mitad. La desviación individual sigue siendo 12; la reducción corresponde a la variación de medias entre muestras. Las fórmulas presuponen observaciones independientes o un diseño que las justifique.
+\medskip
+
+\begin{ejercicio}\label{ej:09-R06}
+\textbf{Media muestral de una escala de opinión.}
+
+Una organización civil mide simpatía hacia un candidato en una escala de 0 a 10. De estudios piloto se toma $\mu=5.4$ y $\sigma=2.1$. Si se levantan muestras de $n=49$, calcule el error estándar de la media y examine si una media muestral de 6.5 resulta usual.
+\end{ejercicio}
+
+\noindent\textbf{Solución.}
+\[
+SE(\bar X)=\frac{2.1}{\sqrt{49}}=\frac{2.1}{7}=0.3.
+\]
+La media 6.5 está a
+\[
+\frac{6.5-5.4}{0.3}=3.67
+\]
+errores estándar de la media de referencia. Es un resultado muy alejado dentro de ese modelo, por lo que conviene revisar muestreo, cobertura, contexto de levantamiento y posibles sesgos antes de interpretarlo como un cambio real de opinión.
+\medskip
+
+% EJERCICIO 09-R03 FUENTE I07 NIVEL guiado
+\begin{ejercicio}\label{ej:09-R03}
+\textit{Ingresos y programas del Bienestar} \cite{I07}.
+
+De una población didáctica de $N=100$ hogares rurales se seleccionan $n=20$ sin reemplazo para estimar ingreso mensual medio. Suponga desviación poblacional conocida $\sigma=10$ miles de pesos.
+
+Calcule el error estándar con corrección finita.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Sin corrección, $10/\sqrt{20}\approx2.2361$. La corrección es $\sqrt{(100-20)/(100-1)}=\sqrt{80/99}\approx0.8989$. Multiplicando, $SE\approx2.0101$ miles de pesos. Se usa la fórmula con $\sigma$ definida mediante divisor poblacional $N$. Al cubrir una quinta parte de la población sin reemplazo, queda menos incertidumbre que en selecciones independientes con reposición.
+\medskip
+
+% EJERCICIO 09-R04 FUENTE I14 NIVEL guiado
+\begin{ejercicio}\label{ej:09-R04}
+\textit{Actitudes universitarias hacia la IA generativa} \cite{I14}.
+
+En una población hipotética de estudiantes de psicología, dos estratos por semestre tienen 900 y 100 estudiantes. Las medias de una puntuación de utilidad percibida de la IA son 10 y 30 puntos; se observan aleatoriamente 50 personas de cada estrato.
+
+Calcule una media que respete la composición poblacional.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La composición de la muestra es mitad y mitad, pero la población es 90\% y 10\%. La media estratificada es $0.9(10)+0.1(30)=12$ puntos de una escala de 0 a 100. Promediar las 100 observaciones sin pesos daría 20. Con probabilidades de inclusión $50/900$ y $50/100$, los pesos inversos son 18 y 2; la media ponderada es $(50\cdot18\cdot10+50\cdot2\cdot30)/(50\cdot18+50\cdot2)=12$.
+\medskip
+
+% EJERCICIO 09-R05 FUENTE I03 NIVEL guiado
+\begin{ejercicio}\label{ej:09-R05}
+\textit{Posición socioeconómica, discriminación y color de piel en México} \cite{I03}.
+
+Para medir ingreso mensual de personas adultas, un diseño encuesta a todas las personas de cinco colonias seleccionadas al azar; otro selecciona el mismo número de personas dispersas en toda la población.
+
+Explique por qué sus errores estándar pueden diferir aunque compartan tamaño total.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El primero es un diseño por conglomerados. Unidades del mismo grupo pueden parecerse por condiciones compartidas, por lo que aportan información parcialmente redundante. El segundo puede tener mayor independencia entre observaciones. La cantidad total no determina por sí sola la precisión; se necesitan número de grupos, selección y variación entre y dentro de ellos. No corresponde aplicar automáticamente $s/\sqrt n$ al diseño agrupado.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:09-R20}
+\textbf{Encuesta estratificada (datos simulados).} Una población tiene 600 estudiantes en A y 400 en B. Se seleccionan aleatoriamente 30 de A y 70 de B; reportan una barrera 18 y 14, respectivamente. Suponga respuesta completa dentro de cada estrato.
+\begin{enumerate}[label=\alph*)]
+\item Calcule las probabilidades de inclusión y los porcentajes observados por estrato.
+\item Calcule el porcentaje bruto de la muestra y el estimador que respeta el peso poblacional de cada estrato.
+\item Explique la diferencia y señale por qué no usaría el error estándar de una muestra aleatoria simple para este diseño.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Las probabilidades de inclusión y sus pesos inversos son
+\[
+\pi_A=\frac{30}{600}=0.05,\quad w_A=20;
+\qquad \pi_B=\frac{70}{400}=0.175,\quad w_B=\frac{400}{70}\approx5.714.
+\]
+Los porcentajes observados por estrato son $18/30=60\%$ y $14/70=20\%$. El porcentaje bruto, $(18+14)/100=32\%$, asigna a B el 70\% de la muestra aunque sólo constituye el 40\% de la población. La estimación que respeta los tamaños poblacionales es
+\[
+\widehat p_{\mathrm{est}}=\frac{600}{1\,000}(0.60)
+                  +\frac{400}{1\,000}(0.20)=0.44=44\%.
+\]
+El cálculo presupone selección aleatoria y respuesta completa dentro de cada estrato. Para cuantificar su incertidumbre se necesitan las variaciones y fracciones seleccionadas por estrato; tratar los 100 casos como muestra simple ignoraría el diseño.\medskip
+
+\begin{ejercicio}\label{ej:09-R21}
+\textbf{Población finita (datos simulados).} De un padrón completo de $N=400$ personas se seleccionan $n=100$ sin reemplazo por muestreo simple. La variable tiene desviación poblacional $\sigma=12$. Calcule el error estándar de la media con y sin corrección por población finita; explique la diferencia y un error que esa corrección no repara.
+\end{ejercicio}
+\noindent\textbf{Solución.} Sin corrección, $SE=12/\sqrt{100}=1.2$. Sin reemplazo,
+\[
+SE=1.2\sqrt{\frac{400-100}{400-1}}=1.2\sqrt{\frac{300}{399}}\approx1.041.
+\]
+La corrección reduce la variación porque se observa una cuarta parte del padrón y no pueden repetirse unidades. Depende de que el marco sea completo y la selección realmente aleatoria; no corrige respuestas erróneas ni exclusiones del padrón.\medskip

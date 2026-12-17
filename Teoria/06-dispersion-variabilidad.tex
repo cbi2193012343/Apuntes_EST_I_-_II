@@ -1,0 +1,265 @@
+\section{Distancias, posición y forma}\label{teoria:6}
+
+Dos grupos pueden tener la misma media y experiencias muy diferentes. Los datos $10,10,10$ y $0,10,20$ comparten media 10; el segundo grupo está más disperso. La \textbf{dispersión} describe cuánto difieren las observaciones entre sí o respecto a un centro.
+
+\paragraph{Distancias y cuadrados.}
+\begin{cajadefinicion}{rango}
+El \textbf{rango} es la diferencia entre el valor máximo y el valor mínimo de un conjunto de datos. Se calcula como $R=x_{\max}-x_{\min}$.
+\end{cajadefinicion}
+En los grupos anteriores, el rango es 0 para $10,10,10$ y 20 para $0,10,20$. Se basa únicamente en los valores extremos. La \textbf{desviación} de cada dato respecto a la media es $x_i-\bar x$. Las desviaciones suman cero, porque las positivas compensan las negativas. Elevar al cuadrado evita esa cancelación: $(-2)^2=4$ y $2^2=4$. El rango no muestra cómo se distribuyen las observaciones entre los extremos.
+
+La \textbf{varianza muestral} se denota por $s^2$ y la \textbf{desviación estándar muestral} por $s$. Sus fórmulas son
+\begin{cajaformula}{varianza y desviación estándar muestrales}
+\[
+ s^2=\frac{\sum_{i=1}^{n}(x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2},\quad n>1.
+\]
+\end{cajaformula}
+La raíz cuadrada devuelve la unidad original. Si los datos están en minutos, la varianza está en minutos cuadrados y $s$ en minutos. El divisor $n-1$ compensa la estimación de la media al estimar la varianza de una población con observaciones independientes de igual distribución. Una vez fijada la media, sólo $n-1$ desviaciones pueden variar libremente; esa cantidad se llama \textbf{grados de libertad}.
+
+Con $2,4,6$, la media es 4, las desviaciones son $-2,0,2$ y sus cuadrados son $4,0,4$. La suma es 8, de modo que $s^2=8/(3-1)=4$ y $s=2$. Si los tres datos fueran toda la población de interés, la \textbf{varianza poblacional} dividiría por $N=3$. La letra $\sigma$ se lee «sigma»: $\sigma^2$ representa la varianza y $\sigma$ su desviación estándar:
+\begin{cajaformula}{varianza y desviación estándar poblacionales}
+\[
+ \sigma^2=\frac{\sum_{i=1}^{N}(x_i-\mu)^2}{N},
+ \qquad \sigma=\sqrt{\sigma^2}.
+\]
+\end{cajaformula}
+En este ejemplo, $\sigma^2=8/3$ y $\sigma\approx1.633$.
+Elegir el divisor depende de si se describe toda la población o se estima su varianza mediante una muestra.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/06-dispersion.pdf}
+\caption{A la izquierda, cada punto es una observación; los tres valores iguales se separan verticalmente solo para distinguirlos. A la derecha, los datos $2,4,6$ tienen media 4: sus desviaciones suman cero, pero sus cuadrados suman 8. La desviación estándar muestral es $s=2$.}
+\label{fig:06-dispersion}
+\end{figure}
+
+\paragraph{Posición y mitad central.}
+\begin{cajadefinicion}{cuantiles, cuartiles y percentiles}
+Un \textbf{percentil} es un punto de corte asociado a un porcentaje acumulado. En muestras discretas existen varias convenciones. Para los ejercicios, el percentil de rango más próximo ocupa la posición $\lceil np\rceil$ de la lista ordenada, con $0<p\le1$; $\lceil\ \rceil$ significa redondear hacia arriba. Para los cuartiles utilizamos las medianas de las mitades, excluyendo la mediana global cuando $n$ es impar. Esta segunda convención se declara por separado.
+\end{cajadefinicion}
+Con empates, los cortes no dejan necesariamente porcentajes exactos de observaciones \emph{estrictamente} a cada lado. Dos programas pueden publicar percentiles diferentes para la misma muestra si emplean reglas de interpolación distintas; para comparar colonias o cohortes hay que conservar una misma convención.
+
+Con $2,4,6,8,10,12,14$, la mediana es 8; la mitad inferior $2,4,6$ da $Q_1=4$ y la superior $10,12,14$ da $Q_3=12$. El \textbf{rango intercuartílico}, $RIC=Q_3-Q_1=8$, describe la amplitud de la mitad central. Una regla exploratoria marca valores fuera de $[Q_1-1.5RIC,Q_3+1.5RIC]$. Marcar un valor pide examinarlo; no justifica borrarlo.
+\begin{cajaformula}{rango intercuartílico y cercas}
+\[
+RIC=Q_3-Q_1,\qquad L=Q_1-1.5RIC,\qquad U=Q_3+1.5RIC.
+\]
+\end{cajaformula}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/06-caja-cuartiles.pdf}
+\caption{Caja y datos originales para $2,4,6,8,10,12,14$. Se excluye la mediana global al obtener las medianas de las mitades: $Q_1=4$ y $Q_3=12$. La caja representa el tramo central; los bigotes llegan a los extremos observados admitidos por la regla de $1.5RIC$.}
+\label{fig:06-caja-cuartiles}
+\end{figure}
+
+\paragraph{Comparar dispersiones relativas.}
+\begin{cajaformula}{coeficiente de variación}
+El \textbf{coeficiente de variación} es $CV=100s/\bar x$ cuando la media es positiva y la escala tiene cero sustantivo. Con media 20 y desviación 5, $CV=25\%$. No se interpreta como una proporción de personas. No conviene usarlo para escalas de actitud con cero convencional ni cuando la media está muy cerca de cero.
+\end{cajaformula}
+Comparar el CV de ingresos y horas de trabajo exige además que los grupos y periodos tengan definiciones coherentes; la ausencia de unidades no vuelve comparables conceptos distintos.
+
+\begin{cajapropiedad}{cambio de origen y escala}
+Sumar una constante a todos los datos cambia la media pero conserva las desviaciones y la varianza. Multiplicar por una constante $a$ multiplica $s$ por $|a|$ y $s^2$ por $a^2$. El valor absoluto $|a|$ es la distancia de $a$ a cero. Para las medidas de dispersión y posición, véanse \cite{mendenhall}, capítulo 2, y \cite{levin}, dispersión y variabilidad.
+\end{cajapropiedad}
+
+\paragraph{Cuartiles y rango intercuartílico.}
+Con datos ordenados
+\[
+1,2,3,4,5,6,7,8,9,
+\]
+la mediana es $Q_2=5$. Como $n$ es impar, se excluye la mediana global al formar mitades:
+\[
+Q_1=\frac{2+3}{2}=2.5,\qquad
+Q_3=\frac{7+8}{2}=7.5.
+\]
+Entonces
+\[
+RIC=Q_3-Q_1=7.5-2.5=5.
+\]
+Esta convención se mantiene en los ejercicios salvo que se indique otra.
+
+\paragraph{Desviación media absoluta.}
+\begin{cajadefinicion}{desviación media respecto a la media}
+La desviación media absoluta (DMA) promedia las distancias sin signo respecto a la media:
+\[
+DMA=\frac{1}{n}\sum_{i=1}^{n}|x_i-\bar x|.
+\]
+No es la desviación estándar ni utiliza cuadrados. Si se elige la mediana como centro, se debe declarar ese cambio; la mediana de las desviaciones absolutas es otra medida, usualmente llamada MAD.
+\end{cajadefinicion}
+Para horas semanales de cuidados $2,4,6$, la media es 4 y $DMA=(2+0+2)/3=4/3$ horas. Esta cifra expresa una distancia absoluta promedio al reparto de 4 horas; la desviación estándar muestral de esos mismos datos es 2 horas. Ninguna de las dos indica la precisión de una estimación poblacional.
+
+\paragraph{Deciles, quintiles y terciles.}
+\begin{cajadefinicion}{cortes de posición}
+Los deciles $D_k$ usan cortes de $k/10$ para $k=1,\ldots,9$; los quintiles, de $k/5$ para $k=1,\ldots,4$; los terciles, de $k/3$ para $k=1,2$. Aplicamos el rango más próximo $x_{(\lceil np\rceil)}$ a estos cortes y a los percentiles. Los cuartiles de este libro conservan la convención distinta de medianas de mitades.
+\end{cajadefinicion}
+Si diez colonias ordenadas por proporción de hogares con hacinamiento registran $2,3,4,5,6,7,8,9,10,20$ por ciento, $D_8=x_{(8)}=9\%$ y el primer quintil es $x_{(2)}=3\%$. El segundo tercil ocupa $\lceil10(2/3)\rceil=7$ y vale 8\%. Estos cortes localizan colonias en una distribución de territorios; no indican que 80\% de \emph{los hogares} tenga hacinamiento inferior a 9\%. Para eso harían falta los tamaños poblacionales de las colonias.
+
+\paragraph{Resumen de cinco números.}
+\begin{cajadefinicion}{resumen de cinco números}
+El mínimo, $Q_1$, la mediana, $Q_3$ y el máximo describen extremos y posición central bajo una convención de cuartiles declarada. El diagrama de caja puede representar los bigotes hasta los valores observados dentro de las cercas, no necesariamente hasta el mínimo y el máximo.
+\end{cajadefinicion}
+Una caja estrecha para tiempos de espera en un servicio no excluye esperas extraordinarias: hay que leer también puntos fuera de los bigotes y comprobar si corresponden a jornadas con saturación o a errores de captura.
+
+\Needspace{13\baselineskip}
+\paragraph{Asimetría.}
+\begin{cajadefinicion}{coeficientes de asimetría}
+La asimetría describe la falta de equilibrio entre lados de una distribución. Para $n>2$ y $s>0$, una versión muestral ajustada del coeficiente de Fisher--Pearson es
+\[
+G_1=\frac{n}{(n-1)(n-2)}\sum_{i=1}^{n}\left(\frac{x_i-\bar x}{s}\right)^3.
+\]
+El segundo coeficiente de Pearson es $A_{P,2}=3(\bar x-Me)/s$. Su primer coeficiente, $(\bar x-Mo)/s$, requiere una moda única y pertinente. Son indicadores distintos: deben nombrarse con su fórmula al comparar resultados.
+\end{cajadefinicion}
+Un valor positivo suele acompañar una cola hacia valores altos; uno negativo, una cola hacia valores bajos. En ingresos, unos pocos hogares con ingresos altos pueden elevar la media respecto a la mediana. Una asimetría cercana a cero no demuestra simetría: formas de ambos lados pueden compensarse en un coeficiente. Con muestras pequeñas, conviene leer el histograma o el diagrama de caja antes de atribuir significado sustantivo al signo.
+
+La figura siguiente compara tres modelos continuos con media cero y varianza uno. La curva izquierda refleja la derecha y permite reconocer el signo de la asimetría por la dirección de la cola. La curva central es simétrica. Son modelos ilustrativos, no estimaciones de las investigaciones citadas.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{Ilustraciones/06-ejemplos-asimetria.pdf}
+\caption{Ejemplos teóricos de asimetría negativa, simetría y asimetría positiva. Las tres distribuciones comparten media y varianza; la cola larga cambia de lado.}
+\label{fig:06-ejemplos-asimetria}
+\end{figure}
+
+\Needspace{13\baselineskip}
+\paragraph{Curtosis.}
+\begin{cajadefinicion}{exceso de curtosis}
+Escribiendo $m_r=n^{-1}\sum_{i=1}^{n}(x_i-\bar x)^r$, el exceso de curtosis descriptivo es
+\[
+g_2=\frac{m_4}{m_2^2}-3,\qquad m_2>0.
+\]
+La curtosis \emph{sin restar 3} vale 3 para una distribución normal ideal; su exceso vale 0. En la terminología usual, exceso positivo se denomina leptocúrtico, negativo platicúrtico y cero mesocúrtico, siempre referido a esta convención.
+\end{cajadefinicion}
+La cuarta potencia da mucho peso a observaciones extremas: la curtosis informa sobre la importancia de las colas y los valores extremos, además de la altura del centro. Una muestra de barrios con pocas tasas de violencia muy altas puede presentar exceso positivo; ello pide examinar esos barrios y el denominador de sus tasas, no eliminarlos. El valor de una muestra no tiene por qué ser cero aunque el modelo poblacional sea normal.
+
+Para comparar formas sin que la escala cambie la lectura, los tres modelos de la figura tienen media cero y varianza uno. La uniforme tiene exceso teórico $-1.2$, la normal 0 y la de Laplace 3. La curva de Laplace concentra más densidad cerca del centro y conserva colas más pesadas que la normal; la uniforme termina en dos límites fijos. Estos valores teóricos no son resultados calculados con el coeficiente muestral de una base de datos.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{Ilustraciones/06-ejemplos-curtosis.pdf}
+\caption{Tres ejemplos teóricos de exceso de curtosis negativo, cero y positivo. Todas las curvas están centradas y tienen varianza uno, lo que permite comparar sus centros y colas.}
+\label{fig:06-ejemplos-curtosis}
+\end{figure}
+
+\begin{cajacuidado}{lectura conjunta de la forma}
+Una sola cifra no sustituye la distribución. Media y mediana, rango intercuartílico, asimetría y curtosis responden preguntas diferentes. Comparar grupos exige la misma unidad de observación, periodo, escala y criterio de registro; una cola larga puede ser sustantiva o provenir de errores de medición.
+\end{cajacuidado}
+
+\Needspace{16\baselineskip}
+\section{Cálculo manual de medidas descriptivas}\label{ejemplo:descriptores-traslado}
+
+De un padrón de hogares que acudieron a un centro de salud durante un mes se seleccionan 24. Se registra el gasto mensual del hogar en traslados para recibir atención, en \emph{centenas de pesos}. Los valores iguales se reúnen en una tabla de frecuencias; cada frecuencia cuenta hogares, no viajes:
+\[
+\begin{array}{c|rrrrrrrrr}
+x_j&4&5&6&7&8&9&10&12&20\\
+f_j&2&3&4&4&4&3&2&1&1
+\end{array}
+\]
+El padrón permite definir de quiénes se obtuvo la muestra, pero estos datos no representan por sí solos a todos los hogares de la ciudad ni a quienes no pudieron acudir al centro.
+
+\paragraph{Centro.}
+Las frecuencias suman $n=24$. Para la media, cada gasto entra tantas veces como hogares lo registraron:
+\[
+\sum_j f_jx_j
+=2(4)+3(5)+4(6)+4(7)+4(8)+3(9)+2(10)+12+20
+=186.
+\]
+Por tanto,
+\[
+\bar x=\frac{186}{24}=7.75\ \text{centenas de pesos}
+=775\ \text{pesos}.
+\]
+Las frecuencias acumuladas son $2,5,9,13,17,20,22,23,24$. Las posiciones 12 y 13 contienen el valor 7; así, $Me=(7+7)/2=7$. Los valores 6, 7 y 8 aparecen cuatro veces cada uno: la distribución tiene tres modas. La media de 7.75 supera la mediana de 7, pero aún falta examinar la dispersión.
+
+\paragraph{Tabla de distancias.}
+Escribimos $d_j=x_j-7.75$. Por ejemplo, para los cuatro hogares con gasto 6, cada desviación es $6-7.75=-1.75$; su aporte a la suma de cuadrados es
+\[
+f_jd_j^2=4(-1.75)^2=4(3.0625)=12.25.
+\]
+El hogar con gasto 20 aporta $(20-7.75)^2=150.0625$ a esa misma suma. La tabla deja a la vista el resto de las operaciones:
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$x_j$&$f_j$&$f_jx_j$&$d_j$&$f_j|d_j|$&$f_jd_j^2$\\
+\midrule
+4&2&8&$-3.75$&7.50&28.1250\\
+5&3&15&$-2.75$&8.25&22.6875\\
+6&4&24&$-1.75$&7.00&12.2500\\
+7&4&28&$-0.75$&3.00&2.2500\\
+8&4&32&0.25&1.00&0.2500\\
+9&3&27&1.25&3.75&4.6875\\
+10&2&20&2.25&4.50&10.1250\\
+12&1&12&4.25&4.25&18.0625\\
+20&1&20&12.25&12.25&150.0625\\
+\midrule
+Suma&24&186&&51.50&248.5000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las dos primeras sumas comprueban el tamaño y la media. Una comprobación adicional es $\sum_j f_jd_j=\sum_jf_jx_j-n\bar x=186-24(7.75)=0$: ninguna desviación quedó sin ponderar por su frecuencia.
+
+\paragraph{Dispersión.}
+Como los 24 hogares son una muestra del padrón, la varianza muestral divide la suma de cuadrados entre $n-1=23$:
+\[
+s^2=\frac{248.5}{23}\approx10.8043\ (\text{centenas de pesos})^2.
+\]
+Al sacar la raíz volvemos a la unidad del gasto:
+\[
+s=\sqrt{10.8043}\approx3.287\ \text{centenas de pesos}
+\approx329\ \text{pesos}.
+\]
+La distancia absoluta promedio y la variación relativa responden otras preguntas:
+\[
+DMA=\frac{51.5}{24}\approx2.146\ \text{centenas de pesos},
+\qquad CV=100\frac{3.287}{7.75}\approx42.41\%.
+\]
+El $CV$ compara dispersión con media en esta escala de gasto, cuyo cero tiene significado. El rango usa sólo los extremos: $R=20-4=16$ centenas de pesos.
+
+\paragraph{Posición.}
+Con 24 datos, la mitad inferior ocupa las posiciones 1 a 12 y la superior, 13 a 24. Las posiciones 6 y 7 valen 6; las posiciones 18 y 19 valen 9. La convención de medianas de mitades produce
+\[
+Q_1=\frac{6+6}{2}=6,
+\qquad Q_3=\frac{9+9}{2}=9,
+\qquad RIC=9-6=3.
+\]
+Por rango más próximo, el noveno decil ocupa $\lceil24(0.9)\rceil=22$ y vale $D_9=10$. El percentil 95 ocupa $\lceil24(0.95)\rceil=23$ y vale $P_{95}=12$. Son cortes entre \emph{hogares de la muestra}, no entre viajes. La cerca superior es $9+1.5(3)=13.5$; el gasto 20 queda señalado para revisión, no para eliminación automática.
+
+\paragraph{Forma.}
+Para calcular la asimetría de Fisher--Pearson y el exceso de curtosis se necesitan las potencias tercera y cuarta de las mismas desviaciones. Por ejemplo, el gasto 20 aporta $(12.25)^3=1838.265625$ y $(12.25)^4=22518.75390625$. La tabla muestra los aportes de cada grupo, redondeados a cuatro decimales; las sumas se calculan con los valores sin redondear:
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+$x_j$&$f_j$&$f_jd_j^3$&$f_jd_j^4$\\
+\midrule
+4&2&$-105.4688$&395.5078\\
+5&3&$-62.3906$&171.5742\\
+6&4&$-21.4375$&37.5156\\
+7&4&$-1.6875$&1.2656\\
+8&4&0.0625&0.0156\\
+9&3&5.8594&7.3242\\
+10&2&22.7812&51.2578\\
+12&1&76.7656&326.2539\\
+20&1&1838.2656&22518.7539\\
+\midrule
+Suma&24&1752.7500&23509.4688\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con la fórmula muestral ajustada definida arriba y $s\approx3.287$,
+\[
+G_1=\frac{24}{23(22)}\frac{1752.75}{s^3}\approx2.34.
+\]
+Para la curtosis descriptiva se usan momentos con divisor $n$, no la varianza muestral con divisor $n-1$:
+\[
+m_2=\frac{248.5}{24}\approx10.3542,
+\qquad m_4=\frac{23509.46875}{24}\approx979.5612.
+\]
+De allí se obtiene
+\[
+g_2=\frac{979.5612}{10.3542^2}-3\approx6.14.
+\]
+La cola hacia gastos altos explica que media y mediana difieran y que la asimetría sea positiva. El único gasto de 20 domina la cuarta potencia, por lo que la curtosis no debe interpretarse sin mirar ese registro. Puede corresponder a más consultas, mayor distancia o una captura errónea: la tabla no permite elegir entre esas explicaciones. Para comunicar el gasto de estos hogares conviene informar al menos mediana y rango intercuartílico junto con media y desviación; una comparación entre centros necesitaría además periodos y criterios de selección compatibles.
+
+\par\medskip\noindent\hyperref[resueltos:6]{Ejercicios resueltos, pág.~\pageref*{resueltos:6}}. \hyperref[propuestos:6]{Ejercicios propuestos, pág.~\pageref*{propuestos:6}}.

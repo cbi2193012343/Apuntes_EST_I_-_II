@@ -1,0 +1,94 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:7}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 07-R01 FUENTE I13 NIVEL guiado
+\begin{ejercicio}\label{ej:07-R01}
+\textit{Desempeño, economía y voto gubernamental} \cite{I13}.
+
+Para una versión continua de la puntuación didáctica de satisfacción económica se adopta el modelo didáctico $N(50,10^2)$. Estandarice 65 y 40 e interprete los signos.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La media del modelo es 50 y su desviación 10. Para 65, $z=(65-50)/10=15/10=1.5$; para 40, $z=(40-50)/10=-10/10=-1$. El primer valor queda 1.5 desviaciones sobre el centro y el segundo una por debajo. Las puntuaciones z no tienen unidades porque numerador y denominador usan la misma. El modelo es una hipótesis didáctica, cuya adecuación a una medición real debe comprobarse.
+\medskip
+
+% EJERCICIO 07-R02 FUENTE I02 NIVEL guiado
+\begin{ejercicio}\label{ej:07-R02}
+\textit{Estimación del feminicidio mediante homicidios en solitario} \cite{I02}.
+
+Como ejercicio hipotético de calidad de clasificación de expedientes, se construye una puntuación continua de 0 a 100 y se aproxima por $X\sim N(50,10^2)$.
+
+Calcule la probabilidad de una puntuación entre 40 y 60. Use $\Phi(1)=0.84134$ y $\Phi(-1)=0.15866$. Antes de aplicar el modelo a registros reales habría que examinar la escala, sus límites y su distribución.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Los extremos se transforman en $(40-50)/10=-1$ y $(60-50)/10=1$. El área entre ellos es la acumulada hasta 1 menos la acumulada hasta $-1$: $0.84134-0.15866=0.68268$. El modelo asigna aproximadamente 68.27\% de probabilidad al intervalo de 40 a 60 puntos. No se obtiene restando los valores 60 y 40; esa resta mide anchura, no probabilidad. Para interpretar el área como frecuencia esperada habría que comprobar la adecuación del modelo a las puntuaciones observadas.
+\medskip
+
+% EJERCICIO 07-R03 FUENTE I09 NIVEL guiado
+\begin{ejercicio}\label{ej:07-R03}
+\textit{Autismo en México y en el mundo} \cite{I09}.
+
+Para tiempos de traslado a un servicio de apoyo, en minutos, suponga $X\sim N(50,10^2)$.
+
+Calcule la proporción de familias con más de 70 minutos y el número esperado en 500 familias independientes bajo el modelo. Use $\Phi(2)=0.97725$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El corte estandarizado es $z=(70-50)/10=2$. La cola derecha es $1-0.97725=0.02275$, es decir, 2.275\%. El número esperado es $500(0.02275)=11.375$. La esperanza puede no ser entera: representa un promedio entre conjuntos repetidos, no un conteo observado. Un conjunto concreto tendrá un número entero y puede diferir de ese promedio.
+\medskip
+
+% EJERCICIO 07-R04 FUENTE I16 NIVEL guiado
+\begin{ejercicio}\label{ej:07-R04}
+\textit{Violencia letal y feminicida: análisis espacial} \cite{I16}.
+
+Para practicar un percentil de tasas territoriales, suponga como aproximación didáctica que las tasas anuales de violencia letal en municipios comparables siguen $N(50,10^2)$, en registros por cien mil habitantes.
+
+Encuentre el percentil 90 usando $z_{0.90}=1.28155$ y señale qué gráfico comprobaría antes de adoptar tal modelo en un análisis real.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Buscamos un corte $x$ que deje 90\% del área a la izquierda. De $z=(x-\mu)/\sigma$ se obtiene $x=\mu+z\sigma$. La sustitución da $x=50+1.28155(10)=62.8155$ registros por cien mil habitantes, aproximadamente 62.82. Bajo el modelo, 10\% queda por encima. Se conserva precisión durante el producto y se redondea el resultado final. Un histograma o gráfico cuantil--cuantil de tasas municipales mostraría asimetrías y valores extremos que pueden invalidar la aproximación.
+\medskip
+
+% EJERCICIO 07-R05 FUENTE I05 NIVEL guiado
+\begin{ejercicio}\label{ej:07-R05}
+\textit{Desplazamiento forzado al Estado de México} \cite{I05}.
+
+Una variable no negativa tiene media 2 y desviación 5. Se propone una normal con esos parámetros.
+
+Calcule la probabilidad de valores negativos usando $\Phi(-0.4)=0.34458$ y evalúe el modelo.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El límite cero corresponde a $z=(0-2)/5=-0.4$. La normal asigna $\Prob(X<0)=0.34458$, alrededor de 34.46\%, a resultados imposibles para una variable no negativa. Esa masa fuera del dominio revela una mala aproximación para describir observaciones individuales. Deben examinarse la distribución real y modelos compatibles con su dominio, sin concluir que cualquier normal es adecuada por conocer media y desviación.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:07-R20}
+\textbf{Puntuación de acceso (datos simulados).} Como modelo de trabajo, suponga $X\sim N(50,10^2)$ para una puntuación individual. Use $\Phi(-1)=0.15866$, $\Phi(1.5)=0.93319$ y $z_{0.90}=1.2816$.
+\begin{enumerate}[label=\alph*)]
+\item Calcule $P(40<X<65)$ y el número esperado en 200 observaciones independientes del modelo.
+\item Halle el punto a partir del cual queda el 10\% superior.
+\item Distinga ese percentil del percentil de una media muestral.
+\item Indique qué revisaría si la escala real sólo admite valores enteros entre 0 y 100.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Los límites 40 y 65 se tipifican con media 50 y desviación 10: $z_1=-1$ y $z_2=1.5$. La probabilidad del intervalo es
+\[
+P(40<X<65)=\Phi(1.5)-\Phi(-1)=0.93319-0.15866=0.77453.
+\]
+En 200 casos, el conteo \emph{esperado} es $200(0.77453)=154.906$, aproximadamente 155; el observado puede ser distinto. El percentil 90 de una observación individual es
+\[
+x_{0.90}=50+1.2816(10)=62.816.
+\]
+Para la media de $n$ observaciones independientes del mismo modelo, la desviación sería $10/\sqrt n$ y el corte correspondiente, $50+1.2816(10/\sqrt n)$. No se confunden percentiles individuales con percentiles de medias. La escala acotada y discreta hace que la normal sea una aproximación por evaluar con frecuencias observadas.\medskip
+
+\begin{ejercicio}\label{ej:07-R21}
+\textbf{Modelo para tiempos (datos simulados).} Alguien propone $T\sim N(5,4^2)$ para minutos de espera, aunque un tiempo no puede ser negativo. Calcule la probabilidad que el modelo asigna a $T<0$, usando $\Phi(-1.25)=0.10565$. Decida si es una objeción menor o sustantiva y proponga una comprobación con datos.
+\end{ejercicio}
+\noindent\textbf{Solución.} El corte cero tiene $z=(0-5)/4=-1.25$, así que el modelo asigna $P(T<0)=0.10565$: más de una décima parte de su masa cae en tiempos imposibles. Es una objeción sustantiva para modelar esperas individuales. Se revisarían un histograma, la asimetría y la acumulación cerca de cero; un modelo no negativo o una transformación podría describir mejor los datos. Conocer sólo media y desviación no valida una forma normal.\medskip
+
+\begin{ejercicio}\label{ej:07-R22}
+\textbf{Una cota para tiempos de espera (datos didácticos).} Se conocen los tiempos de las 80 personas atendidas durante una jornada. Su media poblacional es 30 minutos y su desviación estándar poblacional es 4 minutos. No se supone que la distribución sea normal. Aplique Chebyshev con $k=2.5$ para obtener el intervalo y el número mínimo de personas dentro de él.
+\end{ejercicio}
+\noindent\textbf{Solución.} El intervalo se centra en 30 minutos y se extiende $2.5(4)=10$ minutos a cada lado, de modo que sus límites son 20 y 40 minutos. La proporción mínima es
+\[
+1-\frac{1}{2.5^2}=1-\frac{1}{6.25}=0.84.
+\]
+Entre las 80 personas, al menos $80(0.84)=67.2$ deben quedar estrictamente dentro. Como el conteo es entero, el mínimo garantizado es 68 personas. Pueden ser más; la regla no proporciona la proporción exacta.\medskip

@@ -1,0 +1,93 @@
+\section{Frecuencias, tablas y denominadores}\label{teoria:3}
+
+Una lista de respuestas permite revisar cada caso, pero dificulta apreciar el conjunto. Una tabla de frecuencias agrupa observaciones sin perder de vista cuántas unidades contribuyen a cada resultado. Antes de construirla se revisan duplicados, unidades de medida y respuestas faltantes.
+
+\paragraph{Contar, dividir y acumular.}
+\begin{cajaformula}{frecuencias de categorías ordenadas}
+La \textbf{frecuencia absoluta} $f_j$ cuenta observaciones de la categoría $j$. La \textbf{frecuencia relativa} $h_j=f_j/n$ divide ese conteo entre el total válido $n$. Si las categorías son exhaustivas y cada unidad entra en una sola, $\sum_j f_j=n$ y $\sum_j h_j=1$. ``Exhaustivas'' significa que todas las respuestas válidas tienen una categoría.
+
+Cuando las categorías tienen un orden, la \textbf{frecuencia acumulada} $F_j=f_1+\cdots+f_j$ cuenta las observaciones hasta la categoría $j$. La relativa acumulada es $H_j=F_j/n$. Con diez respuestas distribuidas en bajo, medio y alto, una tabla puede ser:
+\end{cajaformula}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Nivel & $f_j$ & $h_j$ & $F_j$ & $H_j$\\\midrule
+Bajo & 2 & 0.20 & 2 & 0.20\\
+Medio & 5 & 0.50 & 7 & 0.70\\
+Alto & 3 & 0.30 & 10 & 1.00\\\bottomrule
+\end{tabular}
+\end{center}
+El 70\% está en nivel medio o inferior. Acumular tipos de institución en un orden arbitrario no produce una interpretación sustantiva estable. Los porcentajes pueden sumar 99.9 o 100.1 por redondeo; conviene conservar los conteos originales.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/03-frecuencias.pdf}
+\caption{Diez respuestas simuladas: 2 bajas, 5 medias y 3 altas. Hasta el nivel medio se acumulan $2+5=7$ respuestas, es decir, $7/10=70\%$. La acumulación tiene sentido porque los niveles están ordenados.}
+\label{fig:03-frecuencias}
+\end{figure}
+
+\paragraph{Agrupar cantidades en intervalos.}
+Un \textbf{intervalo de clase} reúne un tramo de valores. La notación $[10,20)$ incluye 10 y excluye 20; así un dato igual a 20 entra únicamente en $[20,30)$. La \textbf{amplitud} es el límite superior menos el inferior. La \textbf{marca de clase} es su punto medio: $(10+20)/2=15$. Representar todos los datos del intervalo por 15 pierde información y genera aproximaciones.
+
+Con los datos $12,18,20,22,27,31$, las frecuencias de $[10,20)$, $[20,30)$ y $[30,40)$ son 2, 3 y 1. El total es 6. Una tabla agrupada facilita la lectura, aunque ya no permite recuperar cada valor original. Una clasificación útil evita intervalos superpuestos y explicita dónde se colocan los extremos.
+
+\paragraph{Cruzar dos variables.}
+\begin{cajadefinicion}{tabla de contingencia}
+Una \textbf{tabla de contingencia} cuenta combinaciones de categorías. En una tabla con filas para dos grupos y columnas para acceso sí/no, los totales de fila son los denominadores para comparar acceso dentro de cada grupo. Si el grupo A tiene 12 accesos entre 20 casos y B tiene 18 entre 60, los porcentajes son 60\% y 30\%, respectivamente. Comparar únicamente 12 y 18 ocultaría la diferencia en tamaños.
+\end{cajadefinicion}
+
+Los \textbf{totales marginales} son los totales de filas y columnas. Un porcentaje por columna responde a quiénes componen esa columna; un porcentaje por fila responde a cómo se distribuye cada grupo. El encabezado debe indicar cuál se utiliza.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/03-denominadores.pdf}
+\caption{Los mismos datos simulados responden a preguntas distintas. El grupo B tiene más casos con acceso, pero A tiene mayor proporción: $12/20=60\%$, frente a $18/60=30\%$. Los tamaños de grupo determinan los denominadores.}
+\label{fig:03-denominadores}
+\end{figure}
+
+\paragraph{Tasas y periodos.}
+Una \textbf{tasa} relaciona eventos con una población o exposición durante un periodo. Una forma habitual de presentar registros anuales es
+\begin{cajaformula}{tasa con denominador poblacional}
+\[
+ T=\frac{\text{eventos durante el año}}{\text{población de referencia}}\times K,
+\]
+\end{cajaformula}
+donde $K$ es una escala elegida, por ejemplo $100\,000$. Con 12 eventos y $60\,000$ habitantes, $T=20$ por cada cien mil habitantes. El denominador debe corresponder al evento y al territorio. Un número de registros puede depender de las prácticas de denuncia y clasificación. La comparación temporal requiere definiciones y periodos equivalentes.
+
+Las distribuciones de frecuencia se desarrollan en \cite{levin}, apartados de organización de datos, y \cite{mendenhall}, capítulo 1. La comprobación de tamaños y estructura de datos aparece en \cite{peng}, capítulo 4.
+
+\paragraph{Procedimiento paso a paso para una tabla de frecuencias.}
+Para datos no agrupados:
+\begin{enumerate}[label=\arabic*)]
+    \item Identificar los valores o categorías distintas.
+    \item Contar cuántas veces aparece cada una: $f_j$.
+    \item Dividir cada frecuencia entre el total válido: $h_j=f_j/n$.
+    \item Si las categorías están ordenadas, acumular: $F_j$ y $H_j$.
+    \item Verificar que $\sum f_j=n$ y que $\sum h_j$ sea 1, salvo redondeo.
+\end{enumerate}
+
+\begin{ejemplo}[Tabla completa con datos ordinales]
+Suponga diez respuestas sobre satisfacción con un servicio:
+\[
+\text{bajo, medio, medio, alto, medio, bajo, medio, alto, medio, alto}.
+\]
+La tabla es:
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Nivel} & f_j & h_j & F_j & H_j\\
+\midrule
+\text{Bajo} & 2 & 0.20 & 2 & 0.20\\
+\text{Medio} & 5 & 0.50 & 7 & 0.70\\
+\text{Alto} & 3 & 0.30 & 10 & 1.00\\
+\bottomrule
+\end{array}
+\]
+La lectura no es sólo aritmética: 70\% de las respuestas se ubican en nivel medio o inferior, siempre dentro de estos diez casos.
+\end{ejemplo}
+
+\paragraph{Datos agrupados por clases.}
+Cuando los valores son muchos, se agrupan en intervalos. La tabla debe indicar límites, amplitud, marca de clase y frecuencia. Si los intervalos son $[10,20)$, $[20,30)$ y $[30,40)$, un dato igual a 20 entra en el segundo intervalo. Esta regla evita contar el mismo dato dos veces.
+
+\par\medskip\noindent\hyperref[resueltos:3]{Ejercicios resueltos, pág.~\pageref*{resueltos:3}}. \hyperref[propuestos:3]{Ejercicios propuestos, pág.~\pageref*{propuestos:3}}.

@@ -1,0 +1,279 @@
+\section{Herramientas matemáticas previas}\label{teoria:0}
+
+Antes de calcular medias, porcentajes, probabilidades o intervalos, conviene asegurar una base común de lectura matemática. En estos apuntes las operaciones aparecen como herramientas para responder preguntas sociales; no se espera memorizar procedimientos aislados, sino reconocer qué pide cada expresión y qué significa el resultado.
+
+\paragraph{De la aritmética al álgebra.}
+En aritmética trabajamos con números conocidos, por ejemplo $3+5=8$. En álgebra usamos letras para representar cantidades. Una \textbf{incógnita} es un valor desconocido, como $x$; una letra también puede representar una cantidad dada por el problema, como $n$ para el tamaño de una muestra. Sustituir significa reemplazar la letra por un valor numérico y calcular respetando el orden de operaciones.
+
+\begin{ejemplo}[Sustitución directa]
+Si $x=4$, entonces
+\[
+2x+3=2(4)+3=8+3=11.
+\]
+Si $x=10$ y $y=6$, entonces $x-y=10-6=4$.
+\end{ejemplo}
+
+\paragraph{Orden de operaciones.}
+\begin{cajapropiedad}{jerarquía de operaciones}
+Los paréntesis agrupan operaciones que deben hacerse juntas. Después se calculan potencias y raíces; luego multiplicaciones y divisiones; finalmente sumas y restas. Por ejemplo,
+\end{cajapropiedad}
+\[
+3(4+2)^2=3(6)^2=3(36)=108.
+\]
+Cuando hay fracciones, el numerador y el denominador se calculan como grupos:
+\[
+\frac{4+8}{2+1}=\frac{12}{3}=4.
+\]
+
+\paragraph{Potencias y raíces.}
+Una potencia representa multiplicación repetida:
+\[
+a^2=a\cdot a,\qquad a^3=a\cdot a\cdot a.
+\]
+Las reglas más usadas son
+\[
+a^m a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n}\ (a\ne0),\qquad (a^m)^n=a^{mn}.
+\]
+La raíz cuadrada no negativa invierte el cuadrado: $\sqrt{25}=5$. En estadística aparece al calcular desviaciones estándar y errores estándar.
+
+\begin{ejemplo}[Potencias en una desviación]
+Si una observación está 3 unidades por encima de la media, su desviación cuadrada es
+\[
+3^2=9.
+\]
+Si está 3 unidades por debajo, la desviación es $-3$ y
+\[
+(-3)^2=9.
+\]
+Elevar al cuadrado evita que las desviaciones positivas y negativas se cancelen.
+\end{ejemplo}
+
+\paragraph{Fracciones, proporciones y simplificación.}
+\begin{cajadefinicion}{fracción y denominador}
+Una fracción $a/b$ indica una división, siempre con $b\ne0$. En ciencias sociales suele aparecer como razón, proporción o tasa.
+\end{cajadefinicion}
+En una encuesta didáctica con datos simulados, 18 de 60 estudiantes universitarios indican que reciben una beca de transporte. La proporción de estudiantes encuestados que reporta recibirla es
+\[
+\frac{18}{60}=0.30.
+\]
+Las otras 42 personas encuestadas no reportan recibirla. El denominador, 60, representa a toda la muestra. Por eso las dos partes suman el total:
+\[
+\frac{18}{60}+\frac{42}{60}=\frac{60}{60}=1.
+\]
+Como porcentaje, $0.30\times100=30\%$. Simplificar una fracción consiste en dividir numerador y denominador entre un mismo factor distinto de cero:
+\[
+\frac{18}{60}=\frac{18\div6}{60\div6}=\frac{3}{10}.
+\]
+La barra muestra los 60 estudiantes como una sola unidad. Cada bloque representa seis estudiantes, por lo que los tres bloques resaltados corresponden a 18 estudiantes. Esto permite ver por qué $18/60=3/10$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[font=\large\bfseries,text=grisTexto] at (7.70,4.20)
+    {Muestra completa: 60 estudiantes};
+
+  % Diez bloques iguales forman la muestra. Tres corresponden a 18 personas.
+  \foreach \i in {0,...,9} {
+    \pgfmathsetmacro{\x}{1.00+1.34*\i}
+    \pgfmathsetmacro{\xcentro}{\x+0.67}
+    \ifnum\i<3
+      \fill[azulInstitucional] (\x,2.70) rectangle +(1.34,1.00);
+      \node[text=white,font=\large\bfseries] at (\xcentro,3.20) {6};
+    \else
+      \fill[grisTexto!18] (\x,2.70) rectangle +(1.34,1.00);
+      \node[text=grisTexto,font=\large\bfseries] at (\xcentro,3.20) {6};
+    \fi
+    \draw[white,line width=1.5pt] (\x,2.70) rectangle +(1.34,1.00);
+  }
+
+  % Las llaves relacionan cada categoría con su parte de la barra.
+  \draw[azulInstitucional,line width=1.2pt] (1.00,2.48) -- (5.02,2.48);
+  \draw[azulInstitucional,line width=1.2pt] (1.00,2.48) -- (1.00,2.58);
+  \draw[azulInstitucional,line width=1.2pt] (5.02,2.48) -- (5.02,2.58);
+  \draw[grisTexto!65,line width=1.2pt] (5.02,2.48) -- (14.40,2.48);
+  \draw[grisTexto!65,line width=1.2pt] (5.02,2.48) -- (5.02,2.58);
+  \draw[grisTexto!65,line width=1.2pt] (14.40,2.48) -- (14.40,2.58);
+  \node[align=center,text=azulInstitucional,font=\small\bfseries]
+    at (3.01,1.96) {18 reportan recibir la beca\\$18/60=3/10=30\%$};
+  \node[align=center,text=grisTexto,font=\small\bfseries]
+    at (9.71,1.96) {42 no reportan recibirla\\$42/60=7/10=70\%$};
+  \node[align=center,text=grisTexto,font=\small]
+    at (7.70,1.22) {Cada bloque representa 6 estudiantes};
+  \node[align=center,text=grisTexto,font=\large\bfseries]
+    at (7.70,0.62) {$\frac{18}{60}+\frac{42}{60}=\frac{60}{60}=1$};
+\end{tikzpicture}
+\caption{Barra de composición de una muestra didáctica con datos simulados. Cada uno de los diez bloques representa seis estudiantes. Tres bloques forman la proporción de 18 de 60 estudiantes que reportan recibir beca de transporte.}
+\label{fig:00-proporcion-beca}
+\end{figure}
+
+\paragraph{Suma y resta de fracciones.}
+Para sumar o restar fracciones con distinto denominador se usa un denominador común. En $\frac{1}{4}+\frac{2}{3}$, el denominador común es 12. Para expresar cuartos en doceavos, multiplicamos el numerador y el denominador de $\frac{1}{4}$ por 3. Esto equivale a multiplicar la fracción por $\frac{3}{3}=1$, así que su valor no cambia. Para expresar tercios en doceavos, multiplicamos arriba y abajo por 4, es decir, por $\frac{4}{4}=1$:
+\[
+\frac{1}{4}\cdot\frac{3}{3}
+=\frac{1\cdot3}{4\cdot3}
+=\frac{3}{12},
+\qquad
+\frac{2}{3}\cdot\frac{4}{4}
+=\frac{2\cdot4}{3\cdot4}
+=\frac{8}{12}.
+\]
+Ahora ambas fracciones están expresadas en doceavos, por lo que se suman sus numeradores y se conserva el denominador:
+\[
+\frac{1}{4}+\frac{2}{3}
+=\frac{3}{12}+\frac{8}{12}
+=\frac{3+8}{12}
+=\frac{11}{12}.
+\]
+El mismo principio permite combinar probabilidades o proporciones expresadas con bases distintas, siempre que el denominador común tenga sentido en el contexto.
+
+\paragraph{Multiplicación y división de fracciones.}
+La multiplicación se hace numerador con numerador y denominador con denominador:
+\[
+\frac{2}{5}\cdot\frac{3}{4}=\frac{6}{20}=\frac{3}{10}.
+\]
+Para dividir, se multiplica por el recíproco:
+\[
+\frac{2}{5}\div\frac{3}{4}=\frac{2}{5}\cdot\frac{4}{3}=\frac{8}{15}.
+\]
+Estas operaciones aparecen, por ejemplo, al calcular probabilidades conjuntas o al convertir tasas.
+
+\paragraph{Desigualdades.}
+Los signos $<$, $>$, $\le$ y $\ge$ permiten comparar cantidades. Resolver una desigualdad significa encontrar todos los valores que la hacen verdadera. Se puede sumar o restar la misma cantidad en ambos lados sin cambiar el signo. También se puede multiplicar o dividir por un número positivo. Si se multiplica o divide por un número negativo, el signo se invierte.
+
+\begin{ejemplo}[Dividir entre un número negativo]
+Partimos de $-3x<12$. Al dividir ambos lados entre $-3$, se invierte el signo:
+\[
+-3x<12
+\ \xRightarrow{\div(-3)}
+\ x>-4.
+\]
+La solución contiene todos los números mayores que $-4$. El punto de $-4$ queda abierto porque $-4$ no satisface la desigualdad estricta:
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\small]
+  \draw[<->,grisTexto,line width=0.7pt] (-6.6,0) -- (2.5,0);
+  \foreach \x in {-6,-5,...,2} {
+    \draw[grisTexto] (\x,-0.09) -- (\x,0.09);
+    \node[below=3pt] at (\x,0) {\x};
+  }
+  \draw[azulInstitucional,line width=2pt,-{Stealth[length=2mm]}]
+    (-3.92,0) -- (2.18,0);
+  \draw[azulInstitucional,fill=white,line width=1.2pt] (-4,0) circle (2.5pt);
+  \node[above=5pt,text=azulInstitucional] at (-4,0) {$-4$ no incluido};
+  \node[above=5pt,text=azulInstitucional] at (0,0) {soluciones};
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\begin{ejemplo}[Desigualdad con extremo incluido]
+Resolvemos $2x+3\le11$. Restar 3 en ambos lados y dividir entre el número positivo 2 conserva el sentido del signo:
+\[
+2x+3\le11
+\ \xRightarrow{-3}\
+2x\le8
+\ \xRightarrow{\div2}\
+x\le4.
+\]
+Ahora se incluyen todos los números menores o iguales a 4. El punto de 4 se dibuja cerrado porque 4 sí es solución:
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\small]
+  \draw[<->,grisTexto,line width=0.7pt] (-2.5,0) -- (7.5,0);
+  \foreach \x in {-2,-1,...,7} {
+    \draw[grisTexto] (\x,-0.09) -- (\x,0.09);
+    \node[below=3pt] at (\x,0) {\x};
+  }
+  \draw[azulInstitucional,line width=2pt,-{Stealth[length=2mm]}]
+    (3.92,0) -- (-2.18,0);
+  \filldraw[azulInstitucional] (4,0) circle (2.5pt);
+  \node[above=5pt,text=azulInstitucional] at (4,0) {$4$ incluido};
+  \node[above=5pt,text=azulInstitucional] at (0,0) {soluciones};
+\end{tikzpicture}
+\end{center}
+\end{ejemplo}
+
+\paragraph{Intervalos abiertos y cerrados.}
+La notación de intervalos resume conjuntos de soluciones. El paréntesis indica que el extremo no se incluye. El corchete indica que sí se incluye:
+\[
+(-2,5)=\{x\mid -2<x<5\},
+\qquad
+[-2,5]=\{x\mid -2\le x\le5\}.
+\]
+Por eso la solución $x>-4$ se escribe $(-4,\infty)$ y la solución $x\le4$ se escribe $(-\infty,4]$. Se pueden combinar ambos símbolos, como en $[-2,5)$, que incluye $-2$ y excluye $5$. Con $\infty$ o $-\infty$ siempre se usan paréntesis, porque el infinito no es un extremo que pueda incluirse.
+
+\paragraph{Distancia y valor absoluto.}
+La distancia entre dos números es el número de unidades que separa sus puntos en la recta numérica. Una distancia siempre es cero o positiva. Por ejemplo, $a=-3$ y $b=2$ están separados por cinco unidades:
+\begin{center}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\small]
+  \draw[<->,grisTexto,line width=0.7pt] (-4.3,0) -- (3.3,0);
+  \foreach \x in {-4,-3,...,3} {
+    \draw[grisTexto] (\x,-0.09) -- (\x,0.09);
+    \node[below=3pt] at (\x,0) {\x};
+  }
+  \fill[azulInstitucional] (-3,0) circle (2.5pt);
+  \fill[azulInstitucional] (2,0) circle (2.5pt);
+  \draw[azulInstitucional,line width=1.8pt,<->] (-3,0.48) -- (2,0.48);
+  \node[above=4pt,text=azulInstitucional] at (-3,0.48) {$a=-3$};
+  \node[above=4pt,text=azulInstitucional] at (2,0.48) {$b=2$};
+  \node[above=19pt,text=azulInstitucional,font=\bfseries] at (-0.5,0.48) {$d=5$ unidades};
+\end{tikzpicture}
+\end{center}
+Restar en un orden da $b-a=2-(-3)=5$. En el orden contrario se obtiene $a-b=-3-2=-5$. El signo negativo indica el sentido de la resta, pero no una distancia negativa. Para conservar la magnitud positiva usamos el valor absoluto:
+\[
+d=|b-a|=|2-(-3)|=|5|=5\text{ unidades},
+\qquad
+|a-b|=|-3-2|=|-5|=5.
+\]
+Así, el valor absoluto permite expresar la distancia sin importar el orden de los puntos, incluso cuando uno o ambos se encuentran en la parte negativa de la recta.
+
+\paragraph{Ecuaciones lineales.}
+Una ecuación lineal tiene la incógnita a la potencia uno. Resolverla consiste en despejar la incógnita aplicando la misma operación en ambos lados.
+
+\begin{ejemplo}[Despeje básico]
+\[
+3x-3=30
+\ \xRightarrow{+3}
+\ 3x=33
+\ \xRightarrow{\div 3}
+\ x=11.
+\]
+\end{ejemplo}
+
+\begin{ejemplo}[Distribuir y despejar]
+\[
+3(2x-1)-2(x+4)=5.
+\]
+Distribuimos:
+\[
+6x-3-2x-8=5.
+\]
+Reducimos términos semejantes:
+\[
+4x-11=5.
+\]
+Despejamos:
+\[
+4x=16,\qquad x=4.
+\]
+\end{ejemplo}
+
+\paragraph{Máximo común divisor y mínimo común múltiplo.}
+El \textbf{máximo común divisor} (MCD) ayuda a simplificar fracciones; el \textbf{mínimo común múltiplo} (MCM) ayuda a encontrar denominadores comunes. Para $12$ y $18$:
+\[
+12=2^2\cdot3,\qquad 18=2\cdot3^2.
+\]
+Entonces
+\[
+\operatorname{MCD}(12,18)=2\cdot3=6,\qquad
+\operatorname{MCM}(12,18)=2^2\cdot3^2=36.
+\]
+
+\paragraph{Lectura de fórmulas.}
+Una fórmula se lee identificando tres cosas: qué representa cada símbolo, qué operación pide y en qué unidades queda el resultado. Por ejemplo,
+\[
+\bar x=\frac{1}{n}\sum_{i=1}^{n}x_i
+\]
+indica que se suman los $n$ valores observados y se divide entre $n$. Si $x_i$ son minutos, la media $\bar x$ también queda en minutos.
+
+\nota{
+La dificultad matemática de estos apuntes no está en usar símbolos complicados, sino en no perder el significado social de las cantidades. Cada operación debe poder traducirse a una frase: qué se contó, entre qué se dividió, qué población representa y qué permite concluir.
+}
+
+\par\medskip\noindent\hyperref[resueltos:0]{Ejercicios resueltos, pág.~\pageref*{resueltos:0}}. \hyperref[propuestos:0]{Ejercicios propuestos, pág.~\pageref*{propuestos:0}}.

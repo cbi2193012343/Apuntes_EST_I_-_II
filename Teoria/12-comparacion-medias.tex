@@ -1,0 +1,99 @@
+\section{Comparación de grupos y de observaciones pareadas}\label{teoria:12}
+
+Comparar dos medias requiere saber si las observaciones pertenecen a personas distintas o a las mismas personas medidas dos veces. También importa si los grupos surgieron de una asignación aleatoria o de condiciones previas. Una diferencia muestral describe a los grupos; su interpretación causal depende del diseño.
+
+\paragraph{Muestras independientes: Welch.}
+Dos muestras son independientes cuando la selección o respuesta de una no determina la otra. Para tamaños $n_1,n_2$, medias $\bar x_1,\bar x_2$ y varianzas $s_1^2,s_2^2$, estimamos $\Delta=\mu_1-\mu_2$ mediante $D=\bar x_1-\bar x_2$. La letra $\Delta$ se lee ``delta'' y representa la diferencia poblacional. Su valor de referencia se escribe $\Delta_0$; para contrastar igualdad de medias se elige cero. En la prueba de \textbf{Welch},
+\begin{cajaformula}{comparación de Welch}
+\[
+ SE(D)=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}},\qquad
+ t=\frac{D-\Delta_0}{SE(D)}.
+\]
+Los grados de libertad aproximados de Welch se representan por $\nu$ y se calculan como
+\[
+ \nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}
+ {(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.
+\]
+\end{cajaformula}
+La letra griega $\nu$ se lee ``nu'' y puede tomar valores no enteros. Welch no exige varianzas iguales. Sí requiere justificar independencia y una aproximación adecuada de las medias; con muestras pequeñas, distribuciones muy asimétricas y extremos merecen especial revisión.
+
+Con $n_1=n_2=25$, medias 30 y 26, y desviaciones 5 y 5, la diferencia A menos B y su error estándar son
+\[
+D=30-26=4,\qquad
+SE(D)=\sqrt{\frac{25}{25}+\frac{25}{25}}=\sqrt2\approx1.4142.
+\]
+Así, $t\approx2.8284$ y $\nu=48$. El intervalo de 95\% para esa diferencia es
+\[
+4\pm2.0106(1.4142)\approx[1.16,6.84].
+\]
+El signo y la interpretación dependen del orden elegido para restar los grupos.
+
+\paragraph{Varianza combinada.}
+Si el modelo supone una misma varianza poblacional, se estima mediante
+\begin{cajaformula}{varianza común combinada}
+\[
+ s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2},\qquad
+ SE_p=s_p\sqrt{1/n_1+1/n_2}.
+\]
+\end{cajaformula}
+La prueba t combinada tiene $n_1+n_2-2$ grados de libertad. Esta igualdad de varianzas es un supuesto adicional; una prueba preliminar no significativa de varianzas no lo demuestra. Welch suele evitar la necesidad de imponerlo.
+
+\paragraph{Datos pareados.}
+La abreviatura $gl$ significa grados de libertad. Para construir las diferencias, el orden de la resta se mantiene en todas las unidades. Si antes se observan 10, 12 y 15 y después 11, 15 y 17, las diferencias después menos antes son 1, 3 y 2. Su media es 2; invertir todas las restas cambia el signo, pero conserva su dispersión.
+
+En un diseño \textbf{pareado}, cada unidad tiene dos medidas relacionadas. Definimos $d_i=x_{i,\text{después}}-x_{i,\text{antes}}$. La prueba se aplica a las $n$ diferencias:
+\begin{cajaformula}{prueba t pareada}
+\[
+ t=\frac{\bar d-d_0}{s_d/\sqrt n},\qquad gl=n-1.
+\]
+\end{cajaformula}
+Aquí $\bar d$ y $s_d$ son la media y la desviación de las diferencias, y $d_0$ es su referencia. Se requiere independencia entre pares y, para una prueba exacta pequeña, normalidad de las diferencias. No se usa la desviación de cada momento por separado para sustituir $s_d$.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/12-pares.pdf}
+\caption{Las líneas unen las dos mediciones de cada unidad, no personas distintas. Las diferencias son $1,3,2$, con media 2. La prueba pareada trabaja con esa nueva lista y con su desviación estándar; el orden de la resta determina el signo.}
+\label{fig:12-pares}
+\end{figure}
+
+\paragraph{Más de dos grupos: ANOVA.}
+El \textbf{análisis de varianza} de un factor, ANOVA, contrasta la igualdad de $k$ medias. El factor es la variable que identifica los grupos comparados. Denotamos sus tamaños por $n_j$, sus medias por $\bar x_j$, la media general por $\bar x$ y el total de observaciones por $N=\sum_jn_j$.
+
+Las letras $SC$ abrevian suma de cuadrados. En $x_{ij}$, el índice $j$ identifica el grupo y $i$ la observación dentro de él; $\bar x_j$ es la media del grupo. Dividir una suma de cuadrados entre sus grados de libertad da un \textbf{cuadrado medio}. El estadístico F compara el cuadrado medio entre grupos con el de dentro de los grupos. La letra $\eta$ se lee ``eta''; su cuadrado se usa aquí como medida descriptiva de magnitud, sin afirmar qué parte de la variación tiene una causa identificada.
+
+Las sumas de cuadrados entre grupos ($SC_E$) y dentro de ellos ($SC_D$) son
+\begin{cajaformula}{ANOVA de un factor}
+\[
+ SC_E=\sum_{j=1}^k n_j(\bar x_j-\bar x)^2,\qquad
+ SC_D=\sum_{j=1}^k\sum_{i=1}^{n_j}(x_{ij}-\bar x_j)^2,
+\]
+\[
+ F=\frac{SC_E/(k-1)}{SC_D/(N-k)}.
+\]
+\end{cajaformula}
+$SC_E$ mide separación entre grupos y $SC_D$ variación dentro de ellos. El ANOVA clásico supone errores independientes normales con varianza común. Un rechazo indica que al menos una media difiere; identificar cuáles requiere comparaciones adicionales con control de multiplicidad. La proporción descriptiva $\eta^2=SC_E/(SC_E+SC_D)$ resume la fracción de variación observada entre grupos.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/12-anova.pdf}
+\caption{Datos simulados: A contiene $2,3,4$; B, $4,5,6$; C, $6,7,8$. ANOVA compara la separación de las medias de grupo respecto a la media general con la variación de los datos alrededor de sus propias medias. Las flechas muestran separaciones entre centros, no efectos causales.}
+\label{fig:12-anova}
+\end{figure}
+
+\paragraph{Reproducir una salida.}
+Un programa debe recibir datos, grupos, tratamiento de faltantes y tipo de prueba. En R, \texttt{t.test(x,y)} aplica Welch por defecto, y \texttt{t.test(antes, despues, paired=TRUE)} usa pares; en el segundo caso el signo corresponde a antes menos después. Verificar ese orden evita invertir la interpretación. Se reportan tamaños válidos, estimación, intervalo, estadístico, grados de libertad y valor p. Véanse \cite{wackerly}, capítulos 10 y 13, y \cite{mendenhall}, inferencia con dos muestras y análisis de varianza.
+
+\paragraph{Significancia estadística y relevancia práctica.}
+Una diferencia entre grupos puede ser estadísticamente detectable y, aun así, pequeña para la interpretación social. Por eso se acompaña el valor p con la diferencia estimada, un intervalo y, cuando sea pertinente, una medida de tamaño del efecto.
+
+\begin{ejemplo}[Diferencia de medias e interpretación]
+Si dos colonias tienen medias de cohesión social de 54.2 y 49.8 en una escala de 0 a 100, la diferencia muestral es 4.4 puntos. La pregunta estadística es si una diferencia así podría explicarse por variación muestral; la pregunta sustantiva es si 4.4 puntos representan un cambio relevante para la teoría, la política pública o el diagnóstico comunitario.
+\end{ejemplo}
+
+\nota{
+Comparar grupos no basta para explicar la causa de una diferencia. Si los grupos no fueron formados por asignación aleatoria, pueden diferir en edad, ingreso, escolaridad, territorio u otras variables previas. La prueba estadística evalúa evidencia contra una referencia; la interpretación causal exige diseño y argumentos adicionales.
+}
+
+\par\medskip\noindent\hyperref[resueltos:12]{Ejercicios resueltos, pág.~\pageref*{resueltos:12}}. \hyperref[propuestos:12]{Ejercicios propuestos, pág.~\pageref*{propuestos:12}}.

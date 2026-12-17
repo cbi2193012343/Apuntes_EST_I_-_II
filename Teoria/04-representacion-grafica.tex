@@ -1,0 +1,114 @@
+\section{Elegir y leer una gráfica}\label{teoria:4}
+
+Una gráfica responde mejor cuando se elige a partir de una pregunta: comparar categorías, describir una distribución, seguir cambios en el tiempo o examinar dos variables. El título, las unidades y el denominador deben permitir leerla sin adivinar cómo se construyó.
+
+\paragraph{Barras y líneas.}
+Una \textbf{gráfica de barras} compara categorías mediante longitudes. Con respuestas bajo, medio y alto de frecuencias 2, 5 y 3, las alturas son esos tres conteos. El eje de frecuencias comienza en cero para que las longitudes sean comparables. Las categorías ordinales conservan su orden. Una \textbf{gráfica de líneas} une observaciones ordenadas en el tiempo; una separación temporal doble debe ocupar una distancia horizontal doble. Un tramo sin información se identifica como ausencia, sin reemplazarlo por cero.
+
+
+
+\paragraph{Histogramas y área.}
+\begin{cajaformula}{densidad de frecuencia}
+Un \textbf{histograma} representa intervalos de una variable cuantitativa con rectángulos contiguos. Si todos tienen la misma amplitud, usar frecuencias como alturas conserva las comparaciones. Con amplitudes distintas, se usa la \textbf{densidad de frecuencia}: $d_j=f_j/a_j$, donde $a_j$ es la amplitud de la clase $j$. El área $a_jd_j=f_j$ representa el conteo. Para áreas que suman uno se utiliza $h_j/a_j$.
+\end{cajaformula}
+
+\begin{ejemplo}[Histograma con clases de igual amplitud]
+En un registro didáctico, doce estudiantes tardan $4,6,7,9,10,12,14,15,17,18,21,23$ minutos en llegar a un servicio universitario. Cada dato es el tiempo de un estudiante. Se quiere representar la distribución en $[0,10)$, $[10,20)$ y $[20,30)$. Un valor situado en un límite, como 10, entra en la clase que comienza en ese límite.
+
+Primero se cuentan los datos de cada clase. Después se calcula su amplitud $a_j$ y la altura $d_j=f_j/a_j$. La tabla reúne las operaciones necesarias para dibujar los rectángulos.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Clase (min) & $f_j$ & $a_j$ (min) & $d_j=f_j/a_j$ & Área $a_jd_j$\\
+\midrule
+$[0,10)$ & 4 & 10 & $4/10=0.4$ & 4\\
+$[10,20)$ & 6 & 10 & $6/10=0.6$ & 6\\
+$[20,30)$ & 2 & 10 & $2/10=0.2$ & 2\\
+\midrule
+Total & 12 & & & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cada barra cubre su intervalo y alcanza la altura indicada. Las barras se tocan, porque el tiempo es cuantitativo. La comprobación final es $4+6+2=12$ estudiantes, igual a la suma de las áreas. Como todas las clases miden 10 minutos, las alturas también guardan las mismas proporciones que los conteos.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{Ilustraciones/04-histograma-anchos-iguales.pdf}
+\caption{Histograma construido con la primera tabla. La altura es la frecuencia dividida entre 10 minutos; el área de cada barra recupera el número de estudiantes.}
+\label{fig:04-histograma-iguales}
+\end{figure}
+
+\begin{ejemplo}[Histograma con clases de distinta amplitud]
+Un registro didáctico conserva los tiempos de espera de 60 personas agrupados en tres intervalos. Se quiere construir un histograma de \emph{densidad relativa}, cuyas áreas representen proporciones y sumen uno. La tabla parte de las frecuencias conservadas. Para cada clase se calcula $h_j=f_j/60$ y luego la altura $r_j=h_j/a_j$.
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Clase (min) & $f_j$ & $a_j$ (min) & $h_j=f_j/60$ & $r_j=h_j/a_j$ & Área $a_jr_j$\\
+\midrule
+$[0,10)$ & 20 & 10 & $1/3$ & $1/30$ & $1/3$\\
+$[10,30)$ & 30 & 20 & $1/2$ & $1/40$ & $1/2$\\
+$[30,40)$ & 10 & 10 & $1/6$ & $1/60$ & $1/6$\\
+\midrule
+Total & 60 & & 1 & & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los límites $0,10,30,40$ fijan los bordes de las barras. La clase central tiene el doble de anchura que cada clase vecina. Su altura es $1/40=0.025$ por minuto, menor que $1/30\approx0.0333$ de la primera, aunque contiene 30 personas frente a 20. Su área es $20(1/40)=1/2$. Las tres áreas suman $1/3+1/2+1/6=1$.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{Ilustraciones/04-histograma-anchos-distintos.pdf}
+\caption{Histograma de densidad relativa construido con la segunda tabla. El ancho representa minutos y el área representa la proporción de personas en cada intervalo.}
+\label{fig:04-histograma-distintos}
+\end{figure}
+
+Una \textbf{ojiva} dibuja frecuencias acumuladas frente a límites superiores; ayuda a leer qué proporción queda por debajo de un umbral.
+
+\paragraph{Caja y bigotes.}
+\begin{cajadefinicion}{diagrama de caja}
+Un \textbf{cuartil} divide una lista ordenada en cuatro partes. El segundo cuartil es la mediana; el primero y el tercero delimitan la mitad central. Una caja se extiende de $Q_1$ a $Q_3$ y marca la mediana. El rango intercuartílico es $RIC=Q_3-Q_1$. Una convención común coloca bigotes hasta los datos extremos que permanecen entre $Q_1-1.5RIC$ y $Q_3+1.5RIC$. Los valores fuera se dibujan por separado como candidatos a revisión. No se eliminan por aparecer aislados.
+\end{cajadefinicion}
+
+Para $Q_1=10$, mediana 15 y $Q_3=20$, $RIC=10$ y las cercas son $-5$ y 35. Un valor 40 queda fuera; el bigote superior llega al mayor dato observado no superior a 35, no necesariamente a 35. Las reglas para calcular cuartiles pueden cambiar entre programas y deben documentarse.
+
+\paragraph{Dispersión y lectura crítica.}
+\begin{cajadefinicion}{unidad del diagrama de dispersión}
+Un \textbf{diagrama de dispersión} sitúa un punto por par $(x_i,y_i)$: $x_i$ es el valor de una variable y $y_i$ el de otra, ambos para la misma unidad $i$. Una nube ascendente sugiere asociación positiva; una descendente, negativa. También se revisan curvas, grupos y puntos alejados. Una asociación entre zonas no describe necesariamente la asociación entre personas de esas zonas: esa confusión se llama \textbf{falacia ecológica}.
+\end{cajadefinicion}
+
+Una escala vertical truncada en un gráfico de líneas puede ayudar a leer cambios pequeños si queda declarada; en barras distorsiona directamente la comparación de longitudes. Para comparar territorios con poblaciones distintas suelen ser más informativas las tasas que los conteos. Para construcción e interpretación de gráficas, véanse \cite{mendenhall}, capítulo 1, y el tratamiento de visualización social de \cite{magallanes}.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/04-elegir-grafica.pdf}
+\caption{Ejemplos simulados de cuatro gráficas. En la serie temporal no hay observación en 2022: el segmento solo une los años registrados. En el histograma, la segunda clase tiene el doble de amplitud; sus áreas son $10(2)=20$ y $20(1.5)=30$. Cada punto de la dispersión corresponde a una misma unidad medida en dos variables.}
+\label{fig:04-elegir-grafica}
+\end{figure}
+
+\paragraph{Lectura guiada del diagrama de caja.}
+Para construir un diagrama de caja de manera reproducible:
+\begin{enumerate}[label=\arabic*)]
+    \item Ordenar los datos.
+    \item Calcular la mediana $Q_2$.
+    \item Calcular $Q_1$ y $Q_3$ con la convención declarada.
+    \item Obtener $RIC=Q_3-Q_1$.
+    \item Calcular cercas: $Q_1-1.5RIC$ y $Q_3+1.5RIC$.
+    \item Identificar valores atípicos potenciales.
+    \item Ubicar los bigotes en los extremos no atípicos.
+    \item Leer centro, dispersión, asimetría y casos que requieren revisión.
+\end{enumerate}
+
+\begin{ejemplo}[Lectura de una caja]
+En un registro didáctico de 15 estudiantes se ordenan las horas semanales de estudio independiente. La unidad es cada estudiante y la variable se mide en horas. Se desea construir un diagrama de caja e identificar posibles valores atípicos. Los datos ordenados son
+\[
+6,7,7,8,8,9,9,10,10,11,11,12,12,13,14,
+\]
+la mediana es $Q_2=10$. La mitad inferior es $6,7,7,8,8,9,9$, con $Q_1=8$; la superior es $10,11,11,12,12,13,14$, con $Q_3=12$. Entonces $RIC=4$ y las cercas son $2$ y $18$. No hay valores fuera de las cercas. La caja indica que la mitad central de las observaciones está entre 8 y 12.
+\end{ejemplo}
+
+\par\medskip\noindent\hyperref[resueltos:4]{Ejercicios resueltos, pág.~\pageref*{resueltos:4}}. \hyperref[propuestos:4]{Ejercicios propuestos, pág.~\pageref*{propuestos:4}}.

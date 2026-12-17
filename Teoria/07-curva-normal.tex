@@ -1,0 +1,82 @@
+\section{La campana normal y sus probabilidades}\label{teoria:7}
+
+Algunas mediciones se concentran alrededor de un centro y se vuelven menos frecuentes hacia los extremos. La \textbf{distribución normal} es un modelo simétrico con forma de campana. Un modelo es una representación matemática que se contrasta con los datos; una campana dibujada no demuestra que una variable sea normal.
+
+\paragraph{Centro, anchura y área.}
+Escribimos $X\sim N(\mu,\sigma^2)$ para expresar que una variable aleatoria $X$ sigue un modelo normal con media $\mu$ y varianza $\sigma^2>0$. Una \textbf{variable aleatoria} asigna un número al resultado de una observación cuyo valor aún no conocemos. La \textbf{densidad} es la altura de una curva cuya área sobre un intervalo da su probabilidad. El área total bajo la curva es 1. Una probabilidad mide la posibilidad de un evento en una escala de 0 a 1.
+
+La altura de la densidad en un valor posible $x$ se representa por $f(x)$. En su fórmula aparecen las constantes $\pi\approx3.14159$ y $e\approx2.71828$. La expresión $\exp(u)$ significa $e^u$, una potencia de base $e$. Con esa notación,
+\begin{cajaformula}{densidad normal}
+\[
+ f(x)=\frac{1}{\sigma\sqrt{2\pi}}
+       \exp\!\left[-\frac12\left(\frac{x-\mu}{\sigma}\right)^2\right].
+\]
+\end{cajaformula}
+La fórmula indica que la altura disminuye al alejarnos de $\mu$. Para resolver los ejercicios basta trabajar con áreas acumuladas, disponibles en tablas o calculadas con software.
+
+\paragraph{Estandarizar.}
+La \textbf{puntuación estándar} expresa una distancia al centro en unidades de desviación estándar:
+\begin{cajaformula}{puntuación estándar}
+\[
+ z=\frac{x-\mu}{\sigma}.
+\]
+\end{cajaformula}
+Si $\mu=50$, $\sigma=10$ y $x=65$, la resta da 15 y la división $15/10=1.5$. El valor está 1.5 desviaciones por encima del centro. Para $x=40$, $z=-1$, una desviación por debajo. La normal estándar tiene media cero y desviación uno.
+
+\paragraph{Áreas acumuladas.}
+La letra $\Phi$ se lee «fi». Definimos $\Phi(z)=\Prob(Z\le z)$, donde $Z$ es normal estándar. La notación $\Prob$ se lee ``probabilidad'' y $\le$ significa ``menor o igual''. Por simetría $\Phi(0)=0.5$ y $\Phi(-z)=1-\Phi(z)$. La probabilidad entre $a$ y $b$, con $a<b$, es
+\begin{cajaformula}{probabilidad normal entre dos cortes}
+\[
+ \Prob(a\le X\le b)=
+ \Phi\!\left(\frac{b-\mu}{\sigma}\right)
+ -\Phi\!\left(\frac{a-\mu}{\sigma}\right).
+\]
+\end{cajaformula}
+Para el modelo de media 50 y desviación 10, el intervalo de 40 a 60 corresponde a $-1\le Z\le1$. Usando $\Phi(1)=0.84134$ y $\Phi(-1)=0.15866$, el área es $0.68268$, aproximadamente 68.27\%.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/07-normal-estandarizacion.pdf}
+\caption{Modelo normal con $\mu=50$ y $\sigma=10$. El intervalo de 40 a 60 corresponde a $-1\le z\le1$. La probabilidad se representa mediante el área sombreada; la altura de la curva en un punto es una densidad, no la probabilidad de ese punto.}
+\label{fig:07-normal-estandarizacion}
+\end{figure}
+
+\paragraph{Encontrar un corte.}
+Un \textbf{cuantil} de probabilidad $p$ es un punto que deja esa proporción a su izquierda. En la normal estándar se escribe $z_p$ y satisface $\Phi(z_p)=p$. El percentil 90 de $N(50,10^2)$ es $50+1.28155\cdot10\approx62.82$. Despejar $x=\mu+z\sigma$ revierte la estandarización.
+
+\begin{cajapropiedad}{áreas del modelo normal}
+Los intervalos $\mu\pm\sigma$, $\mu\pm2\sigma$ y $\mu\pm3\sigma$ contienen aproximadamente 68.27\%, 95.45\% y 99.73\%, respectivamente, \emph{si el modelo es normal}. El signo $\pm$ pide considerar resta y suma.
+\end{cajapropiedad}
+Estas cifras no se trasladan automáticamente a ingresos con colas largas, conteos pequeños o puntuaciones cerca de sus límites. La probabilidad de un punto exacto en una variable continua es cero; la de un intervalo puede ser positiva. Véanse \cite{mendenhall}, capítulo 6, y \cite{wackerly}, sección 4.5.
+
+\Needspace{16\baselineskip}
+\paragraph{Una garantía sin suponer una campana.}
+Cuando la forma de la distribución es desconocida o presenta asimetría, la \textbf{regla de Chebyshev} permite establecer una proporción mínima alrededor de la media. Para usarla se necesitan la media poblacional $\mu$ y la desviación estándar poblacional $\sigma$, ambas finitas, con $\sigma>0$.
+\begin{cajapropiedad}{regla de Chebyshev}
+Elija un número $k>1$ para indicar cuántas desviaciones estándar se consideran a cada lado de la media. La regla asegura que, como mínimo, la fracción $1-1/k^2$ de los valores de la población está a menos de $k$ desviaciones estándar de la media. Si $X$ representa un valor de esa población, se escribe
+\[
+\Prob(\mu-k\sigma<X<\mu+k\sigma)\ge 1-\frac{1}{k^2}.
+\]
+El signo $\ge$ significa «por lo menos». La fracción real dentro del intervalo puede ser mayor.
+\end{cajapropiedad}
+
+Con $k=2$ la garantía es $1-1/4=0.75$, equivalente a 75\%. Con $k=3$ es $1-1/9=8/9\approx88.89\%$. La regla vale también para distribuciones no normales, siempre que la varianza exista. Si sólo se conocen la media y la desviación de una muestra, no se obtiene por ello una garantía para toda la población.
+
+La figura compara dos distribuciones de media cero y desviación estándar uno. Entre las líneas de $-2$ y $2$, el modelo normal contiene aproximadamente 95.45\%. El modelo discreto de la derecha contiene 76\%, apenas por encima del mínimo de 75\%. La desigualdad se cumple en ambos sin afirmar que sus porcentajes deban ser iguales.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{Ilustraciones/07-chebyshev.pdf}
+\caption{La cota de Chebyshev para el intervalo $\mu\pm2\sigma$ es 75\%. A la izquierda, el área normal central es 95.45\%. A la derecha, una distribución discreta asigna 76\% al centro y 12\% a cada valor $\pm\sqrt{25/6}\approx\pm2.04$, fuera del intervalo. Ambos modelos tienen media cero y varianza uno.}
+\label{fig:07-chebyshev}
+\end{figure}
+
+\begin{ejemplo}[Tiempos de traslado sin modelo normal]
+En un caso didáctico se conocen los tiempos diarios de traslado de los 400 estudiantes de un padrón. Su media poblacional es $\mu=30$ minutos y su desviación estándar poblacional es $\sigma=5$ minutos. No se ha supuesto una forma normal para esos tiempos. Se desea una garantía sobre la cantidad de estudiantes cuyo traslado queda a menos de dos desviaciones de la media.
+
+Los límites son $30-2(5)=20$ y $30+2(5)=40$ minutos. Chebyshev asegura que al menos $1-1/2^2=0.75$ de los 400 estudiantes tiene un tiempo estrictamente entre 20 y 40 minutos. El mínimo garantizado es $400(0.75)=300$ estudiantes. La proporción real podría ser mayor; para conocerla habría que contar los tiempos del padrón.
+\end{ejemplo}
+
+Esta regla sirve cuando se necesita una cota conservadora y se conoce la dispersión poblacional, pero la forma de la distribución no está establecida. En un modelo normal comprobado se pueden calcular probabilidades más precisas mediante áreas de la curva. Una cota para observaciones individuales tampoco es un intervalo de confianza para una media poblacional.
+
+\par\medskip\noindent\hyperref[resueltos:7]{Ejercicios resueltos, pág.~\pageref*{resueltos:7}}. \hyperref[propuestos:7]{Ejercicios propuestos, pág.~\pageref*{propuestos:7}}.

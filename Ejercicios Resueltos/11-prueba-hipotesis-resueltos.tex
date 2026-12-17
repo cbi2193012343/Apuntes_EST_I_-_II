@@ -1,0 +1,95 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:11}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 11-R01 FUENTE I09 NIVEL guiado
+\begin{ejercicio}\label{ej:11-R01}
+\textit{Autismo en México y en el mundo} \cite{I09}.
+
+Entre familias que acuden a un servicio de apoyo, contraste $H_0:\mu=50$ frente a $H_1:\mu\ne50$ minutos de traslado. Hay $n=100$ familias seleccionadas aleatoriamente, $\bar x=52$, $\sigma=10$ minutos supuesta conocida y observaciones independientes normales; $\alpha=0.05$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El error estándar es $10/\sqrt{100}=1$. La distancia estandarizada es $z=(52-50)/1=2$. Para la alternativa bilateral, $p_{\mathrm{valor}}=2[1-\Phi(2)]=2(0.02275)=0.04550$. Como 0.04550 es menor que 0.05, se rechaza la igualdad exacta de media. La diferencia estimada es 2 minutos y debe valorarse en su contexto. El resultado no identifica una causa ni asigna probabilidad a la hipótesis.
+\medskip
+
+% EJERCICIO 11-R02 FUENTE I16 NIVEL guiado
+\begin{ejercicio}\label{ej:11-R02}
+\textit{Violencia letal y feminicida: análisis espacial} \cite{I16}.
+
+Para una muestra aleatoria didáctica de 25 municipios, contraste bilateralmente tasa media de violencia letal de referencia 20 frente a media observada 22 registros por cien mil habitantes, con $s=5$ en las mismas unidades. Suponga independencia y normalidad razonable de tasas; use $\alpha=0.05$. El valor p de t con 24 grados de libertad para $|t|=2$ es 0.05694.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La desviación poblacional es desconocida. El error estándar estimado es $5/\sqrt{25}=1$ y $t=(22-20)/1=2$, con $gl=24$. El valor p bilateral 0.05694 supera 0.05: no se rechaza $H_0$. La diferencia observada de 2 unidades sigue siendo una estimación, pero la muestra no aporta evidencia suficiente al umbral fijado. Usar automáticamente una normal habría dado una decisión distinta y omitido incertidumbre por estimar la desviación.
+\medskip
+
+% EJERCICIO 11-R03 FUENTE I05 NIVEL guiado
+\begin{ejercicio}\label{ej:11-R03}
+\textit{Desplazamiento forzado al Estado de México} \cite{I05}.
+
+Entre 100 personas desplazadas seleccionadas para un ejemplo didáctico, 60 reportan inseguridad como motivo principal del cambio de residencia. Bajo independencia, contraste $H_0:p=0.5$ frente a $H_1:p\ne0.5$ con $\alpha=0.05$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La proporción observada es 0.6. Bajo $H_0$, los conteos esperados son 50 y 50 y el error estándar nulo es $\sqrt{0.5(0.5)/100}=0.05$. Por tanto $z=(0.6-0.5)/0.05=2$. El valor p normal bilateral aproximado es 0.0455 y se rechaza a 5\% con este método. Es una aproximación sin corrección de continuidad; una prueba binomial exacta puede dar un valor p distinto. El informe debe identificar el procedimiento utilizado.
+\medskip
+
+% EJERCICIO 11-R04 FUENTE I12 NIVEL guiado
+\begin{ejercicio}\label{ej:11-R04}
+\textit{Regulación emocional de cuidadores} \cite{I12}.
+
+Para detectar un aumento previamente definido en la media de una puntuación de regulación emocional de cuidadores, una prueba unilateral rechaza si $Z>1.645$. Bajo una alternativa didáctica concreta, $Z\sim N(2,1)$.
+
+Calcule potencia y error de tipo II usando $\Phi(-0.355)=0.36129$; el resultado depende de esa alternativa, no de cualquier cambio posible.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Bajo la alternativa, restamos su media: $\Prob(Z>1.645)=\Prob(Z-2>-0.355)=1-0.36129=0.63871$. Ésta es la potencia para la alternativa de media 2, aproximadamente 63.87\%. El error de tipo II es $\beta=1-0.63871=0.36129$. No usamos la distribución nula para calcular la potencia; se necesita especificar la distribución cuando existe la diferencia que interesa detectar.
+\medskip
+
+% EJERCICIO 11-R05 FUENTE I01 NIVEL guiado
+\begin{ejercicio}\label{ej:11-R05}
+\textit{Neurodiversidad en la educación superior} \cite{I01}.
+
+Una investigación sobre cuatro barreras educativas para estudiantes neurodivergentes planifica cuatro contrastes con valores p 0.010, 0.020, 0.200 y 0.700.
+
+Aplique Bonferroni con nivel familiar 0.05 y explique qué cambia.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El umbral individual es $\alpha/m=0.05/4=0.0125$. Sólo 0.010 queda por debajo; se rechaza únicamente su hipótesis. Sin corrección y comparando cada prueba con 0.05 se rechazarían las dos primeras, pero no se conservaría automáticamente el nivel familiar. Bonferroni controla la probabilidad de al menos un falso rechazo mediante la suma de riesgos individuales y no exige independencia entre las pruebas.
+\medskip
+
+\begin{ejercicio}\label{ej:11-R06}
+\textbf{Decisión e interpretación de una prueba.}
+
+Una secundaria implementa un programa de mediación escolar. Antes del programa, el promedio de reportes de conducta disruptiva era $\mu_0=14.2$ por semana. Después de un semestre se obtiene $n=64$, $\bar x=12.8$, $s=5.6$ y valor p unilateral de 0.038 para la hipótesis de reducción. Plantee las hipótesis, decida con $\alpha=0.05$ e interprete.
+\end{ejercicio}
+
+\noindent\textbf{Solución.}
+Las hipótesis son
+\[
+H_0:\mu=14.2,\qquad H_1:\mu<14.2.
+\]
+Como $p_{\mathrm{valor}}=0.038<0.05$, se rechaza $H_0$. Hay evidencia estadística, bajo el modelo usado, de que el promedio de reportes disminuyó. La conclusión debe acompañarse con magnitud del cambio, condiciones de implementación y posibles factores externos; el valor p no prueba por sí solo la causa del descenso.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:11-R20}
+\textbf{Tiempo de espera (datos simulados).} Se plantea comparar con 50 minutos. Una muestra aleatoria de 25 tiempos independientes tiene $\bar x=48$ y $s=10$ minutos. Suponga distribución aproximadamente normal. Para 24 grados de libertad, $t_{0.975}=2.064$ y el valor $p$ bilateral de $|t|=1$ es aproximadamente 0.327.
+\begin{enumerate}[label=\alph*)]
+\item Plantee $H_0$ y $H_1$ bilaterales y calcule el estadístico.
+\item Decida a $\alpha=0.05$ y construya el intervalo de confianza de 95\%.
+\item Relacione ambas respuestas y explique qué puede afirmarse sobre los dos minutos observados.
+\item Diga qué cambiaría en la interpretación si las unidades fueran sedes seleccionadas por conveniencia.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Se contrastan $H_0:\mu=50$ y $H_1:\mu\ne50$. Con $s=10$ y $n=25$, el error estándar estimado es $10/\sqrt{25}=2$ minutos. La distancia respecto a 50 es
+\[
+t=\frac{48-50}{2}=-1,\qquad gl=24.
+\]
+El valor $p\approx0.327$ supera 0.05: no se rechaza $H_0$, lo que no demuestra igualdad. El intervalo bilateral correspondiente es
+\[
+48\pm2.064(2)=[43.872,52.128]\ \text{minutos}.
+\]
+Incluye 50, en concordancia con la decisión de la prueba. La diferencia estimada es $-2$ minutos; valorar su importancia requiere un criterio sustantivo. Si las sedes se eligieron por conveniencia, el cálculo no corrige el posible sesgo de selección.\medskip
+
+\begin{ejercicio}\label{ej:11-R21}
+\textbf{Cuatro indicadores de acceso (datos simulados).} Una investigación planea cuatro contrastes para una misma familia de hipótesis y obtiene valores $p$: $0.008$, $0.019$, $0.030$ y $0.500$. Compare decisiones usando 5\% en cada prueba y usando Bonferroni para controlar la probabilidad familiar de al menos un falso rechazo a 5\%. Indique qué debe definirse antes de mirar los resultados.
+\end{ejercicio}
+\noindent\textbf{Solución.} Con umbral individual 0.05 se rechazan las tres primeras hipótesis. Bonferroni asigna $0.05/4=0.0125$ a cada prueba: sólo $0.008$ lo cruza. La corrección controla el riesgo de al menos un falso rechazo dentro de la familia mediante una cota y puede reducir potencia. Deben fijarse de antemano la familia de comparaciones, las hipótesis y la dirección de cada una; elegirlas después de ver los valores $p$ alteraría el procedimiento reportado.\medskip

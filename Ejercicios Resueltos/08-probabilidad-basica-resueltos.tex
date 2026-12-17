@@ -1,0 +1,99 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:8}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 08-R01 FUENTE I12 NIVEL guiado
+\begin{ejercicio}\label{ej:08-R01}
+\textit{Regulación emocional de cuidadores} \cite{I12}.
+
+En un grupo didáctico de 50 personas cuidadoras, 20 completaron ERQ ($A$), 15 completaron PACER ($B$) y 8 completaron ambos instrumentos. Al elegir uniformemente una persona del grupo, calcule probabilidades de unión, intersección y complemento de $A$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La intersección tiene 8 casos, por lo que $\Prob(A\cap B)=8/50=0.16$. La unión tiene $20+15-8=27$ casos y probabilidad $27/50=0.54$. El complemento de A tiene $50-20=30$ casos, con probabilidad 0.60. La resta de ocho en la unión evita contarlos dos veces. Estas probabilidades corresponden a seleccionar uniformemente una unidad de esa lista de 50.
+\medskip
+
+% EJERCICIO 08-R02 FUENTE I01 NIVEL guiado
+\begin{ejercicio}\label{ej:08-R02}
+\textit{Neurodiversidad en la educación superior} \cite{I01}.
+
+En una lista de 50 estudiantes, 20 recibieron un ajuste educativo ($A$), 15 reportaron una barrera institucional ($B$) y 8 cumplen ambas condiciones.
+
+Calcule $P(A\mid B)$ y decida si los eventos son independientes en esta lista.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Entre las 15 unidades de B, ocho también cumplen A, así que $\Prob(A\mid B)=8/15\approx0.5333$. En toda la lista, $\Prob(A)=20/50=0.4$. Como las dos probabilidades difieren, los eventos no son independientes en esa distribución. Se verifica también que $\Prob(A)\Prob(B)=0.4(0.3)=0.12$, distinto de $\Prob(A\cap B)=0.16$.
+\medskip
+
+% EJERCICIO 08-R03 FUENTE I08 NIVEL guiado
+\begin{ejercicio}\label{ej:08-R03}
+\textit{TDAH en universitarios mexicanos} \cite{I08}.
+
+En una población universitaria didáctica, los hombres ($B$) representan 40\% y la proporción que supera un umbral de cribado ($A$) se supone 22\% entre ellos y 13\% entre las mujeres.
+
+Calcule $P(B\mid A)$. Los porcentajes son redondeados para este ejercicio; superar el umbral no equivale a diagnóstico.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La parte de la población que cumple ambas condiciones es $P(A\cap B)=0.4(0.22)=0.088$. La parte con cribado positivo fuera de $B$ es $0.6(0.13)=0.078$. Por probabilidad total,
+\[
+P(A)=0.088+0.078=0.166.
+\]
+Así, por Bayes,
+\[
+P(B\mid A)=\frac{0.088}{0.166}\approx0.5301.
+\]
+Bajo la composición y los porcentajes didácticos, alrededor de 53\% de los resultados de cribado positivos corresponde a hombres; no es la misma pregunta que $P(A\mid B)=22\%$. La proporción cambiaría con la composición por sexo de la población.
+\medskip
+
+% EJERCICIO 08-R04 FUENTE I15 NIVEL guiado
+\begin{ejercicio}\label{ej:08-R04}
+\textit{Desigualdad en el acceso a educación media superior} \cite{I15}.
+
+En un estrato hipotético de jóvenes elegibles para media superior, se seleccionan tres de manera independiente y se supone probabilidad individual de acceso 0.2 para cada uno.
+
+Calcule la probabilidad de exactamente un acceso y de al menos uno; el supuesto homogéneo simplifica desigualdades reales de origen.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El conteo $Y$ sigue el modelo binomial con $m=3$ y $p=0.2$. Exactamente un caso favorable puede ocupar cualquiera de las tres posiciones:
+\[
+\Prob(Y=1)=\binom31(0.2)(0.8)^2=0.384.
+\]
+Para al menos uno se usa el complemento de ninguno:
+\[
+\Prob(Y\ge1)=1-\Prob(Y=0)=1-(0.8)^3=0.488.
+\]
+La esperanza es $mp=0.6$ y la varianza $mp(1-p)=0.48$. Estos cálculos requieren independencia y probabilidad constante entre ensayos.
+\medskip
+
+% EJERCICIO 08-R05 FUENTE I04 NIVEL guiado
+\begin{ejercicio}\label{ej:08-R05}
+\textit{Crimen organizado en el Centro Histórico} \cite{I04}.
+
+En una lista didáctica de diez residentes, cuatro declaran percibir presencia de grupos delictivos ($A$). Se seleccionan dos sin reemplazo.
+
+Calcule la probabilidad de que ambas personas cumplan $A$ y compárela con selección con reemplazo; no confunda percepción con delito observado.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Sin reemplazo, la primera probabilidad es $4/10$ y, si salió una afirmativa, quedan tres entre nueve: $(4/10)(3/9)=12/90=2/15\approx0.1333$. Mediante combinaciones, $\binom42/\binom{10}2=6/45=2/15$. Con reemplazo la lista se restaura, por lo que la probabilidad es $(4/10)^2=0.16$. Usar 0.16 sin reemplazo ignoraría la dependencia entre selecciones.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:08-R20}
+\textbf{Orientación institucional (datos simulados).} Entre 100 personas del grupo A, 60 recibieron orientación y 40 no; entre 100 del B, 30 recibieron y 70 no. Se elige una persona al azar de las 200.
+\begin{enumerate}[label=\alph*)]
+\item Calcule $P(\text{orientación})$ y $P(A\mid\text{orientación})$.
+\item Calcule $P(\text{orientación}\mid A)$ y $P(\text{orientación}\mid B)$.
+\item Evalúe si pertenencia a A y recibir orientación son independientes.
+\item Explique por qué las probabilidades condicionales de los dos primeros incisos no son intercambiables.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Hay $60+30=90$ personas orientadas entre 200, por lo que $P(O)=90/200=0.45$. Las probabilidades condicionales usan grupos de referencia diferentes:
+\[
+P(A\mid O)=\frac{60}{90}=\frac23,
+\qquad P(O\mid A)=\frac{60}{100}=0.60,
+\qquad P(O\mid B)=\frac{30}{100}=0.30.
+\]
+Si A y O fueran independientes, $P(O\mid A)$ sería igual a $P(O)=0.45$; no ocurre. La primera fracción usa a las 90 personas orientadas como denominador, mientras la segunda usa a las 100 personas de A. La asociación no demuestra que pertenecer a A cause la orientación.\medskip
+
+\begin{ejercicio}\label{ej:08-R21}
+\textbf{Resultado positivo de un filtro (datos simulados).} En una población, 10\% cumple la condición buscada. Un filtro da positivo al 80\% de quienes la cumplen y al 20\% de quienes no. Calcule la probabilidad de cumplir la condición tras un positivo y contraste con el 80\% de sensibilidad.
+\end{ejercicio}
+\noindent\textbf{Solución.} Por cada 100 personas esperadas, 10 cumplen la condición: 8 de ellas dan positivo. Entre las otras 90, 18 también dan positivo. Por tanto, $P(\text{condición}\mid +)=8/(8+18)=8/26\approx30.77\%$. Equivalentemente, $0.8(0.1)/[0.8(0.1)+0.2(0.9)]\approx0.3077$. El 80\% condiciona en quienes sí cumplen; el 30.77\% condiciona en quienes dieron positivo. La tasa base baja explica gran parte de la diferencia.\medskip

@@ -1,0 +1,348 @@
+\section{Fundamentos antes de programar}
+En Python se pueden escribir instrucciones en una consola o guardarlas en un archivo \texttt{.py} para repetir el análisis. El lenguaje distingue mayúsculas de minúsculas: \texttt{zona} y \texttt{Zona} son nombres distintos. Se usa el punto decimal y la sangría define qué instrucciones pertenecen a una función o condición. Los siguientes bloques usan registros didácticos de servicios comunitarios y se pueden ejecutar por separado.
+
+\subsection*{Variables, operaciones y salida}
+El signo \texttt{=} asigna un valor; \texttt{==} compara dos valores. Las operaciones son \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/} y \texttt{**} para potencias. Los paréntesis fijan el orden de cálculo. \texttt{\#} inicia un comentario. \texttt{print} muestra resultados y una cadena con prefijo \texttt{f} permite insertar variables y elegir decimales. Un entero es \texttt{int}, un decimal \texttt{float}, un texto \texttt{str} y un valor lógico \texttt{bool}.
+\begin{cajacodigo}{Python}
+# Resumen de tres visitas a un servicio comunitario
+personas = 24
+visitas = 3
+sin_servicio = 6
+por_visita = personas / visitas
+porcentaje = 100 * sin_servicio / personas
+print(f"por_visita={por_visita:.1f}; porcentaje={porcentaje:.1f}%")
+\end{cajacodigo}
+\begin{cajasalida}
+por_visita=8.0; porcentaje=25.0%
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Listas, índices y condiciones}
+Una lista \texttt{[...]} conserva el orden de los valores. Sus posiciones comienzan en 0; \texttt{tiempos\_min[1]} selecciona el segundo dato. \texttt{len} da la cantidad de elementos. Una comprensión de lista recorre valores y puede conservar sólo los que cumplen una condición como \texttt{>=}. \texttt{True} y \texttt{False} son valores lógicos.
+\begin{cajacodigo}{Python}
+tiempos_min = [12, 14, 18, 21]
+largos = [x for x in tiempos_min if x >= 18]
+print(f"segundo={tiempos_min[1]}; total={len(tiempos_min)}; "
+      f"largos={len(largos)}")
+\end{cajacodigo}
+\begin{cajasalida}
+segundo=14; total=4; largos=2
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Diccionarios y registros}
+Un diccionario guarda parejas \emph{clave: valor}. Una clave como \texttt{"si"} permite consultar un código sin recordar su posición. También sirve para reunir campos de una persona o de una zona. Las claves se escriben entre corchetes al consultar el diccionario; los textos van entre comillas.
+\begin{cajacodigo}{Python}
+codigos = {"si": 1, "no": 0}
+registro = {"zona": "Norte", "edad": 22, "apoyo": True}
+print(f"codigo_si={codigos['si']}; "
+      f"zona={registro['zona']}; edad={registro['edad']}")
+\end{cajacodigo}
+\begin{cajasalida}
+codigo_si=1; zona=Norte; edad=22
+\end{cajasalida}
+
+\Needspace{19\baselineskip}
+\subsection*{Paquetes, conteos y tablas numéricas}
+\texttt{import} incorpora un paquete y \texttt{from ... import ...} incorpora una función. \texttt{Counter} cuenta respuestas por categoría. \texttt{np.array} crea una tabla numérica: \texttt{tabla[0,0]} es su primera celda y \texttt{shape[0]} indica el número de filas. Al recibir dos resultados de una función, una asignación como \texttt{frecuencia, limites = ...} los separa.
+\begin{cajacodigo}{Python}
+from collections import Counter
+import numpy as np
+respuestas = ["si", "no", "si"]
+frecuencia = Counter(respuestas)
+tabla = np.array([[30,20],[10,40]])
+print(f"si={frecuencia['si']}; celda={tabla[0,0]}; "
+      f"filas={tabla.shape[0]}")
+\end{cajacodigo}
+\begin{cajasalida}
+si=2; celda=30; filas=2
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Faltantes y funciones}
+\texttt{None} representa aquí un dato ausente, no el número cero. Una condición \texttt{is not None} selecciona las respuestas válidas. \texttt{def} crea una función; sus instrucciones van sangradas y \texttt{return} devuelve el cálculo. En arreglos de NumPy también puede aparecer \texttt{np.nan}: antes de resumir datos se debe documentar cómo se trataron los faltantes. Más adelante, \texttt{fig.savefig} guarda las gráficas.
+\begin{cajacodigo}{Python}
+from statistics import mean
+horas = [2, None, 4, 6]
+def media_valida(valores):
+    validas = [x for x in valores if x is not None]
+    return mean(validas)
+print(f"faltantes={horas.count(None)}; "
+      f"media_valida={media_valida(horas):.1f}")
+\end{cajacodigo}
+\begin{cajasalida}
+faltantes=1; media_valida=4.0
+\end{cajasalida}
+
+\section*{Ventajas y desventajas para investigación social}
+\textbf{Ventajas.} Python permite reunir cálculos, preparación de datos y visualizaciones en un mismo guion reproducible. La biblioteca estándar resuelve varios resúmenes descriptivos y NumPy y SciPy proporcionan los procedimientos de los capítulos posteriores. Las variables con nombres explícitos ayudan a documentar unidades y categorías de un estudio social.
+
+\textbf{Desventajas.} Para ejecutar todos los ejemplos es necesario instalar NumPy, SciPy y Matplotlib y registrar sus versiones. Los procedimientos mostrados no incorporan automáticamente pesos, estratos ni conglomerados de una encuesta; deben elegirse métodos apropiados para ese diseño. También hay que revisar las opciones de las pruebas, el tratamiento de faltantes y la confidencialidad de los registros. El código no corrige por sí solo un sesgo de selección ni demuestra causalidad.
+
+\section{Capítulo 1. Población, muestra y proporción}
+En una encuesta didáctica, 36 de 120 residentes con respuesta válida informan que conocen un servicio comunitario. La unidad es la persona encuestada. La proporción se refiere a esas respuestas y no se extiende por sí sola a toda la colonia.
+\begin{cajacodigo}{Python}
+respuestas_validas = 120
+conocen_servicio = 36
+proporcion = conocen_servicio / respuestas_validas
+print(f"proporcion={proporcion:.3f}; "
+      f"porcentaje={100*proporcion:.1f}%")
+\end{cajacodigo}
+\begin{cajasalida}
+proporcion=0.300; porcentaje=30.0%
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 2. Codificación de una escala}
+Cuatro estudiantes contestan un ítem didáctico de barreras para solicitar apoyo en una escala de 1 a 5. El ítem se codifica en sentido inverso con $6-x$. Las respuestas originales completas son 2, 4, 3 y 5.
+\begin{cajacodigo}{Python}
+from statistics import mean
+respuesta_original = [2, 4, 3, 5]
+respuesta_recodificada = [6-x for x in respuesta_original]
+valores = ",".join(map(str, respuesta_recodificada))
+print(f"recodificadas={valores}; "
+      f"media={mean(respuesta_recodificada):.2f}")
+\end{cajacodigo}
+\begin{cajasalida}
+recodificadas=4,2,3,1; media=2.50
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 3. Tabla de frecuencias}
+Diez personas califican la información recibida en un servicio como baja, media o alta. Son categorías ordinales y cada persona elige una sola. Las frecuencias completas son 2, 5 y 3, respectivamente.
+\begin{cajacodigo}{Python}
+from collections import Counter
+respuesta = ["bajo"]*2 + ["medio"]*5 + ["alto"]*3
+frecuencia = Counter(respuesta)
+print(f"bajo={frecuencia['bajo']}; "
+      f"medio={frecuencia['medio']}; alto={frecuencia['alto']}")
+\end{cajacodigo}
+\begin{cajasalida}
+bajo=2; medio=5; alto=3
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 4. Clases de un histograma}
+Doce estudiantes registran minutos de traslado a un servicio universitario. Los intervalos son $[0,10)$, $[10,20)$ y $[20,30)$. Un valor en el límite izquierdo pertenece a esa clase.
+\begin{cajacodigo}{Python}
+import numpy as np
+import matplotlib.pyplot as plt
+minutos = [4,6,7,9,10,12,14,15,17,18,21,23]
+limites = [0,10,20,30]
+frecuencia, _ = np.histogram(minutos, bins=limites)
+print("frecuencias=" + ",".join(map(str, frecuencia)))
+fig, ax = plt.subplots()
+ax.hist(minutos, bins=limites, color="#1e467d", edgecolor="white")
+ax.set(xlabel="Minutos de traslado", ylabel="Estudiantes")
+fig.savefig("histograma_traslados.png")
+plt.close(fig)
+\end{cajacodigo}
+\begin{cajasalida}
+frecuencias=4,6,2
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-histograma-traslados.pdf}
+\caption{Los doce tiempos de traslado agrupados en clases de diez minutos. Las alturas son 4, 6 y 2 estudiantes.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 5. Media y mediana}
+Cinco hogares rurales registran ingresos mensuales didácticos de 8, 9, 10, 11 y 52 miles de pesos. Los cinco valores están verificados. Se describen estos hogares, sin inferir un ingreso poblacional.
+\begin{cajacodigo}{Python}
+from statistics import mean, median
+ingreso_miles = [8,9,10,11,52]
+print(f"media={mean(ingreso_miles):.1f}; "
+      f"mediana={median(ingreso_miles):.1f} miles de pesos")
+\end{cajacodigo}
+\begin{cajasalida}
+media=18.0; mediana=10.0 miles de pesos
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 6. Varianza y desviación muestrales}
+Tres personas cuidadoras de una muestra didáctica registran 2, 4 y 6 horas semanales de apoyo. Ambas medidas muestrales usan divisor $n-1$.
+\begin{cajacodigo}{Python}
+from statistics import variance, stdev
+horas = [2,4,6]
+print(f"varianza={variance(horas):.1f}; "
+      f"desviacion={stdev(horas):.1f} horas")
+\end{cajacodigo}
+\begin{cajasalida}
+varianza=4.0; desviacion=2.0 horas
+\end{cajasalida}
+
+\Needspace{28\baselineskip}
+\subsection*{EDA de tiempos de espera}
+Una muestra didáctica de ocho personas atendidas en un centro comunitario registra tiempos de espera de 12, 14, 14, 16, 18, 20, 22 y 44 minutos. Los ocho registros están completos y el valor de 44 minutos fue confirmado. Un análisis exploratorio de datos (EDA) ordena y resume lo observado antes de elegir un modelo. Aquí la media es 20 minutos, la mediana 17, el rango 32 y la desviación muestral aproximadamente 10.25. La media supera la mediana porque el tiempo de 44 minutos eleva el promedio; el resumen se refiere sólo a estas ocho personas.
+\begin{cajacodigo}{Python}
+from statistics import mean, median, stdev
+import matplotlib.pyplot as plt
+tiempos_min = [12,14,14,16,18,20,22,44]
+n = len(tiempos_min)
+media = mean(tiempos_min)
+mediana = median(tiempos_min)
+rango = max(tiempos_min) - min(tiempos_min)
+s = stdev(tiempos_min)
+print(f"n={n}; media={media:.1f}; mediana={mediana:.1f}")
+print(f"rango={rango:.1f}; s={s:.2f} minutos")
+fig, ax = plt.subplots()
+ax.boxplot(tiempos_min, orientation="horizontal")
+ax.set(xlabel="Minutos de espera")
+fig.savefig("eda_espera.png")
+plt.close(fig)
+\end{cajacodigo}
+\begin{cajasalida}
+n=8; media=20.0; mediana=17.0
+rango=32.0; s=10.25 minutos
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-eda-espera.pdf}
+\caption{Distribución de los ocho tiempos de espera. El valor de 44 minutos fue comprobado y se conserva en el análisis.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 7. Normal y Chebyshev}
+En una población didáctica, el tiempo diario de traslado tiene media 30 y desviación estándar 5 minutos. El intervalo de 20 a 40 minutos está a dos desviaciones de la media. Chebyshev da una cota sin suponer normalidad; la segunda cifra requiere el modelo normal.
+\begin{cajacodigo}{Python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+media_min = 30
+desviacion_min = 5
+k = (40-media_min) / desviacion_min
+cota = 1 - 1/k**2
+area_normal = norm.cdf(k) - norm.cdf(-k)
+print(f"Chebyshev={cota:.4f}; normal={area_normal:.4f}")
+x = np.linspace(10,50,400)
+fig, ax = plt.subplots()
+ax.plot(x, norm.pdf(x,loc=media_min,scale=desviacion_min))
+ax.axvspan(20,40,color="#8fc9ab",alpha=.6)
+ax.set(xlabel="Minutos de traslado", ylabel="Densidad")
+fig.savefig("normal_chebyshev.png")
+plt.close(fig)
+\end{cajacodigo}
+\begin{cajasalida}
+Chebyshev=0.7500; normal=0.9545
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-normal-chebyshev.pdf}
+\caption{Intervalo de 20 a 40 minutos bajo el modelo normal: área de 95.45\%. Sin suponer normalidad, Chebyshev garantiza al menos 75\%.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 8. Probabilidades condicionales}
+Se pregunta por orientación institucional recibida este mes. En el grupo A, 30 personas responden sí y 20 no. En B, 10 responden sí y 40 no. Se selecciona al azar una de las cien personas.
+\begin{cajacodigo}{Python}
+import numpy as np
+tabla = np.array([[30,20],[10,40]])
+p_si = tabla[:,0].sum() / tabla.sum()
+p_A_dado_si = tabla[0,0] / tabla[:,0].sum()
+p_si_dado_A = tabla[0,0] / tabla[0,:].sum()
+print(f"P(si)={p_si:.2f}; P(A|si)={p_A_dado_si:.2f}; "
+      f"P(si|A)={p_si_dado_A:.2f}")
+\end{cajacodigo}
+\begin{cajasalida}
+P(si)=0.40; P(A|si)=0.75; P(si|A)=0.60
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 9. Estimación estratificada}
+Una facultad tiene 800 estudiantes en la sede A y 200 en B. Se seleccionan al azar 40 de A y 60 de B, con respuesta completa. Reportan una barrera de acceso a apoyos 20 y 12, respectivamente. La estimación poblacional pondera por tamaño de sede.
+\begin{cajacodigo}{Python}
+import numpy as np
+tamano_sede = np.array([800,200])
+muestra_sede = np.array([40,60])
+reportan_barrera = np.array([20,12])
+p_sede = reportan_barrera / muestra_sede
+p_ponderada = np.sum(tamano_sede/tamano_sede.sum()*p_sede)
+p_bruta = reportan_barrera.sum() / muestra_sede.sum()
+print(f"ponderada={p_ponderada:.2f}; bruta={p_bruta:.2f}")
+\end{cajacodigo}
+\begin{cajasalida}
+ponderada=0.44; bruta=0.32
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 10. Intervalo para una proporción}
+En una muestra aleatoria simple didáctica de 200 personas adultas independientes, 80 reportan acceso a un servicio durante el último año. Se calcula el intervalo normal aproximado de 95\% para la proporción poblacional. Hay 80 respuestas afirmativas y 120 negativas.
+\begin{cajacodigo}{Python}
+from scipy.stats import norm
+n = 200
+si = 80
+p = si / n
+z = norm.ppf(0.975)
+margen = z * (p*(1-p)/n)**0.5
+print(f"proporcion={p:.2f}; "
+      f"IC95=[{p-margen:.4f}, {p+margen:.4f}]")
+\end{cajacodigo}
+\begin{cajasalida}
+proporcion=0.40; IC95=[0.3321, 0.4679]
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 11. Contraste de una media}
+Una muestra aleatoria didáctica de 64 estudiantes tiene media de 32 horas semanales de estudio. Se contrasta la referencia de 30 horas y se supone conocida una desviación poblacional de 8 horas. El contraste bilateral usa la aproximación normal y observaciones independientes.
+\begin{cajacodigo}{Python}
+from scipy.stats import norm
+n = 64
+media_horas = 32
+referencia = 30
+sigma = 8
+z = (media_horas-referencia) / (sigma/n**0.5)
+p_bilateral = 2 * norm.sf(abs(z))
+print(f"z={z:.3f}; p={p_bilateral:.4f}")
+\end{cajacodigo}
+\begin{cajasalida}
+z=2.000; p=0.0455
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 12. Medias de grupos independientes}
+Dos muestras didácticas independientes de cinco hogares registran horas mensuales de atención en un servicio. A tiene 4, 5, 6, 7 y 8 horas; B tiene 7, 8, 9, 10 y 11. La prueba de Welch compara medias sin exigir varianzas iguales. Los grupos no se asignaron al azar y la diferencia no demuestra un efecto causal.
+\begin{cajacodigo}{Python}
+from statistics import mean
+from scipy.stats import ttest_ind
+horas_A = [4,5,6,7,8]
+horas_B = [7,8,9,10,11]
+prueba = ttest_ind(horas_A, horas_B, equal_var=False)
+print(f"mediaA={mean(horas_A):.1f}; "
+      f"mediaB={mean(horas_B):.1f}")
+print(f"t={prueba.statistic:.3f}; p={prueba.pvalue:.4f}")
+\end{cajacodigo}
+\begin{cajasalida}
+mediaA=6.0; mediaB=9.0
+t=-3.000; p=0.0171
+\end{cajasalida}
+
+\Needspace{45\baselineskip}
+\section{Capítulo 13. Asociación entre categorías}
+Una encuesta didáctica compara dos zonas independientes. En A, 30 personas recibieron orientación institucional y 10 no; en B, 20 la recibieron y 40 no. La prueba chi cuadrada examina independencia entre zona y respuesta. Todas las frecuencias esperadas superan cinco. Se desactiva la corrección de continuidad para reproducir el estadístico de Pearson.
+\begin{cajacodigo}{Python}
+import numpy as np
+from scipy.stats import chi2_contingency
+import matplotlib.pyplot as plt
+tabla = np.array([[30,10],[20,40]])
+prueba = chi2_contingency(tabla, correction=False)
+print(f"chi2={prueba.statistic:.3f}; "
+      f"p={prueba.pvalue:.5f}")
+porcentajes = 100*tabla/tabla.sum(axis=1,keepdims=True)
+x = np.arange(2)
+fig, ax = plt.subplots()
+ax.bar(x-.18,porcentajes[:,0],.36,label="Si")
+ax.bar(x+.18,porcentajes[:,1],.36,label="No")
+ax.set(xticks=x,xticklabels=["A","B"],ylabel="Porcentaje")
+ax.legend()
+fig.savefig("orientacion_zonas.png")
+plt.close(fig)
+\end{cajacodigo}
+\begin{cajasalida}
+chi2=16.667; p=0.00004
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-orientacion-zonas.pdf}
+\caption{Porcentaje que recibió orientación institucional dentro de cada zona. La comparación es descriptiva y no establece causalidad.}
+\end{figure}

@@ -1,0 +1,43 @@
+# Archivos temporales de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+
+# Resultados locales de compilaciones alternativas
+/Capitulos/*/*.pdf
+/01-introduccion-estadistica.pdf
+/main-ilustrado.pdf
+/main-revisado.pdf
+/EST 21Sep26.pdf
+
+# Cachés e informes generados
+__pycache__/
+*.pyc
+/editorial/informe_verificacion.json
+/editorial/revision_visual/
+/editorial/revision_ilustraciones/
+/editorial/respaldo_antes_*.zip
+
+# Material de una edición anterior que no forma parte del libro actual
+/main.md
+/MAPA_DEL_LIBRO.md
+/matriz_cobertura.md
+/Examenes/
+/editorial/ESTADO_ILUSTRACIONES.md
+/editorial/auditoria_coherencia_social.md
+/editorial/evaluacion_ejercicios_resueltos.md
+/editorial/informe_revision.md
+/editorial/construir_libro.py
+/editorial/ejercicios.py
+/editorial/teoria.py
+/editorial/lecturas.py
+/editorial/glosario.py
+/editorial/insertar_ilustraciones.py
+/Ilustraciones/manifest.json
+/Ilustraciones/verificacion.json
+*.listing

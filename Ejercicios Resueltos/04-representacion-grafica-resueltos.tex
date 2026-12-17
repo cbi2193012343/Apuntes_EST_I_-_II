@@ -1,0 +1,114 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:4}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 04-R01 FUENTE I16 NIVEL guiado
+\begin{ejercicio}\label{ej:04-R01}
+\textit{Violencia letal y feminicida: análisis espacial} \cite{I16}.
+
+Un registro didáctico clasifica quince expedientes territoriales en tres categorías principales mutuamente excluyentes A, B y C, con frecuencias 4, 8 y 3.
+
+Represente las frecuencias con barras y describa lo que permiten comparar; para estudiar homicidios, feminicidios y desapariciones reales no se presupone esa exclusividad.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El eje horizontal identifica categorías; el vertical cuenta unidades desde cero. Las alturas son 4, 8 y 3. Se separan las barras porque no representan intervalos continuos.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,width=.7\linewidth,height=4.5cm,ymin=0,ymax=10,symbolic x coords={A,B,C},xtick=data,ylabel={Frecuencia},nodes near coords]
+\addplot[fill=azulInstitucional!60] coordinates {(A,4)(B,8)(C,3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+B contiene ocho de quince unidades, $8/15\approx53.33\%$. El orden A, B, C no establece jerarquía sustantiva.
+\medskip
+
+% EJERCICIO 04-R02 FUENTE I05 NIVEL guiado
+\begin{ejercicio}\label{ej:04-R02}
+\textit{Desplazamiento forzado al Estado de México} \cite{I05}.
+
+En una muestra didáctica de personas desplazadas, el tiempo desde el cambio de residencia tiene 20 observaciones en $[0,10)$ meses y 30 en $[10,30)$.
+
+Determine alturas de un histograma de densidad absoluta y compruebe las áreas.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las amplitudes son 10 y 20 meses. Para conservar el área proporcional a la frecuencia, las alturas deben ser
+\[
+d_1=\frac{20}{10}=2,
+\qquad d_2=\frac{30}{20}=1.5.
+\]
+En efecto, las áreas son $10(2)=20$ y $20(1.5)=30$ observaciones.
+\begin{center}
+\begin{tikzpicture}[x=.17cm,y=1cm]
+\draw[->](0,0)--(32,0) node[right]{$x$};
+\draw[->](0,0)--(0,2.6) node[above]{$d$};
+\filldraw[fill=azulClaro](0,0) rectangle (10,2);
+\filldraw[fill=azulInstitucional!35](10,0) rectangle (30,1.5);
+\node[below] at (0,0){0};\node[below] at (10,0){10};\node[below] at (30,0){30};
+\node at (5,1){2};\node at (20,.75){1.5};
+\end{tikzpicture}
+\end{center}
+La segunda clase es más frecuente, aunque su concentración por unidad de anchura es menor.
+\medskip
+
+% EJERCICIO 04-R03 FUENTE I12 NIVEL guiado
+\begin{ejercicio}\label{ej:04-R03}
+\textit{Regulación emocional de cuidadores} \cite{I12}.
+
+Un programa hipotético registra 10, 15 y 12 personas cuidadoras que completaron un cuestionario de regulación emocional en tres años consecutivos.
+
+Indique cómo trazar la serie y calcule cambios; el conteo depende también de la cobertura anual del programa.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Los años se colocan a distancias iguales y los conteos en el eje vertical. Se sitúan $(1,10)$, $(2,15)$ y $(3,12)$, uniéndolos en ese orden. Los cambios son
+\[
+\begin{array}{lrr}
+ & \text{Casos} & \text{Relativo al año anterior}\\
+\text{Año 1 a 2} & 15-10=5 & 5/10=50\%\\
+\text{Año 2 a 3} & 12-15=-3 & -3/15=-20\%
+\end{array}
+\]
+Del primero al último año hay $12-10=2$ casos más, equivalentes a 20\% respecto al inicio. Unir los puntos facilita seguir el periodo observado; no demuestra una tendencia fuera de esos tres años.
+\medskip
+
+% EJERCICIO 04-R04 FUENTE I01 NIVEL guiado
+\begin{ejercicio}\label{ej:04-R04}
+\textit{Neurodiversidad en la educación superior} \cite{I01}.
+
+En una muestra de estudiantes, las horas semanales de estudio tienen mínimo 4, $Q_1=10$, mediana 15, $Q_3=20$, máximo no atípico 28 y un valor 40.
+
+Determine cercas y elementos del diagrama de caja.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} El rango intercuartílico es $RIC=20-10=10$. Las cercas son $10-1.5(10)=-5$ y $20+1.5(10)=35$. La caja va de 10 a 20, con línea en 15. Los bigotes alcanzan 4 y 28, que son datos observados dentro de las cercas. El valor 40 se marca por separado porque supera 35. Que la cerca inferior sea negativa no introduce un dato negativo. El 40 requiere revisión contextual, no eliminación automática.
+\medskip
+
+% EJERCICIO 04-R05 FUENTE I08 NIVEL guiado
+\begin{ejercicio}\label{ej:04-R05}
+\textit{TDAH en universitarios mexicanos} \cite{I08}.
+
+En datos agregados por facultad, las facultades con más recursos muestran mayor promedio de horas semanales de estudio. Un informe atribuye esa relación a cada estudiante y propone una causa.
+
+Evalúe ambas inferencias.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La gráfica contiene promedios de facultades y su unidad de análisis es institucional. Una asociación entre esos promedios no establece que cada estudiante con más recursos estudie más horas: sería una falacia ecológica. Tampoco identifica una causa, pues las facultades pueden diferir en composición, horarios y exigencia académica. Se debe informar la asociación entre facultades, revisar tamaños y denominadores, y estudiar datos individuales o un diseño causal antes de sostener las otras conclusiones.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:04-R20}
+\textbf{Comparación territorial (datos simulados).} En la colonia A, 40 de 200 personas reportan una barrera de transporte; en B, 30 de 100. Un gráfico de barras de conteos muestra A: 40 y B: 30, con eje vertical que comienza en 25.
+\begin{enumerate}[label=\alph*)]
+\item Calcule los porcentajes y decida qué magnitud graficar para comparar grupos.
+\item Explique dos lecturas engañosas del gráfico descrito.
+\item Indique qué título, ejes y denominadores exigiría en una versión corregida.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Los porcentajes comparables son
+\[
+A:\ \frac{40}{200}=20\%,\qquad B:\ \frac{30}{100}=30\%.
+\]
+A tiene más reportes absolutos por su base mayor, pero B tiene mayor porcentaje. Un eje de barras que arranca en 25 exagera la diferencia visual y los conteos solos ocultan los denominadores. La versión corregida usaría barras de porcentaje desde cero, el título ``Personas que reportan barrera de transporte por colonia'', un eje vertical porcentual y las anotaciones $n_A=200$, $n_B=100$. La gráfica no explica la causa de la diferencia.\medskip
+
+\begin{ejercicio}\label{ej:04-R21}
+\textbf{Histograma de tiempos (datos simulados).} Las clases de minutos $[0,10)$, $[10,30)$ y $[30,40)$ contienen 20, 40 y 20 observaciones. Halle las alturas de densidad de frecuencia, compruebe las áreas y explique por qué una barra de altura 40 para la clase central deformaría la figura.
+\end{ejercicio}
+\noindent\textbf{Solución.} Los anchos son 10, 20 y 10 minutos. Las densidades son $20/10=2$, $40/20=2$ y $20/10=2$ observaciones por minuto; las áreas son $2(10)=20$, $2(20)=40$ y $2(10)=20$. Con alturas iguales y anchos distintos, el área muestra los conteos correctos. Dar altura 40 a la clase central y 20 a las otras haría que sus áreas fueran 800, 200 y 200: comunicaría una concentración cuatro veces mayor, cuando la densidad es igual en las tres clases.\medskip

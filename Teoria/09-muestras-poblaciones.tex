@@ -1,0 +1,89 @@
+\section{Selección de muestras y variación entre muestras}\label{teoria:9}
+
+Una muestra útil necesita una relación defendible con la población de interés. Una lista de personas que respondieron voluntariamente puede describirse con precisión, aunque sus porcentajes no representen a quienes no participaron.
+
+\paragraph{Seleccionar unidades.}
+\begin{cajadefinicion}{marco y muestreo aleatorio simple}
+El \textbf{marco muestral} es la lista o procedimiento que identifica las unidades seleccionables. En un \textbf{muestreo aleatorio simple} sin reemplazo, todas las muestras de tamaño $n$ tienen igual probabilidad. Cada unidad tiene probabilidad de inclusión $n/N$. Un \textbf{muestreo sistemático} elige un arranque aleatorio y después cada $k$ unidades; una periodicidad de la lista relacionada con $k$ puede distorsionar la selección.
+\end{cajadefinicion}
+Antes de extrapolar una encuesta universitaria se comprueba si el marco incluye a estudiantes de todos los turnos y sedes. El azar dentro de una lista incompleta no corrige la exclusión de quienes nunca aparecieron en ella.
+
+\begin{cajadefinicion}{estratos y conglomerados}
+El \textbf{muestreo estratificado} divide la población en grupos definidos antes de seleccionar, llamados estratos, y toma una muestra en cada uno. En \textbf{muestreo por conglomerados} se seleccionan grupos, como escuelas o manzanas, y se observan todas sus unidades o una submuestra dentro de ellos.
+\end{cajadefinicion}
+En asignación proporcional, el estrato $h$, con tamaño $N_h$, recibe $n_h=nN_h/N$. Si dos estratos tienen 600 y 400 unidades y se necesitan 100, corresponden 60 y 40. Observar personas semejantes dentro de una misma escuela puede aportar menos información que observar el mismo número de personas independientes de escuelas distintas.
+
+Un muestreo de \textbf{conveniencia} incorpora unidades accesibles; uno por \textbf{cuotas} fija cantidades por categoría sin asegurar selección aleatoria dentro de ellas. La \textbf{no respuesta} ocurre cuando una unidad seleccionada no aporta información. Su efecto depende de si quienes responden difieren sistemáticamente de quienes no lo hacen.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/09-disenos-muestreo.pdf}
+\caption{Dos procedimientos distintos, representados de manera esquemática. En el muestreo estratificado se toma una muestra de cada estrato; en el ejemplo por conglomerados se selecciona uno de los grupos y se observan todas sus unidades. Los puntos rellenos identifican unidades seleccionadas.}
+\label{fig:09-disenos-muestreo}
+\end{figure}
+
+\paragraph{Cómo cambia un estadístico entre muestras.}
+El \textbf{error estándar} describe la desviación estándar de un estadístico entre muestras repetidas. Se abrevia $SE$, del inglés \textit{standard error}. La mayúscula en $\bar X$ recuerda que la media puede variar antes de observar la muestra; $\bar x$ representa la media de los datos ya obtenidos. Análogamente, $X_i$ es una observación aleatoria y $x_i$ su valor registrado. ``Igual distribución'' significa que las observaciones comparten el mismo modelo de probabilidades; no significa que tomen valores idénticos.
+
+La \textbf{distribución muestral} describe los valores que tomaría un estadístico al repetir el muestreo. Para observaciones independientes de una población con media $\mu$ y varianza finita $\sigma^2$, la media muestral tiene esperanza $\mu$ y \textbf{error estándar}
+\begin{cajaformula}{error estándar de la media}
+\[
+ SE(\bar X)=\frac{\sigma}{\sqrt n}.
+\]
+\end{cajaformula}
+Cuando $\sigma$ es desconocida se estima con $s/\sqrt n$. Con $s=12$ y $n=36$, resulta $12/6=2$. La desviación 12 describe diferencias entre personas; el error estándar 2 describe variación de medias entre muestras comparables.
+
+Multiplicar $n$ por cuatro reduce a la mitad $SE$, si el diseño y la dispersión se mantienen. Una muestra grande reduce error aleatorio, pero conserva un sesgo de cobertura si la lista excluye sistemáticamente unidades.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/09-error-estandar.pdf}
+\caption{En un modelo normal con media 40 y desviación 12, los individuos siguen teniendo la misma dispersión. Las medias de muestras independientes de tamaño 9 y 36 tienen errores estándar 4 y 2. Los ejes horizontales coinciden; los verticales tienen escalas diferentes para hacer legibles las densidades.}
+\label{fig:09-error-estandar}
+\end{figure}
+
+\paragraph{Límite central y población finita.}
+\begin{cajapropiedad}{teorema del límite central}
+El \textbf{teorema del límite central} explica que, bajo condiciones como independencia, igual distribución y varianza finita, la distribución de medias estandarizadas se aproxima a una normal al crecer $n$. La rapidez depende de la distribución original; $n=30$ no es una garantía universal. El teorema describe medias, no transforma en normales los datos individuales.
+\end{cajapropiedad}
+
+Para muestreo simple sin reemplazo en una población finita, el error estándar poblacional incorpora
+\begin{cajaformula}{corrección por población finita}
+\[
+ SE(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}}.
+\]
+\end{cajaformula}
+Aquí $\sigma^2$ usa divisor $N$. La raíz adicional es la \textbf{corrección por población finita}. Para estimarlo con la varianza muestral usual se usa $s\sqrt{(1-n/N)/n}$. Al observar toda la población no queda error de muestreo respecto a esa población, aunque puedan quedar errores de medición.
+
+\paragraph{Pesos y límites.}
+Una probabilidad de inclusión $\pi_i>0$ puede dar lugar al peso $w_i=1/\pi_i$. Una unidad con $\pi_i=0.1$ representa diez unidades bajo ese esquema. Las estimaciones de varianza para diseños complejos deben considerar estratos, conglomerados y pesos. Aplicar fórmulas de muestreo simple a una encuesta compleja puede subestimar la incertidumbre. Véanse \cite{levin}, muestras y poblaciones, y \cite{wackerly}, capítulo 7.
+
+\paragraph{La pregunta de fondo de la distribución muestral.}
+¿Hasta qué punto lo observado en una muestra refleja lo que ocurre en la población? Si un equipo entrevista a 400 personas, no puede asumir que su media muestral sea exactamente la media poblacional. Si repitiera el estudio muchas veces con muestras distintas, obtendría medias ligeramente diferentes. La distribución de todos esos posibles valores es la \textbf{distribución muestral} del estadístico.
+
+\begin{cajadefinicion}{distribución de muestreo de un estadístico}
+Sea $T$ un estadístico calculado a partir de una muestra aleatoria de tamaño $n$. La distribución de muestreo de $T$ es la distribución de probabilidad de los valores que tomaría $T$ a lo largo de todas las muestras posibles de ese tamaño bajo el mismo diseño y modelo.
+\end{cajadefinicion}
+
+\nota{
+La desviación estándar de los datos describe diferencias entre unidades observadas. El error estándar describe diferencias entre estadísticos que aparecerían al repetir el muestreo. Confundir ambas cantidades lleva a interpretar mal la precisión de encuestas e investigaciones sociales.
+}
+
+\paragraph{Tamaño de muestra y rendimientos decrecientes.}
+Como $SE(\bar X)=\sigma/\sqrt n$, duplicar $n$ no duplica la precisión. Para reducir el error estándar a la mitad, se requiere cuadruplicar el tamaño de muestra, siempre que la dispersión y el diseño se mantengan. Esta relación importa para decidir cuánto trabajo de campo adicional vale la pena financiar.
+
+\begin{ejemplo}[Confianza institucional]
+Para estimar la puntuación media de una escala didáctica de apoyo académico, se selecciona una muestra aleatoria de estudiantes. Si la desviación poblacional de la puntuación es $\sigma=18$ puntos y se toma una muestra de $n=36$, entonces
+\[
+SE(\bar X)=\frac{18}{\sqrt{36}}=3.
+\]
+Si se aumenta a $n=144$, el error estándar baja a
+\[
+\frac{18}{\sqrt{144}}=1.5.
+\]
+Cuadruplicar la muestra redujo el error a la mitad.
+\end{ejemplo}
+
+\par\medskip\noindent\hyperref[resueltos:9]{Ejercicios resueltos, pág.~\pageref*{resueltos:9}}. \hyperref[propuestos:9]{Ejercicios propuestos, pág.~\pageref*{propuestos:9}}.

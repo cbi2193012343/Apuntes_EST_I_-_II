@@ -1,0 +1,50 @@
+\section{Qué se mide y cómo se registra}\label{teoria:2}
+
+Para investigar discriminación podemos preguntar si ocurrió una experiencia, cuántas veces se reportó o cómo se valoró su intensidad. Estas preguntas producen datos distintos. Elegir una operación estadística comienza por reconocer qué significa cada respuesta.
+
+\paragraph{Clasificar una variable.}
+\begin{cajadefinicion}{variables cualitativas y cuantitativas}
+Una variable \textbf{cualitativa} clasifica unidades en categorías. En el nivel \textbf{nominal}, las categorías no tienen un orden inherente: tipo de institución o municipio. Los códigos 1 y 2 pueden identificar categorías, pero su promedio carece de interpretación como categoría. En el nivel \textbf{ordinal} hay un orden, como bajo, medio y alto, sin garantía de que las distancias sean iguales. Pasar de 1 a 2 en una respuesta de satisfacción no necesariamente equivale a pasar de 4 a 5.
+
+Una variable \textbf{cuantitativa} expresa una cantidad. Es \textbf{discreta} cuando sus valores posibles forman un conjunto contable, como el número de integrantes de un hogar. Es \textbf{continua} cuando el modelo admite cualquier valor dentro de un intervalo, como una duración. Un reloj puede redondear a minutos enteros, aunque el tiempo transcurra de forma continua.
+\end{cajadefinicion}
+
+\begin{cajadefinicion}{escalas de intervalo y razón}
+La escala de \textbf{intervalo} admite diferencias comparables, pero su cero es convencional. La escala de \textbf{razón} tiene un cero que indica ausencia de la cantidad y permite comparar cocientes entre valores.
+\end{cajadefinicion}
+Diez minutos de traslado son el doble de cinco; el año 2000 no es el doble de tiempo vivido que el año 1000. La clasificación depende del significado de la variable, no de que la columna contenga números. Esta distinción decide, por ejemplo, si un coeficiente de variación de tiempos tiene interpretación.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/02-tipos-medicion.pdf}
+\caption{Clasificar requiere interpretar el significado del dato. Discreta o continua describe los valores posibles; intervalo o razón describe las propiedades de la escala. Son distinciones diferentes: un código numérico de municipio sigue siendo una categoría nominal.}
+\label{fig:02-tipos-medicion}
+\end{figure}
+
+\paragraph{Del concepto a una regla de registro.}
+\begin{cajadefinicion}{operacionalización}
+La \textbf{operacionalización} establece cómo observar un concepto. Para ``acceso a un apoyo'' se necesita una regla: haber recibido al menos un servicio durante un periodo definido. Para ``ingreso'' hay que especificar si es personal o del hogar, bruto o disponible, mensual o anual y en qué moneda. Cambiar la definición puede modificar las cifras sin que cambie la realidad subyacente.
+\end{cajadefinicion}
+
+Un \textbf{diccionario de datos} documenta nombre, significado, unidad, categorías válidas y tratamiento de respuestas ausentes. Una \textbf{respuesta faltante} es información no disponible; no equivale a un valor cero. El cero en un ingreso puede ser una respuesta real. Los códigos 99 o $-1$ sólo se usan como faltantes si el diccionario lo declara y se excluyen de los cálculos que corresponda.
+
+\paragraph{Un indicador binario.}
+Una variable \textbf{binaria} toma dos valores. Si $y_i=1$ indica que la unidad $i$ cumple una condición y $y_i=0$ que no la cumple, la suma de los indicadores cuenta cuántas la cumplen. Entre $n$ respuestas válidas,
+\begin{cajaformula}{proporción a partir de indicadores}
+\[
+ \hat p=\frac{\sum_{i=1}^{n}y_i}{n}.
+\]
+\end{cajaformula}
+Con respuestas $1,0,1,1,0$, la suma es 3 y $\hat p=3/5=0.60$. Aquí tiene sentido promediar ceros y unos porque el promedio es una proporción. Si faltan dos respuestas de siete invitaciones, el 60\% describe las cinco respuestas válidas; la ausencia de las otras dos debe informarse.
+
+\paragraph{Cuestionarios y puntuaciones.}
+Un \textbf{ítem} es una pregunta o afirmación de un instrumento. Una respuesta tipo Likert ordena grados de acuerdo. Sumar varios ítems crea una puntuación, pero su uso exige explicar qué mide y cómo se calcula. La \textbf{fiabilidad} se refiere a la consistencia de una medición; la \textbf{validez}, a la evidencia que sostiene una interpretación y uso concretos de los resultados. Una puntuación consistente puede medir algo distinto de lo que se pretende.
+
+Un \textbf{índice} reúne varias mediciones mediante una regla explícita de combinación. Elegir los componentes y sus pesos determina qué aspecto del concepto resume. La \textbf{psicometría} estudia la medición de características psicológicas. En ese ámbito, el análisis factorial examina si varias preguntas comparten dimensiones, llamadas factores. Identificar esas dimensiones aporta información sobre la estructura de un cuestionario, pero su interpretación necesita también el contenido de las preguntas y las características de la población.
+
+En una escala de 1 a 5, invertir un ítem puede requerir $x^*=6-x$: una respuesta 2 pasa a 4. La regla sólo se aplica a los ítems que el instrumento identifica como invertidos. Un punto de corte de detección no sustituye un diagnóstico. Las escalas didácticas de los ejercicios son construcciones para practicar y no versiones validadas de los instrumentos de las investigaciones.
+
+La clasificación de datos y los resúmenes compatibles se apoyan en \cite{levin}, apartados sobre niveles de medición, y \cite{mendenhall}, capítulo 1. Para una lectura aplicada de variables y preguntas, véase \cite{ziller}.
+
+\par\medskip\noindent\hyperref[resueltos:2]{Ejercicios resueltos, pág.~\pageref*{resueltos:2}}. \hyperref[propuestos:2]{Ejercicios propuestos, pág.~\pageref*{propuestos:2}}.

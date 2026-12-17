@@ -1,0 +1,194 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:6}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 06-R01 FUENTE I14 NIVEL guiado
+\begin{ejercicio}\label{ej:06-R01}
+\textit{Actitudes universitarias hacia la IA generativa} \cite{I14}.
+
+Calcule la varianza muestral y la desviación estándar de la puntuación didáctica de utilidad percibida de la IA para $2,4,6$. Muestre las desviaciones.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La media es $(2+4+6)/3=4$. Las desviaciones son $2-4=-2$, $4-4=0$ y $6-4=2$; suman cero. Sus cuadrados son 4, 0 y 4, cuya suma es 8. Como se estima una varianza poblacional desde una muestra, $s^2=8/(3-1)=4$ y $s=\sqrt4=2$ puntos de una escala de 0 a 100. La varianza tiene unidades al cuadrado. La raíz devuelve la escala original y describe dispersión alrededor de la media, no la incertidumbre de la media.
+\medskip
+
+% EJERCICIO 06-R02 FUENTE I03 NIVEL guiado
+\begin{ejercicio}\label{ej:06-R02}
+\textit{Posición socioeconómica, discriminación y color de piel en México} \cite{I03}.
+
+Los ingresos mensuales de $2,4,6$ miles de pesos corresponden a los tres hogares de una población didáctica delimitada.
+
+Calcule varianza y desviación poblacionales y compare el divisor que usaría una muestra de hogares.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La media poblacional es 4 y la suma de desviaciones cuadradas es 8. Con $N=3$, $\sigma^2=8/3\approx2.6667$ y $\sigma=\sqrt{8/3}\approx1.6330$ miles de pesos. El cálculo muestral daría 4 y 2 porque divide entre $n-1=2$. Ninguna opción se elige por conveniencia: aquí la descripción abarca toda la población declarada y corresponde divisor 3.
+\medskip
+
+% EJERCICIO 06-R03 FUENTE I10 NIVEL guiado
+\begin{ejercicio}\label{ej:06-R03}
+\textit{Desplazamiento interno forzado por violencia} \cite{I10}.
+
+Para siete hogares desplazados, los tiempos didácticos desde la salida son $2,4,6,8,10,12,14$ meses.
+
+Calcule mediana, cuartiles y rango intercuartílico con la convención de medianas de mitades.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La lista ya está ordenada y la cuarta observación, 8, es la mediana. Se excluye del cálculo de las mitades: la inferior contiene $2,4,6$ y tiene mediana 4; la superior contiene $10,12,14$ y tiene mediana 12. Así $Q_1=4$, $Q_3=12$ y $RIC=12-4=8$ meses. El rango total es $14-2=12$. Se declara la convención porque otros métodos de percentiles pueden producir cuartiles diferentes con muestras pequeñas.
+\medskip
+
+% EJERCICIO 06-R04 FUENTE I17 NIVEL guiado
+\begin{ejercicio}\label{ej:06-R04}
+\textit{Actitudes hacia lesbianas y hombres homosexuales} \cite{I17}.
+
+Dos mediciones en escala de razón tienen medias 20 y 40 y desviaciones 4 y 12.
+
+Compare dispersión absoluta y relativa. Explique qué cambiaría para una escala de actitud.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La dispersión absoluta es mayor en B: 12 frente a 4. Los coeficientes son $CV_A=100(4/20)=20\%$ y $CV_B=100(12/40)=30\%$. También respecto a su media B es más variable. La comparación supone medias positivas y ceros sustantivos. Si los números fueran puntuaciones de actitud con cero convencional, esos coeficientes no tendrían una interpretación de razón defendible; se informarían desviaciones y distribución en una escala común.
+\medskip
+
+% EJERCICIO 06-R05 FUENTE I06 NIVEL guiado
+\begin{ejercicio}\label{ej:06-R05}
+\textit{Inseguridad y narcomenudeo en la Ciudad de México} \cite{I06}.
+
+En una escala didáctica de concentración de carpetas de investigación entre zonas, $x$ tiene media 10 y desviación 2 puntos. Para cambiar su origen y escala se define $y=3x+5$.
+
+Determine media, varianza y desviación nuevas; la transformación no altera el orden de zonas.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La media cambia a $3(10)+5=35$. Restar esa nueva media a cada valor transformado deja $3(x_i-10)$: el desplazamiento de 5 se cancela. Cada desviación se multiplica por 3 y su cuadrado por 9. La varianza original es $2^2=4$, así que la nueva es $9(4)=36$ y la desviación $\sqrt{36}=6$. Sumar una constante cambia el origen, pero no la dispersión.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:06-R20}
+\textbf{Horas de cuidado semanal (datos simulados).} Dos grupos de cuatro personas registran A: $8,10,10,12$ y B: $4,10,10,16$.
+\begin{enumerate}[label=\alph*)]
+\item Calcule media, varianza muestral y desviación estándar de cada grupo.
+\item Calcule $Q_1$, $Q_3$ y el rango intercuartílico con la convención de medianas de mitades.
+\item Explique qué oculta informar sólo la media.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Ambas medias son 10 horas. Primero se comparan las sumas de cuadrados y la desviación estándar muestral:
+\[
+\begin{aligned}
+A:\quad &\sum(x_i-10)^2=8,& s_A^2&=8/3\approx2.67,& s_A&\approx1.63;\\
+B:\quad &\sum(x_i-10)^2=72,& s_B^2&=72/3=24,& s_B&\approx4.90.
+\end{aligned}
+\]
+Para los cuartiles se toman las medianas de cada mitad:
+\[
+\begin{array}{lccc}
+&Q_1&Q_3&RIC\\
+A&9&11&2\\
+B&7&13&6
+\end{array}
+\]
+Las series comparten media, pero B muestra mayor heterogeneidad en horas de cuidados tanto por $s$ como por $RIC$.\medskip
+
+\begin{ejercicio}\label{ej:06-R21}
+\textbf{Una observación extrema (datos simulados).} Para $2,4,6,8,10,12,14$, determine $Q_1$, $Q_3$, $RIC$ y los límites de $1.5RIC$. Luego se agrega 40. ¿Se marca 40 como atípico y debe eliminarse automáticamente?
+\end{ejercicio}
+\noindent\textbf{Solución.} En los siete datos iniciales, las mitades son $(2,4,6)$ y $(10,12,14)$. Por tanto,
+\[
+Q_1=4,\quad Q_3=12,\quad RIC=8,
+\qquad [L,U]=[4-1.5(8),\,12+1.5(8)]=[-8,24].
+\]
+Al agregar 40, las mitades pasan a ser $(2,4,6,8)$ y $(10,12,14,40)$. Con la misma convención,
+\[
+Q_1=5,\quad Q_3=13,\quad RIC=8,
+\qquad U=13+1.5(8)=25.
+\]
+El 40 supera la nueva cerca superior. Se revisa su registro y contexto; la regla de caja no ordena eliminarlo.\medskip
+
+\begin{ejercicio}\label{ej:06-R22}
+\textbf{Hacinamiento por colonia (datos simulados).} Las proporciones porcentuales de diez colonias, ordenadas, son $2,3,4,5,6,7,8,9,10,20$. Calcule $D_8$, el primer quintil y el segundo tercil mediante rango más próximo. Precise qué unidad queda clasificada.
+\end{ejercicio}
+\noindent\textbf{Solución.} El octavo decil ocupa $\lceil10(0.8)\rceil=8$ y vale 9\%. El primer quintil ocupa $\lceil10(0.2)\rceil=2$ y vale 3\%. El segundo tercil ocupa $\lceil10(2/3)\rceil=7$ y vale 8\%. Son cortes de una lista de \emph{colonias}; no representan percentiles de hogares, porque cada colonia puede contener un número distinto de hogares. El 20\% final merece revisión contextual y no altera la definición de las posiciones.\medskip
+
+\begin{ejercicio}\label{ej:06-R23}
+\textbf{Carga de atención en cinco oficinas (datos simulados).} Las cargas relativas son $1,1,2,2,4$. Calcule desviación media absoluta, desviación estándar muestral, asimetría ajustada de Fisher--Pearson, segundo coeficiente de Pearson y exceso de curtosis descriptivo. Compare lo que dicen las dos medidas de asimetría.
+\end{ejercicio}
+\noindent\textbf{Solución.} La media y la mediana son 2. Las desviaciones son $-1,-1,0,0,2$; de ellas se obtienen
+\[
+DMA=\frac{1+1+0+0+2}{5}=0.8,
+\qquad s=\sqrt{\frac{6}{4}}\approx1.225.
+\]
+La suma de cubos centrados es 6. La asimetría ajustada de Fisher--Pearson resulta
+\[
+G_1=\frac{5}{12}\,\frac{6}{s^3}\approx1.361.
+\]
+En cambio, el segundo coeficiente de Pearson es $A_{P,2}=3(2-2)/s=0$. La coincidencia de media y mediana no demuestra simetría. Para la curtosis,
+\[
+m_2=\frac65=1.2,\qquad m_4=\frac{18}{5}=3.6,
+\qquad g_2=\frac{3.6}{1.2^2}-3=-0.5.
+\]
+Asimetría y curtosis describen aspectos distintos. Con sólo cinco oficinas, ambos coeficientes son sensibles al registro de carga 4.\medskip
+
+\begin{ejercicio}\label{ej:06-R24}
+\textbf{Perfil de ingresos de hogares rurales (datos simulados).} A partir de la pregunta por la distribución de ingresos en hogares rurales de \cite{I07}, se seleccionan diez hogares de una misma región y mes. Sus ingresos mensuales, en miles de pesos, son
+\[
+4,\ 5,\ 6,\ 6,\ 7,\ 8,\ 9,\ 11,\ 14,\ 30.
+\]
+Calcule manualmente media, mediana, moda, rango, varianza y desviación estándar muestrales, desviación media absoluta, coeficiente de variación, cuartiles por medianas de mitades, rango intercuartílico, noveno decil por rango más próximo, asimetría ajustada de Fisher--Pearson y exceso de curtosis descriptivo. Interprete el efecto del hogar de ingreso mayor sin excluirlo por su magnitud.
+\end{ejercicio}
+\noindent\textbf{Solución.} Los datos ya están ordenados. La unidad de análisis es el hogar y la variable es ingreso mensual del hogar, no ingreso por persona. La suma y el centro se obtienen primero:
+\[
+\sum x_i=4+5+6+6+7+8+9+11+14+30=100,
+\qquad \bar x=\frac{100}{10}=10.
+\]
+Los valores centrales son el quinto y el sexto, y sólo el 6 se repite:
+\[
+Me=\frac{7+8}{2}=7.5,\qquad Mo=6,
+\qquad R=30-4=26.
+\]
+Para hacer visibles los cálculos de dispersión y forma, agrupamos únicamente los dos hogares con ingreso 6. Escribimos $d_i=x_i-10$ y multiplicamos cada aporte por su frecuencia $f_i$. En esa fila, $d_i=6-10=-4$, por lo que
+\[
+f_i|d_i|=2(4)=8,\qquad
+f_id_i^2=2(16)=32.
+\]
+Para la forma, la misma fila aporta $2(-4)^3=-128$ y $2(-4)^4=512$. El hogar con ingreso 30, en cambio, aporta $(30-10)^2=400$ a la suma de cuadrados. Con estas reglas se completa la tabla:
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$x_i$&$f_i$&$f_id_i$&$f_i|d_i|$&$f_id_i^2$&$f_id_i^3$&$f_id_i^4$\\
+\midrule
+4&1&$-6$&6&36&$-216$&1296\\
+5&1&$-5$&5&25&$-125$&625\\
+6&2&$-8$&8&32&$-128$&512\\
+7&1&$-3$&3&9&$-27$&81\\
+8&1&$-2$&2&4&$-8$&16\\
+9&1&$-1$&1&1&$-1$&1\\
+11&1&1&1&1&1&1\\
+14&1&4&4&16&64&256\\
+30&1&20&20&400&8000&160000\\
+\midrule
+Suma&10&0&50&524&7560&162788\\
+\bottomrule
+\end{tabular}
+\end{center}
+La columna de desviaciones con signo suma cero, comprobación útil antes de elevar potencias. La varianza usa $n-1$ porque se trata de una muestra de hogares:
+\[
+s^2=\frac{524}{9}\approx58.22\ (\text{miles de pesos})^2,
+\qquad s=\sqrt{524/9}\approx7.63\ \text{miles de pesos}.
+\]
+La desviación absoluta media conserva unidades de ingreso. El coeficiente de variación es admisible porque el ingreso tiene cero sustantivo y la media es positiva:
+\[
+DMA=\frac{50}{10}=5\ \text{miles de pesos},
+\qquad CV=100\frac{7.6303}{10}\approx76.30\%.
+\]
+Las mitades ordenadas son $(4,5,6,6,7)$ y $(8,9,11,14,30)$. Con la convención declarada en el capítulo,
+\[
+Q_1=6,\qquad Q_3=11,\qquad RIC=11-6=5.
+\]
+El noveno decil por rango más próximo ocupa $\lceil10(0.9)\rceil=9$ y vale $D_9=14$ miles de pesos. Nueve de estos diez hogares no superan 14; el décimo registra 30. No se infiere de aquí un percentil de todos los hogares rurales de la región.
+
+Finalmente, con las sumas de potencias de la tabla y $s=\sqrt{524/9}$,
+\[
+G_1=\frac{10}{9\cdot8}\frac{7560}{s^3}\approx2.36.
+\]
+Para la curtosis descriptiva, $m_2=524/10=52.4$ y $m_4=162788/10=16278.8$; por ello,
+\[
+g_2=\frac{16278.8}{52.4^2}-3\approx2.93.
+\]
+La media (10) supera la mediana (7.5) y el ingreso de 30 alarga la cola derecha; las medidas de asimetría y curtosis reflejan esa observación extrema. La mitad central, de 6 a 11, describe otra parte de la historia distributiva. Conviene verificar el registro de 30 y, si es correcto, conservarlo y comunicar tanto centro como dispersión. Estas diez cifras no permiten evaluar el efecto de participar en un programa: para ello harían falta grupos comparables, diseño y periodo definidos.\medskip

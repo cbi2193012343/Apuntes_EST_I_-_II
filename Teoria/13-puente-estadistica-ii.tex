@@ -1,0 +1,148 @@
+\section{Dispersión, categorías y rangos}\label{teoria:13}
+
+Una pregunta puede referirse a la dispersión, a la composición de categorías o al orden de las observaciones. Cada caso necesita un contraste acorde con los datos.
+\begin{cajadefinicion}{métodos no paramétricos}
+Los métodos \textbf{no paramétricos} no fijan necesariamente una familia de distribuciones como la normal; siguen teniendo supuestos sobre independencia, escala y diseño.
+\end{cajadefinicion}
+Si dos grupos de hogares se ordenan por una respuesta ordinal, una prueba basada en rangos evita atribuir distancias numéricas no medidas entre categorías. Aun así, la prueba no convierte una muestra de conveniencia en representativa ni una asociación en un efecto causal.
+
+\paragraph{Igualdad de dos varianzas.}
+Para dos muestras independientes de poblaciones normales, la hipótesis $H_0:\sigma_1^2=\sigma_2^2$ se contrasta con
+\begin{cajaformula}{razón F de varianzas}
+\[
+ F=\frac{s_1^2}{s_2^2},\qquad gl_1=n_1-1,\quad gl_2=n_2-1.
+\]
+\end{cajaformula}
+La distribución F depende de dos grados de libertad: los del numerador y los del denominador, en ese orden. Sus valores son no negativos y su forma suele ser asimétrica. Un cuantil como $F_{0.975,9,9}$ deja 97.5\% del área a la izquierda en esa distribución concreta. Una razón cercana a uno corresponde a varianzas muestrales semejantes; cuánto puede alejarse por variación muestral depende de los tamaños.
+
+El numerador y denominador se fijan antes de calcular. Una prueba bilateral de nivel $\alpha$ rechaza si $F$ queda por debajo del cuantil $F_{\alpha/2,gl_1,gl_2}$ o por encima de $F_{1-\alpha/2,gl_1,gl_2}$. Con varianzas 36 y 9, $F=4$; los tamaños muestrales siguen siendo necesarios para decidir. La prueba F es sensible a desviaciones de normalidad.
+
+Una alternativa más resistente es la variante de \textbf{Levene centrada en medianas}, también llamada Brown--Forsythe. Para cada grupo $j$ se calcula $z_{ij}=|x_{ij}-\widetilde x_j|$, donde $\widetilde x_j$ es su mediana, y se aplica ANOVA a esos valores absolutos. Se estudia así si las distancias al centro cambian entre grupos. Véase \cite{wackerly}, capítulo 10, para la razón de varianzas, y \cite{mendenhall}, análisis de varianza y comprobación de supuestos.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/13-razon-varianzas.pdf}
+\caption{Distribución F con nueve grados de libertad en cada muestra, bajo independencia y normalidad. En una prueba bilateral al 5\%, los cortes son aproximadamente 0.248 y 4.026. Una razón observada de 4 aún queda dentro: comparar solo la razón con 1 no basta para decidir.}
+\label{fig:13-razon-varianzas}
+\end{figure}
+
+\paragraph{Enumeración: contar categorías.}
+En una tabla de $r$ filas y $c$ columnas, $O_{ij}$ es el conteo observado de la celda $(i,j)$. Bajo independencia entre las dos variables categóricas, el conteo esperado es
+\begin{cajaformula}{chi cuadrada de independencia}
+\[
+ E_{ij}=\frac{(\text{total fila }i)(\text{total columna }j)}{n},\qquad
+ \chi^2=\sum_{i=1}^{r}\sum_{j=1}^{c}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}.
+\]
+\end{cajaformula}
+La letra $\chi$ se lee ``ji''; el nombre habitual es \textbf{chi cuadrada}. Los grados de libertad son $(r-1)(c-1)$. Se requiere independencia entre unidades observadas; la independencia entre variables es precisamente lo que se contrasta. Las celdas contienen conteos, no porcentajes, y cada unidad entra una sola vez. En los ejemplos se exige que todos los esperados sean al menos 5 para usar la aproximación. En tablas pequeñas de $2\times2$ puede recurrirse a la prueba exacta de Fisher, que compara probabilidades de tablas compatibles con los totales marginales observados.
+
+Para la tabla $\left(\begin{smallmatrix}30&10\\20&40\end{smallmatrix}\right)$, los totales de fila son 40 y 60, y los de columna 50 y 50. Los esperados son $\left(\begin{smallmatrix}20&20\\30&30\end{smallmatrix}\right)$. Las contribuciones $5+5+3.3333+3.3333$ suman $16.6667$, con un grado de libertad. El tamaño descriptivo de asociación puede resumirse con $V$ de Cramér. En su fórmula, $\min(r-1,c-1)$ pide elegir el menor de los dos números:
+\begin{cajaformula}{V de Cramér}
+\[
+ V=\sqrt{\frac{\chi^2}{n\min(r-1,c-1)}}.
+\]
+\end{cajaformula}
+En el ejemplo $V\approx0.4082$. La asociación no determina por sí misma una dirección causal.
+
+La \textbf{bondad de ajuste} compara un único conjunto de categorías con probabilidades de referencia $p_j$. Los esperados y el estadístico son
+\[
+E_j=np_j,\qquad
+\chi^2=\sum_j\frac{(O_j-E_j)^2}{E_j}.
+\]
+Con $k$ categorías y probabilidades completamente fijadas, los grados de libertad son $k-1$. Si se estiman $q$ parámetros con esos mismos datos, en condiciones regulares se resta además $q$. Véase \cite{wackerly}, capítulo 14.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/13-observados-esperados.pdf}
+\caption{La tabla esperada conserva los totales marginales: 40 y 60 por fila, 50 y 50 por columna. Por ejemplo, $E_{11}=40(50)/100=20$. Las diferencias celda a celda alimentan el estadístico chi cuadrada. El color solo facilita la comparación; los números son los conteos.}
+\label{fig:13-observados-esperados}
+\end{figure}
+
+\paragraph{Signos y pares.}
+La \textbf{prueba de signos} utiliza sólo la dirección de diferencias pareadas independientes. Se excluyen diferencias cero y se cuenta el número $S$ de positivas entre las $n$ restantes. Bajo una distribución continua de diferencias con mediana cero, $S\sim\operatorname{Bin}(n,0.5)$. Una prueba bilateral exacta suma probabilidades de resultados tan extremos en ambas colas. Con seis diferencias positivas de seis no nulas, el valor p es $2(1/2)^6=0.03125$.
+
+La \textbf{prueba de rangos con signo de Wilcoxon} incorpora la magnitud relativa. Un rango indica una posición en una lista ordenada. Se ordenan los valores absolutos de las diferencias no nulas, se asignan rangos y se suman por separado los positivos ($W^+$) y negativos ($W^-$). Los empates reciben el promedio de sus posiciones. Bajo el modelo de diferencias independientes, continuas y simétricas alrededor de cero, los signos tienen igual probabilidad. La interpretación como desplazamiento de centro depende de esa simetría. Los ceros y empates exigen especificar la convención del programa. Véase \cite{wackerly}, secciones 15.3 y 15.4.
+
+\paragraph{Dos grupos independientes: Mann--Whitney.}
+Se ordenan conjuntamente las dos muestras y se suman los rangos del grupo 1, $R_1$. Con tamaños $n_1,n_2$,
+\begin{cajaformula}{estadístico de Mann--Whitney}
+\[
+ U_1=R_1-\frac{n_1(n_1+1)}2,\qquad U_2=n_1n_2-U_1.
+\]
+\end{cajaformula}
+Valores extremos sugieren diferencias entre distribuciones. Si A contiene $1,2,3$ y B contiene $4,5,6$, los rangos de A suman 6. De ahí,
+\[
+U_1=6-\frac{3(4)}{2}=0,\qquad U_2=3(3)-0=9.
+\]
+Hay $\binom63=20$ asignaciones equiprobables bajo intercambiabilidad. Sólo dos presentan separación completa en uno u otro sentido, por lo que el valor p bilateral exacto es $2/20=0.10$. Una separación visible con muestras pequeñas puede no bastar para rechazar a 5\%.
+
+Mann--Whitney no es en general una prueba exclusiva de medianas. Interpretarla como comparación de localización requiere formas y dispersiones comparables. La probabilidad de que un valor de A supere uno de B, contando medio punto para empates, puede estimarse por $U_1/(n_1n_2)$ con esta convención de $U_1$. Véase \cite{wackerly}, sección 15.6.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/13-rangos.pdf}
+\caption{Ordenación conjunta de A: $1,2,3$ y B: $4,5,6$, sin empates. Para A, la suma de rangos es 6 y $U_1=6-3(4)/2=0$. La separación es completa, pero con solo tres datos por grupo el valor p bilateral exacto es 0.10.}
+\label{fig:13-rangos}
+\end{figure}
+
+\paragraph{Varios grupos: Kruskal--Wallis.}
+Para $k$ grupos independientes se asignan rangos conjuntos, con suma $R_j$ en cada grupo de tamaño $n_j$, y total $N$. Sin empates,
+\begin{cajaformula}{Kruskal--Wallis sin empates}
+\[
+ H=\frac{12}{N(N+1)}\sum_{j=1}^{k}\frac{R_j^2}{n_j}-3(N+1).
+\]
+\end{cajaformula}
+Para corregir empates, $g$ recorre conjuntos de valores empatados y $t_g$ cuenta cuántas observaciones comparten cada valor. Si tres observaciones empatan, se incorpora $3^3-3=24$ a la suma. Una \textbf{permutación} reasigna las etiquetas de grupo entre los valores observados. Bajo una hipótesis que permite ese intercambio, comparar muchas o todas las reasignaciones ofrece una distribución de referencia. Reasignar etiquetas sólo es válido cuando el diseño y la hipótesis justifican su intercambiabilidad.
+
+Con empates de tamaños $t_g$, se divide por $C=1-\sum_g(t_g^3-t_g)/(N^3-N)$, si $C>0$. Una aproximación usa chi cuadrada con $k-1$ grados de libertad cuando los tamaños son adecuados. En muestras muy pequeñas se prefieren métodos exactos o de permutación. Un rechazo indica diferencias entre distribuciones; comparar medianas requiere supuestos adicionales de forma. Véase \cite{wackerly}, sección 15.7.
+
+\paragraph{Asociación por rangos y lectura de modelos.}
+La \textbf{correlación de Spearman} mide asociación monótona: tendencia de una variable a aumentar o disminuir cuando aumenta la otra. Se calcula como correlación de los rangos. Sin empates, para $n>1$ pares y diferencias de rangos $d_i$,
+\begin{cajaformula}{correlación de Spearman sin empates}
+\[
+ r_s=1-\frac{6\sum_i d_i^2}{n(n^2-1)}.
+\]
+\end{cajaformula}
+Con empates se asignan rangos medios y se calcula la correlación directamente sobre ellos. La \textbf{correlación de Pearson} mide asociación lineal entre variables cuantitativas con variación no nula:
+\begin{cajaformula}{correlación de Pearson}
+\[
+ r=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
+ {\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.
+\]
+\end{cajaformula}
+Ambas correlaciones van de $-1$ a 1. Un valor cero no descarta toda relación: Pearson puede ser cero ante una curva. La covarianza muestral se calcula mediante
+\[
+s_{xy}=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{n-1}.
+\]
+Cambia con las unidades, mientras la correlación $r=s_{xy}/(s_xs_y)$ no tiene unidades.
+
+Una \textbf{regresión lineal} aproxima la media de una respuesta mediante una recta:
+\[
+\widehat y=b_0+b_1x.
+\]
+En mínimos cuadrados simples, la pendiente y el intercepto se calculan por separado:
+\[
+b_1=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
+         {\sum_i(x_i-\bar x)^2},
+\qquad b_0=\bar y-b_1\bar x.
+\]
+El \textbf{residuo} de la unidad $i$ es la diferencia entre lo observado y lo predicho:
+\[
+e_i=y_i-\widehat y_i.
+\]
+La pendiente describe el cambio asociado de la respuesta por unidad de $x$. Si se comparan barrios por ingreso y acceso a servicios, la unidad de la pendiente depende de cómo se midió cada variable; extrapolar a barrios fuera del rango observado requiere una justificación.
+
+Las investigaciones también emplean regresión logística para respuestas binarias, análisis factorial para estudiar dimensiones de cuestionarios y emparejamiento para comparar unidades con características observadas semejantes. La logística modela una probabilidad entre cero y uno; el análisis factorial no convierte automáticamente un instrumento en válido; el emparejamiento no elimina por sí solo diferencias no observadas. Estos métodos se presentan como lectura de las fuentes, sin exigir su estimación en un curso introductorio. Véanse \cite{wackerly}, capítulos 11 y 15, y \cite{levin}, correlación.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/13-regresion-residuo.pdf}
+\caption{Para los tres pares simulados $(1,2),(2,3),(3,5)$, la recta de mínimos cuadrados es $\widehat y=1/3+1.5x$. El residuo se mide verticalmente desde la predicción hasta el dato. En $x=2$ es negativo porque la observación queda debajo de la recta. La pendiente describe asociación, no causalidad.}
+\label{fig:13-regresion-residuo}
+\end{figure}
+
+\par\medskip\noindent\hyperref[resueltos:13]{Ejercicios resueltos, pág.~\pageref*{resueltos:13}}. \hyperref[propuestos:13]{Ejercicios propuestos, pág.~\pageref*{propuestos:13}}.

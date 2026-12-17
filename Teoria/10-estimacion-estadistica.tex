@@ -1,0 +1,95 @@
+\section{Estimaciones y precisión}\label{teoria:10}
+
+Una media muestral ofrece un valor concreto, pero otra muestra produciría otro.
+\begin{cajadefinicion}{estimador, estimación e insesgamiento}
+La \textbf{estimación puntual} usa un estadístico para aproximar un parámetro. Un \textbf{estimador} es la regla de cálculo; una \textbf{estimación} es el valor que resulta con los datos observados. Un estimador es \textbf{insesgado} si su promedio entre muestras coincide con el parámetro bajo el diseño y modelo declarados.
+\end{cajadefinicion}
+En una encuesta sobre discriminación, $\hat p$ calculado de las respuestas válidas no deja de tener sesgo de cobertura porque su fórmula sea insesgada bajo muestreo simple. La precisión se relaciona con la dispersión entre muestras y no corrige por sí sola el marco de selección.
+
+\paragraph{Construir un intervalo.}
+\begin{cajadefinicion}{intervalo y nivel de confianza}
+Un \textbf{intervalo de confianza} combina estimación e incertidumbre. Elegimos un \textbf{nivel de confianza}, la proporción de intervalos que cubrirían el parámetro al repetir el procedimiento bajo sus supuestos. Denotamos ese nivel por $1-\alpha$, donde $\alpha$ es su complemento y se lee ``alfa''.
+\end{cajadefinicion}
+En un modelo normal con desviación poblacional conocida $\sigma$, el intervalo para $\mu$ es
+\begin{cajaformula}{intervalo normal para una media}
+\[
+ \bar x\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}.
+\]
+\end{cajaformula}
+Con 95\% de confianza, $\alpha=0.05$ y $z_{0.975}\approx1.96$. Para $\bar x=40$, $\sigma=10$ y $n=100$, el error estándar es 1. El \textbf{margen de error}, distancia desde la estimación hasta cada límite del intervalo simétrico, es $1.96(1)=1.96$. El intervalo va de 38.04 a 41.96.
+
+El parámetro se considera fijo. El procedimiento tiene cobertura de 95\%; no se asigna aquí una probabilidad de 95\% a que el parámetro fijo esté en el intervalo ya calculado. El intervalo se refiere a la media, no al 95\% de las personas. Una muestra sesgada puede producir un intervalo estrecho alrededor de un valor inadecuado.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/10-intervalos-confianza.pdf}
+\caption{Veinte medias simuladas de muestras normales independientes con $n=100$, $\mu=40$ y $\sigma=10$. Cada intervalo es $\bar x\pm1.96$. La recta marca el parámetro fijo; los trazos discontinuos identifican intervalos que no lo cubren. La cobertura del 95\% es una propiedad del procedimiento a largo plazo, no una cuota exacta en cada conjunto de veinte muestras.}
+\label{fig:10-intervalos-confianza}
+\end{figure}
+
+\paragraph{Cuando la desviación se estima.}
+Si $\sigma$ es desconocida, sustituimos por $s$ y usamos la \textbf{distribución t de Student}, que contempla la incertidumbre adicional. Sus colas son más amplias que las de la normal para muestras pequeñas.
+
+La notación $t_{0.975,8}$ identifica un punto de la distribución t con ocho grados de libertad que deja 97.5\% de probabilidad a la izquierda. Al reservar 2.5\% en cada cola, queda 95\% en el centro. Los dos subíndices tienen funciones distintas: el primero fija el área acumulada y el segundo la distribución de referencia. Esta lectura se conserva al usar cuantiles de otras distribuciones.
+
+Con observaciones independientes normales, el intervalo para la media es
+\begin{cajaformula}{intervalo t para una media}
+\[
+ \bar x\pm t_{1-\alpha/2,n-1}\frac{s}{\sqrt n}.
+\]
+\end{cajaformula}
+El subíndice $n-1$ indica grados de libertad. Con $n=9$, $s=6$, media 20 y $t_{0.975,8}=2.306$, el error estándar es 2 y el margen $2.306(2)=4.612$. El intervalo es $[15.388,24.612]$. Para muestras pequeñas importan especialmente asimetrías y valores extremos.
+
+\paragraph{Estimar proporciones.}
+Con $x$ respuestas que cumplen una condición entre $n$ observaciones independientes, $\hat p=x/n$. Una aproximación normal sencilla da
+\begin{cajaformula}{intervalo aproximado para proporción}
+\[
+ \hat p\pm z_{1-\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.
+\]
+\end{cajaformula}
+Se usa aquí cuando $n\hat p$ y $n(1-\hat p)$ son al menos 10; cerca de cero o uno, o con muestras pequeñas, son preferibles intervalos como Wilson o binomiales exactos. Con 60 de 100 respuestas, el error estándar es $\sqrt{0.6(0.4)/100}\approx0.04899$ y el intervalo aproximado de 95\% es $[0.5040,0.6960]$.
+
+\paragraph{Planear el tamaño.}
+Para margen $E>0$ en una media con dispersión de planificación $\sigma$, el tamaño inicial es $n_0=(z\sigma/E)^2$. Para una proporción de planificación $p_0$, $n_0=z^2p_0(1-p_0)/E^2$. El margen de una proporción se escribe en escala de 0 a 1: cinco puntos porcentuales son $E=0.05$. Si no hay información sobre $p_0$, usar 0.5 maximiza $p_0(1-p_0)$.
+\begin{cajaformula}{tamaño inicial para planificar una muestra}
+\[
+n_{0,\mathrm{media}}=\left(\frac{z\sigma}{E}\right)^2,
+\qquad n_{0,\text{proporción}}=\frac{z^2p_0(1-p_0)}{E^2}.
+\]
+\end{cajaformula}
+
+Con 95\% y $E=0.05$, $n_0=1.96^2(0.25)/0.05^2=384.16$, que se redondea hacia arriba a 385. Si esperamos respuesta de 80\%, deben invitarse al menos $\lceil385/0.8\rceil=482$ unidades. La previsión no elimina el sesgo de no respuesta. Para población finita bajo muestreo simple, una corrección habitual de planificación es $n=n_0/[1+(n_0-1)/N]$, con redondeo final hacia arriba. Véanse \cite{wackerly}, capítulo 8, y \cite{mendenhall}, estimación de muestras grandes y pequeñas.
+
+\paragraph{Ciclo completo de un estudio de prevalencia.}
+En estudios de prevalencia, frecuentes en ciencias sociales y salud pública, la estimación forma parte de un proceso más amplio:
+\begin{enumerate}[label=\arabic*)]
+    \item definir la población y el periodo;
+    \item definir operacionalmente la condición de interés;
+    \item seleccionar la muestra;
+    \item calcular $\hat p=x/n$;
+    \item estimar la incertidumbre mediante un intervalo;
+    \item reportar limitaciones de cobertura, no respuesta y medición.
+\end{enumerate}
+La prevalencia puntual se refiere a un momento; la prevalencia de periodo se refiere a haber presentado la condición durante un intervalo. No son intercambiables.
+
+\begin{ejemplo}[Intervalo para una proporción]
+En una muestra de $n=400$, 92 personas reportan haber experimentado discriminación laboral durante el último año. Entonces
+\[
+\hat p=\frac{92}{400}=0.23.
+\]
+El error estándar aproximado es
+\[
+\sqrt{\frac{0.23(0.77)}{400}}\approx0.0210.
+\]
+Un intervalo aproximado de 95\% es
+\[
+0.23\pm1.96(0.0210)=[0.1888,0.2712].
+\]
+La interpretación debe conservar población, periodo y forma de medición.
+\end{ejemplo}
+
+\paragraph{Estimación puntual y propiedades.}
+Un estimador puede ser insesgado, consistente o más eficiente que otro bajo ciertos supuestos. Estas propiedades no sustituyen el juicio de diseño. Una estimación precisa de una población mal cubierta puede ser inútil para la pregunta sustantiva. Por eso se reportan precisión estadística y calidad del proceso de observación.
+
+\par\medskip\noindent\hyperref[resueltos:10]{Ejercicios resueltos, pág.~\pageref*{resueltos:10}}. \hyperref[propuestos:10]{Ejercicios propuestos, pág.~\pageref*{propuestos:10}}.

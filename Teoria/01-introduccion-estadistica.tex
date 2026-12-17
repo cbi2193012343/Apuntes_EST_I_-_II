@@ -1,0 +1,50 @@
+\section{La pregunta estadística y los datos}\label{teoria:1}
+
+Una pregunta sobre acceso a la educación puede comenzar con una observación cercana: algunas personas llegan a una institución y otras encuentran obstáculos. Para estudiar esa diferencia necesitamos precisar a quiénes observamos, qué registramos y durante qué periodo. La \textbf{estadística} reúne métodos para organizar datos, describir sus variaciones y evaluar qué conclusiones admiten.
+
+\paragraph{De la pregunta al dato.}
+\begin{cajadefinicion}{unidad, variable y dato}
+Una \textbf{unidad de observación} es la entidad sobre la que se registra información: una persona, un hogar, una escuela o un municipio. Una \textbf{variable} es una característica que puede cambiar entre unidades, como el tiempo de traslado. Un \textbf{dato} es el valor registrado para una unidad: 35 minutos. La misma investigación puede tener varias variables, pero conviene conservar una fila por unidad y una columna por variable. Registrar dos visitas de la misma persona exige identificar que son observaciones relacionadas.
+\end{cajadefinicion}
+
+\begin{cajadefinicion}{población, muestra y censo}
+La \textbf{población} es el conjunto delimitado al que se refiere la pregunta. Una \textbf{muestra} es una parte de esa población. Un \textbf{censo} intenta observarla completa. El tamaño de la población se escribe $N$ y el de la muestra, $n$.
+\end{cajadefinicion}
+``Los estudiantes'' resulta impreciso; ``estudiantes inscritos en primer año de una universidad durante un trimestre'' fija un alcance comprobable. Un censo de una escuela no es automáticamente un censo de todas las escuelas: la población siempre se declara con su lugar y periodo.
+
+\paragraph{Descripción e inferencia.}
+\begin{cajadefinicion}{descripción, inferencia y alcance}
+La \textbf{estadística descriptiva} resume las unidades observadas. La \textbf{inferencia estadística} estudia qué puede aprenderse sobre una población a partir de una muestra y bajo determinadas condiciones de selección o de un modelo. Un \textbf{parámetro} describe una población; un \textbf{estadístico} se calcula con una muestra. La proporción poblacional se representa por $p$ y la muestral por $\hat p$; el acento indica que la segunda se utiliza como estimación de la primera.
+\end{cajadefinicion}
+
+El \textbf{muestreo} es el procedimiento para seleccionar una muestra. Una selección probabilística utiliza el azar con probabilidades de inclusión conocidas o calculables. Una probabilidad expresa la posibilidad de un resultado en una escala de cero a uno. Una muestra voluntaria, en cambio, depende de quién decide participar. Un \textbf{modelo} explicita relaciones y condiciones para interpretar los datos; sus \textbf{supuestos} son las condiciones que deben ser razonables para aplicar sus resultados.
+
+Obtener muchos datos no corrige automáticamente un \textbf{sesgo}, una desviación sistemática debida, por ejemplo, a excluir hogares sin internet de una encuesta digital. La incertidumbre por observar sólo una muestra es distinta de un error de registro o de una pregunta ambigua. Cada problema requiere una revisión diferente.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{Ilustraciones/01-poblacion-muestra.pdf}
+\caption{Población y muestra en un ejemplo simulado. Los cuatro puntos destacados pertenecen al conjunto de veinte unidades. Seleccionar una parte permite describirla; inferir sobre el conjunto requiere justificar cómo se eligió y qué supuestos se utilizan.}
+\label{fig:01-poblacion-muestra}
+\end{figure}
+
+\paragraph{Asociación y explicación.}
+Hay \textbf{asociación} cuando dos variables presentan un patrón conjunto. Una diferencia de ingresos entre grupos puede coexistir con diferencias de edad, escolaridad o lugar de residencia. Atribuir la diferencia a una causa requiere un diseño y supuestos adicionales. Una encuesta observacional describe lo que ocurre sin asignar las condiciones de comparación; un experimento asigna una intervención y, si la asignación es aleatoria, ayuda a separar su efecto de otras diferencias iniciales.
+
+Una \textbf{intervención} es una acción cuya consecuencia se desea estudiar, como ofrecer un apoyo. La pregunta causal compara lo que ocurriría con esa acción y sin ella para unidades comparables. El resultado que una misma unidad tendría bajo la condición alternativa se llama \textbf{contrafactual}; sólo una de las dos condiciones puede observarse para esa unidad en ese momento. Un \textbf{factor de confusión} es una característica relacionada tanto con la condición comparada como con la respuesta. Medirlo y justificar el diseño ayuda a examinar explicaciones alternativas.
+
+Una conclusión responsable nombra la población observada, el periodo, el denominador y el alcance del diseño. El contexto y la calidad de la medición forman parte del resultado. Para la distinción entre descripción, muestra e inferencia, véase \cite{levin}, capítulo introductorio; para formular preguntas e interpretar análisis, \cite{peng}, capítulos 3 y 9.
+
+\paragraph{Población, muestra y variable en una lectura inicial.}
+Una población no es ``mucha gente'', sino el conjunto total de unidades al que se refiere una pregunta. Una muestra no es cualquier conjunto de datos, sino la parte efectivamente observada de esa población. Una variable es la característica registrada en cada unidad.
+
+\begin{ejemplo}[Población, muestra y variable]
+Se quiere estudiar la estatura de estudiantes de una preparatoria. La población puede definirse como todos los estudiantes inscritos en esa preparatoria durante el ciclo escolar; la muestra, como 40 estudiantes seleccionados; la variable, como estatura en centímetros. Si se cambia la pregunta a ``número de materias reprobadas'', la unidad puede ser la misma, pero la variable cambia y también cambia la interpretación de sus valores.
+\end{ejemplo}
+
+\nota{
+Antes de calcular, pregúntese: ¿cuál es la unidad?, ¿cuál es la población?, ¿qué variable se registra?, ¿el dato es cualitativo, cuantitativo discreto o cuantitativo continuo?, ¿el denominador corresponde a la afirmación que se quiere hacer?
+}
+
+\par\medskip\noindent\hyperref[resueltos:1]{Ejercicios resueltos, pág.~\pageref*{resueltos:1}}. \hyperref[propuestos:1]{Ejercicios propuestos, pág.~\pageref*{propuestos:1}}.

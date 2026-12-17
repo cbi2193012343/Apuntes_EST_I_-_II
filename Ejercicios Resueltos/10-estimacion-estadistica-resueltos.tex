@@ -1,0 +1,114 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:10}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 10-R01 FUENTE I10 NIVEL guiado
+\begin{ejercicio}\label{ej:10-R01}
+\textit{Desplazamiento interno forzado por violencia} \cite{I10}.
+
+En un seguimiento hipotético de hogares desplazados, una muestra aleatoria independiente de $n=100$ tiempos desde la salida tiene media 40 meses y desviación poblacional supuesta conocida de 10 meses.
+
+Construya un intervalo de 95\% para la media, bajo el modelo normal declarado.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Con $\sigma$ conocida, usamos $\bar x\pm1.96\sigma/\sqrt n$. El error estándar es $10/10=1$ y el margen $1.96(1)=1.96$. Los límites son $40-1.96=38.04$ y $40+1.96=41.96$ meses. El procedimiento tiene cobertura de 95\% en muestreos repetidos bajo el modelo. El intervalo estima una media; no contiene necesariamente 95\% de los valores individuales.
+\medskip
+
+% EJERCICIO 10-R02 FUENTE I17 NIVEL guiado
+\begin{ejercicio}\label{ej:10-R02}
+\textit{Actitudes hacia lesbianas y hombres homosexuales} \cite{I17}.
+
+En una muestra aleatoria didáctica de nueve estudiantes, una puntuación continua de actitud en escala de 0 a 100 tiene media 20 y $s=6$ puntos. Suponga distribución poblacional normal y construya un intervalo de 95\% para la media usando $t_{0.975,8}=2.306$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Como la desviación poblacional es desconocida, se estima con $s$ y se usa t. Los grados de libertad son $9-1=8$, el error estándar es $6/\sqrt9=2$ y el margen $2.306(2)=4.612$. El intervalo es $[20-4.612,20+4.612]=[15.388,24.612]$ puntos de una escala de 0 a 100. La normalidad de las observaciones es relevante por el pequeño tamaño; independencia y selección también deben justificarse.
+\medskip
+
+% EJERCICIO 10-R03 FUENTE I06 NIVEL guiado
+\begin{ejercicio}\label{ej:10-R03}
+\textit{Inseguridad y narcomenudeo en la Ciudad de México} \cite{I06}.
+
+En una muestra aleatoria didáctica de 100 zonas urbanas independientes, 60 cuentan con registro completo de carpetas del periodo.
+
+Obtenga el intervalo normal aproximado de 95\% para la proporción de zonas con cobertura completa; la dependencia espacial exigiría otro cálculo.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La estimación es $\hat p=60/100=0.6$. Los conteos afirmativo y negativo son 60 y 40, ambos al menos 10. El error estándar estimado es $\sqrt{0.6(0.4)/100}=\sqrt{0.0024}\approx0.04899$. El margen es $1.96(0.04899)\approx0.09602$. Los límites son 0.50398 y 0.69602, o aproximadamente [50.40\%,69.60\%]. La aproximación supone un diseño o modelo binomial adecuado; no incorpora por sí sola sesgo de selección.
+\medskip
+
+% EJERCICIO 10-R04 FUENTE I13 NIVEL guiado
+\begin{ejercicio}\label{ej:10-R04}
+\textit{Desempeño, economía y voto gubernamental} \cite{I13}.
+
+Para estimar en una población de personas electoras la proporción que declara intención de votar por el partido gobernante, planee un tamaño con 95\% de confianza y margen de cinco puntos porcentuales bajo muestreo aleatorio simple, sin estimación previa. Después considere 80\% de respuesta prevista.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Se utiliza $p_0=0.5$ para maximizar la varianza de planificación. El margen es $E=0.05$. Así $n_0=1.96^2(0.5)(0.5)/0.05^2=384.16$. Redondear hacia arriba requiere 385 respuestas válidas. Para 80\% de respuesta, se invita a $\lceil385/0.8\rceil=\lceil481.25\rceil=482$. Se trata de una previsión, no de una garantía de respuesta ni de representatividad.
+\medskip
+
+% EJERCICIO 10-R05 FUENTE I02 NIVEL guiado
+\begin{ejercicio}\label{ej:10-R05}
+\textit{Estimación del feminicidio mediante homicidios en solitario} \cite{I02}.
+
+Dos diseños didácticos para estimar la media de tasas municipales de homicidios de mujeres producen intervalos A $[18,22]$ y B $[16,24]$ registros por cien mil mujeres, ambos de 95\%.
+
+Compare centro, margen y precisión. ¿Demuestra A mejor clasificación de los eventos?
+\end{ejercicio}
+
+\noindent\textbf{Solución.} A tiene centro $(18+22)/2=20$ y margen 2; B, centro 20 y margen 4. Bajo la misma escala y alcance, A es más preciso en términos de amplitud del intervalo. El nivel de confianza coincide. La amplitud sólo resume incertidumbre contemplada por el modelo: una pregunta mal definida puede dar un intervalo estrecho. No demuestra por sí sola mejor validez de medición ni elimina errores ajenos al muestreo.
+\medskip
+
+\begin{ejercicio}\label{ej:10-R06}
+\textbf{Prevalencia e incertidumbre.}
+
+En un estudio de prevalencia, 92 de 400 personas reportan haber experimentado discriminación laboral durante el último año. Obtenga $\hat p$, el error estándar aproximado y un intervalo normal de 95\%.
+\end{ejercicio}
+
+\noindent\textbf{Solución.}
+\[
+\hat p=\frac{92}{400}=0.23.
+\]
+El error estándar aproximado es
+\[
+\sqrt{\frac{0.23(0.77)}{400}}\approx0.0210.
+\]
+El margen de 95\% es $1.96(0.0210)\approx0.0412$, por lo que
+\[
+0.23\pm0.0412=[0.1888,0.2712].
+\]
+El intervalo estima la proporción de la población definida que reportaría esa experiencia bajo el mismo periodo y forma de medición.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:10-R20}
+\textbf{Encuesta de acceso a apoyos (datos simulados).} En una muestra aleatoria simple de 400 personas independientes, 240 reportan acceso. Use el intervalo normal aproximado de 95\% para una proporción y $z_{0.975}=1.96$.
+\begin{enumerate}[label=\alph*)]
+\item Compruebe las condiciones numéricas y construya el intervalo.
+\item Explique correctamente qué significa el 95\%.
+\item Para una encuesta futura, calcule el tamaño conservador que permita un margen de 4 puntos porcentuales y cuántas invitaciones se necesitan si se anticipa 80\% de respuesta.
+\item Señale un límite que el aumento de tamaño no corrige.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} La proporción observada es $\hat p=240/400=0.60$. Hay 240 casos afirmativos y 160 negativos, suficientes para la aproximación normal utilizada. El error estándar y el margen son
+\[
+\widehat{SE}=\sqrt{\frac{0.60(0.40)}{400}}\approx0.02449,
+\qquad E=1.96(0.02449)\approx0.0480.
+\]
+Así, el intervalo aproximado de 95\% es
+\[
+[\,0.60-0.0480,\ 0.60+0.0480\,]=[0.5520,0.6480].
+\]
+El 95\% describe la cobertura del \emph{procedimiento} al repetir el muestreo, no una probabilidad asignada al parámetro fijo tras observar estos datos. Para planear un margen de $0.04$ con $p_0=0.5$,
+\[
+n_0=\frac{1.96^2(0.25)}{0.04^2}=600.25
+\quad\Longrightarrow\quad 601\ \text{respuestas válidas}.
+\]
+Con respuesta prevista de 80\%, se necesitan $\lceil601/0.8\rceil=752$ invitaciones. Aumentarlas no elimina un posible sesgo de cobertura.\medskip
+
+\begin{ejercicio}\label{ej:10-R21}
+\textbf{Promedio de espera (datos simulados).} Dieciséis tiempos independientes y aproximadamente normales tienen $\bar x=20$ y $s=4$ minutos. Construya el intervalo de 95\% para la media con $t_{0.975,15}=2.131$. Compare su ancho con sustituir indebidamente el valor crítico por $1.96$ y explique por qué corresponde $t$.
+\end{ejercicio}
+\noindent\textbf{Solución.} El error estándar estimado es $4/\sqrt{16}=1$ minuto. Como se desconoce la desviación poblacional, corresponde el cuantil $t$ con 15 grados:
+\[
+20\pm2.131(1)=[17.869,22.131]\ \text{minutos}.
+\]
+El ancho total es 4.262 minutos. Sustituir indebidamente el cuantil por 1.96 daría $[18.04,21.96]$, de ancho 3.92, y reduciría la incertidumbre reconocida al estimar la desviación en una muestra pequeña. Ambos cálculos requieren selección defendible y normalidad razonable de los tiempos.\medskip

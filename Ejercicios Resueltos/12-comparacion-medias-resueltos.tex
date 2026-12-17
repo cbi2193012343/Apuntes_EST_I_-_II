@@ -1,0 +1,125 @@
+\Needspace{12\baselineskip}\section{Ejercicios resueltos}\label{resueltos:12}
+\subsection*{Ejemplos breves}
+
+% EJERCICIO 12-R01 FUENTE I08 NIVEL guiado
+\begin{ejercicio}\label{ej:12-R01}
+\textit{TDAH en universitarios mexicanos} \cite{I08}.
+
+Dos muestras aleatorias independientes de 25 estudiantes cada una tienen medias de 30 y 26 horas semanales de estudio, con desviaciones de 5 horas en ambos grupos. Bajo normalidad razonable, contraste igualdad de medias mediante Welch a 5\% y construya un intervalo.
+
+Use $t_{0.975,48}=2.0106$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Se fija el orden $D=\bar x_1-\bar x_2=4$ horas y se contrasta $H_0:\mu_1-\mu_2=0$ frente a una diferencia bilateral. Para Welch,
+\[
+SE(D)=\sqrt{\frac{25}{25}+\frac{25}{25}}=\sqrt2\approx1.4142,
+\qquad \nu=\frac{2^2}{1/24+1/24}=48.
+\]
+El estadístico es $t=4/1.4142\approx2.8284$, mayor que el corte bilateral 2.0106 en valor absoluto. Se rechaza a 5\%. El intervalo para la diferencia es
+\[
+4\pm2.0106(1.4142)\approx[1.1566,6.8434]\ \text{horas}.
+\]
+Los datos respaldan una diferencia de medias bajo el modelo; no identifican por sí solos su causa.
+\medskip
+
+% EJERCICIO 12-R02 FUENTE I15 NIVEL guiado
+\begin{ejercicio}\label{ej:12-R02}
+\textit{Desigualdad en el acceso a educación media superior} \cite{I15}.
+
+En cinco jóvenes se mide el tiempo diario de traslado escolar antes y después de un cambio de ruta. Las diferencias después menos antes son $2,4,3,5,6$ minutos.
+
+Contraste media de diferencias cero con normalidad de diferencias e independencia entre jóvenes. Use $t_{0.975,4}=2.7764$; el cambio temporal no demuestra por sí solo efecto de la ruta.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las cinco diferencias suman 20, así que $\bar d=20/5=4$. Las desviaciones respecto a esa media son $-2,0,-1,1,2$ y sus cuadrados suman 10. De ahí,
+\[
+s_d^2=\frac{10}{5-1}=2.5,
+\qquad SE(\bar d)=\frac{\sqrt{2.5}}{\sqrt5}\approx0.7071.
+\]
+La prueba pareada da $t=4/0.7071\approx5.6569$ con cuatro grados de libertad y $p\approx0.00481$. Se rechaza la diferencia nula a 5\%. El intervalo es
+\[
+4\pm2.7764(0.7071)\approx[2.0368,5.9632].
+\]
+Cada par aporta una diferencia; no se trataron las diez mediciones como independientes.
+\medskip
+
+% EJERCICIO 12-R03 FUENTE I04 NIVEL guiado
+\begin{ejercicio}\label{ej:12-R03}
+\textit{Crimen organizado en el Centro Histórico} \cite{I04}.
+
+Dos muestras independientes de residentes de distintas zonas tienen puntuaciones didácticas de percepción de inseguridad, en la misma escala, con tamaños 10 y 12, medias 15 y 12, y varianzas 4 y 9 puntos cuadrados. Bajo normalidad y el supuesto adicional de varianza poblacional común, calcule la prueba t combinada y use $t_{0.975,20}=2.0860$.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} La varianza común estimada pondera los grados de libertad de cada grupo:
+\[
+s_p^2=\frac{9(4)+11(9)}{10+12-2}=6.75,
+\qquad SE=\sqrt{6.75\left(\frac1{10}+\frac1{12}\right)}\approx1.1124.
+\]
+Con diferencia observada de 3 puntos, $t=3/1.1124\approx2.6968$ y $gl=20$. Supera 2.0860: se rechaza igualdad bilateral a 5\%. El intervalo es
+\[
+3\pm2.0860(1.1124)\approx[0.6795,5.3205]\ \text{puntos}.
+\]
+Esta prueba depende del supuesto de varianza común; Welch evita imponerlo.
+\medskip
+
+% EJERCICIO 12-R04 FUENTE I11 NIVEL guiado
+\begin{ejercicio}\label{ej:12-R04}
+\textit{Movilidad intergeneracional de egresados} \cite{I11}.
+
+Tres grupos independientes de egresados, clasificados por posición económica de origen, tienen ingresos mensuales didácticos en miles de pesos A: $2,3,4$; B: $4,5,6$; C: $6,7,8$. Bajo errores normales de varianza común, realice ANOVA. Para $F=12$ con grados 2 y 6, el valor p es 0.008. La comparación no identifica un efecto causal del origen.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las medias de grupo son 3, 5 y 7; la media general es 5. La variación entre grupos es
+\[
+SC_E=3(3-5)^2+3(5-5)^2+3(7-5)^2=24.
+\]
+En cada grupo, los cuadrados de las desviaciones suman 2; por tanto, $SC_D=3(2)=6$. Con $k=3$ y $N=9$, los cuadrados medios y la razón son
+\[
+CM_E=\frac{24}{2}=12,\qquad CM_D=\frac{6}{6}=1,
+\qquad F=\frac{12}{1}=12.
+\]
+Como $p=0.008<0.05$, se rechaza la igualdad global de medias. La fracción descriptiva entre grupos es $\eta^2=24/(24+6)=0.8$. Saber \emph{qué pares} difieren requiere comparaciones adicionales.
+\medskip
+
+% EJERCICIO 12-R05 FUENTE I18 NIVEL guiado
+\begin{ejercicio}\label{ej:12-R05}
+\textit{Feminicidios en León, 2016-2020} \cite{I18}.
+
+En dos grupos independientes de cinco zonas de León se registran índices de concentración territorial A: $10,12,14,16,18$ y B: $12,16,20,24,28$ puntos.
+
+Compare medias mediante Welch; use el valor p bilateral 0.10753 correspondiente al estadístico calculado. Indique cómo reproducir el análisis en R.
+\end{ejercicio}
+
+\noindent\textbf{Solución.} Las medias son 14 y 20, por lo que $D=\bar x_A-\bar x_B=-6$. Los cuadrados centrados suman 40 en A y 160 en B: $s_A^2=10$ y $s_B^2=40$. Para Welch,
+\[
+SE(D)=\sqrt{\frac{10}{5}+\frac{40}{5}}=\sqrt{10}\approx3.1623,
+\qquad t=\frac{-6}{\sqrt{10}}\approx-1.8974.
+\]
+Los grados aproximados son $\nu=100/17\approx5.8824$. Con $p\approx0.10753$ no se rechaza a 5\%. En R se definen los vectores con \texttt{c(...)} y se usa \texttt{t.test(A,B,var.equal=FALSE)}. Deben verificarse el orden A menos B, independencia, normalidad razonable para este tamaño y ausencia de errores de registro.
+\medskip
+
+\subsection*{Casos resueltos}
+\begin{ejercicio}\label{ej:12-R20}
+\textbf{Medición antes y después (datos simulados).} En cinco personas, las diferencias después menos antes en horas de trámite son $-2,-1,0,-3,-4$. Suponga diferencias independientes y aproximadamente normales. Para cuatro grados de libertad, $t_{0.975}=2.776$ y el valor $p$ bilateral de $|t|=2.828$ es aproximadamente 0.047.
+\begin{enumerate}[label=\alph*)]
+\item Explique por qué corresponde una prueba pareada y calcule $\bar d$, $s_d$ y el estadístico $t$.
+\item Obtenga el intervalo de confianza de 95\% para la diferencia media.
+\item Interprete resultado, magnitud y límite causal.
+\end{enumerate}
+\end{ejercicio}
+\noindent\textbf{Solución.} Son mediciones de las mismas cinco personas, de modo que se analizan diferencias. Éstas suman $-10$ horas y su media es $\bar d=-2$. Los cuadrados respecto a $-2$ suman 10:
+\[
+s_d^2=\frac{10}{4}=2.5,\qquad
+SE(\bar d)=\frac{\sqrt{2.5}}{\sqrt5}\approx0.7071.
+\]
+La prueba y el intervalo pareados dan
+\[
+t=\frac{-2}{0.7071}\approx-2.828,\quad gl=4,
+\qquad -2\pm2.776(0.7071)\approx[-3.963,-0.037]\ \text{horas}.
+\]
+El intervalo excluye cero y $p\approx0.047<0.05$. Se observa una reducción media de dos horas bajo el modelo; sin comparación adicional, el antes y después no permite atribuirla a una intervención.\medskip
+
+\begin{ejercicio}\label{ej:12-R21}
+\textbf{Grupos independientes (datos simulados).} Dos muestras independientes tienen A: $n_A=16$, $\bar x_A=40$, $s_A=8$; B: $n_B=25$, $\bar x_B=44$, $s_B=10$. Calcule el estadístico de Welch para A menos B, aproxime sus grados de libertad y decida bilateralmente a 5\% usando $t_{0.975,37}\approx2.026$. Explique por qué no se usa la prueba pareada.
+\end{ejercicio}
+\noindent\textbf{Solución.} El error estándar es $\sqrt{8^2/16+10^2/25}=\sqrt{4+4}=\sqrt8\approx2.828$. La diferencia estimada es $-4$, así que $t=-4/\sqrt8\approx-1.414$. Los grados de Welch son $(4+4)^2/[4^2/15+4^2/24]\approx36.92$. Como $|t|<2.026$, no se rechaza igualdad de medias a 5\% bajo los supuestos. Las observaciones de A y B pertenecen a personas diferentes; no hay pares individuales cuyas diferencias deban analizarse.\medskip

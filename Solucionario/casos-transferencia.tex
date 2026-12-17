@@ -1,0 +1,126 @@
+\section{Casos de transferencia}
+
+\subsection*{Herramientas matemáticas: ejercicio \ref*{ej:00-P20}}\phantomsection\label{sol:00-P20}
+Hay 160 respuestas válidas. El porcentaje afirmativo entre ellas es $70/160=43.75\%$. Entre las 200 invitaciones, el mínimo y el máximo posibles son
+\[
+\frac{70}{200}=35\%,\qquad \frac{70+40}{200}=55\%.
+\]
+Para superar la mitad se requiere $(70+x)/200>0.5$, es decir, $x>30$: al menos 31 faltantes afirmativos. Frente al 35\% previo, la diferencia válida es 8.75 puntos porcentuales y el cambio relativo es $8.75/35=25\%$. Estas comparaciones sólo son defendibles si población y definición de respuesta válida coinciden.
+
+\subsection*{Introducción: ejercicio \ref*{ej:01-P20}}\phantomsection\label{sol:01-P20}
+La población son los 800 estudiantes; la unidad es cada estudiante y la variable, reportar dificultades económicas. El estadístico observado es $90/200=45\%$. Se puede decir que 45\% de quienes respondieron las reportaron. No se justifica afirmar que 45\% de los 800 las tiene: el formulario es voluntario y faltan 600 respuestas. Una selección probabilística con seguimiento de no respuesta mejoraría la generalización. Sin medición temporal y comparación apropiada tampoco puede atribuirse la dificultad económica al transporte.
+
+\subsection*{Medición: ejercicio \ref*{ej:02-P20}}\phantomsection\label{sol:02-P20}
+El tercer ítem de Carla pasa de 2 a $6-2=4$; el de Diego, de 4 a 2. Con las respuestas válidas, las medias son
+\[
+\bar x_C=\frac{5+4+4}{3}=\frac{13}{3}\approx4.33,
+\qquad \bar x_D=\frac{2+2}{2}=2.
+\]
+Un cero no pertenece a la escala y confundiría ausencia de información con la categoría más baja. También se revisa si los ítems forman una puntuación comparable: promediar categorías ordinales trata sus distancias como equivalentes.
+
+\subsection*{Organización de datos: ejercicio \ref*{ej:03-P20}}\phantomsection\label{sol:03-P20}
+Entre respuestas válidas, los porcentajes afirmativos son $42/100=42\%$ en A y $48/80=60\%$ en B. Respondieron 100 de 120 y 80 de 120, respectivamente: 83.33\% frente a 66.67\% de respuesta válida. Si se consideran todas las invitaciones, los límites lógicos son
+\[
+A:\ \left[\frac{42}{120},\frac{62}{120}\right]=[35\%,51.67\%],
+\qquad
+B:\ \left[\frac{48}{120},\frac{88}{120}\right]=[40\%,73.33\%].
+\]
+Se superponen: sin conocer las respuestas faltantes no se puede ordenar con seguridad a los dos barrios entre todas las personas invitadas.
+
+\subsection*{Gráficas: ejercicio \ref*{ej:04-P20}}\phantomsection\label{sol:04-P20}
+Las amplitudes son 5, 10 y 5 horas. Al dividir cada frecuencia por su amplitud, las alturas del histograma quedan
+\[
+\frac{10}{5}=2,\qquad \frac{20}{10}=2,\qquad \frac{10}{5}=2
+\quad\text{observaciones por hora}.
+\]
+Sus áreas son 10, 20 y 10 observaciones. Si se usaran directamente las frecuencias como alturas, las áreas serían 50, 200 y 50; se exageraría la clase central. Los ejes deben identificar horas y densidad, y el título, población y periodo.
+
+\subsection*{Tendencia central: ejercicio \ref*{ej:05-P20}}\phantomsection\label{sol:05-P20}
+Las sumas de ingreso son $8(5)=40$ y $12(15)=180$ miles de pesos. Para describir a los veinte hogares, la media conjunta es
+\[
+\bar x=\frac{40+180}{8+12}=11\ \text{miles de pesos}.
+\]
+El promedio simple de las dos medias sería 10 y daría el mismo peso a grupos de distinto tamaño. Ni las medias ni los tamaños determinan la mediana conjunta: se necesitan los valores individuales o información suficiente para localizar los puestos centrales. La comparación no explica el origen de la diferencia.
+
+\subsection*{Dispersión: ejercicio \ref*{ej:06-P20}}\phantomsection\label{sol:06-P20}
+Ambas series tienen media 9. Las sumas de cuadrados centrados son 20 en A y 74 en B; por tanto,
+\[
+s_A^2=\frac{20}{3}\approx6.67,\quad s_A\approx2.58;
+\qquad s_B^2=\frac{74}{3}\approx24.67,\quad s_B\approx4.97.
+\]
+Con cuartiles por medianas de mitades se obtiene
+\[
+\begin{array}{lccc}
+&Q_1&Q_3&RIC\\
+A&7&11&4\\
+B&5.5&12.5&7
+\end{array}
+\]
+Las series comparten centro, pero B tiene mayor dispersión por ambas medidas. Estos resúmenes no identifican una causa.
+
+\subsection*{Curva normal: ejercicio \ref*{ej:07-P20}}\phantomsection\label{sol:07-P20}
+Los cortes tipificados son $-1$ y 2. El área del intervalo es
+\[
+P(85<X<130)=\Phi(2)-\Phi(-1)=0.97725-0.15866=0.81859.
+\]
+En 100 casos se esperan $100(0.81859)=81.859$, aproximadamente 82. El percentil 95 individual es $100+1.645(15)=124.675$. El conteo es una esperanza del modelo; la realización concreta fluctúa y depende de su adecuación a la población.
+
+\subsection*{Chebyshev: ejercicio \ref*{ej:07-P21}}\phantomsection\label{sol:07-P21}
+Con $k=2$, los límites son $40-2(6)=28$ y $40+2(6)=52$ minutos. Chebyshev garantiza al menos $1-1/2^2=0.75$ de las personas estrictamente dentro de ese intervalo. El mínimo es $200(0.75)=150$ personas; como máximo, 50 pueden quedar fuera del intervalo abierto. Es una cota y no permite conocer cuántas personas están realmente dentro sin revisar los tiempos individuales.
+
+\subsection*{Chebyshev: ejercicio \ref*{ej:07-P22}}\phantomsection\label{sol:07-P22}
+Para garantizar al menos 90\% se exige $1-1/k^2\ge0.90$. Esto equivale a $k^2\ge10$, de modo que el menor valor es $k=\sqrt{10}\approx3.1623$. Los límites son $600\pm100\sqrt{10}$ pesos, aproximadamente $283.77$ y $916.23$ pesos. La desigualdad garantiza al menos 90\% dentro del intervalo abierto, pero la proporción real puede ser mayor.
+
+\subsection*{Chebyshev: ejercicio \ref*{ej:07-P23}}\phantomsection\label{sol:07-P23}
+Los límites son $50\pm2(10)$, es decir, 30 y 70 minutos. Para A, el modelo normal da aproximadamente 95.45\% entre esos límites. Para B, Chebyshev garantiza al menos $1-1/2^2=75\%$ porque no requiere conocer la forma de la distribución. La cota no fija un porcentaje exacto. El 95.45\% depende del modelo normal comprobado para A y no se transfiere a B.
+
+\subsection*{Probabilidad: ejercicio \ref*{ej:08-P20}}\phantomsection\label{sol:08-P20}
+Hay 40 respuestas afirmativas entre 100: $P(\text{sí})=0.40$. Las dos preguntas condicionales producen resultados distintos:
+\[
+P(A\mid\text{sí})=\frac{30}{40}=0.75,
+\qquad P(\text{sí}\mid A)=\frac{30}{50}=0.60.
+\]
+A y ``sí'' no son independientes porque $P(\text{sí}\mid A)\ne P(\text{sí})$. El primer denominador son las 40 respuestas afirmativas; el segundo, las 50 personas del grupo A.
+
+\subsection*{Muestreo: ejercicio \ref*{ej:09-P20}}\phantomsection\label{sol:09-P20}
+Los porcentajes por estrato son $20/40=50\%$ y $12/60=20\%$. El porcentaje bruto es $32/100=32\%$, pero los estratos representan 80\% y 20\% de la población. La estimación ponderada es
+\[
+\widehat p_{\mathrm{est}}=0.8(0.5)+0.2(0.2)=0.44=44\%.
+\]
+Respeta la composición poblacional bajo la selección aleatoria y respuesta completa supuestas. Las probabilidades de inclusión difieren, $40/800=0.05$ y $60/200=0.30$; para estimar incertidumbre se necesitan las varianzas dentro de estratos y el diseño.
+
+\subsection*{Estimación: ejercicio \ref*{ej:10-P20}}\phantomsection\label{sol:10-P20}
+La proporción es $\hat p=100/400=0.25$ y los conteos 100 y 300 superan diez. El error estándar y el margen normales aproximados son
+\[
+\widehat{SE}=\sqrt{\frac{0.25(0.75)}{400}}\approx0.02165,
+\qquad E=1.96(0.02165)\approx0.04244.
+\]
+El intervalo es $[0.20756,0.29244]$. El 95\% es cobertura a largo plazo del procedimiento bajo sus supuestos, no probabilidad del parámetro fijo. Para planear un margen de 0.04 con $p_0=0.5$,
+\[
+n_0=\frac{1.96^2(0.25)}{0.04^2}=600.25
+\quad\Longrightarrow\quad 601\ \text{respuestas válidas}.
+\]
+Con 80\% de respuesta prevista se requieren $\lceil601/0.8\rceil=752$ invitaciones; esto no elimina sesgo de no respuesta.
+
+\subsection*{Hipótesis: ejercicio \ref*{ej:11-P20}}\phantomsection\label{sol:11-P20}
+Se contrastan $H_0:\mu=30$ y $H_1:\mu\ne30$. Con $SE=8/\sqrt{16}=2$, el estadístico es
+\[
+t=\frac{33-30}{2}=1.5,\qquad gl=15.
+\]
+Como $|t|<2.131$, no se rechaza $H_0$ al 5\%. El intervalo $33\pm2.131(2)=[28.738,37.262]$ minutos incluye 30. También incluye otras medias: no rechazar no prueba igualdad exacta.
+
+\subsection*{Comparación de medias: ejercicio \ref*{ej:12-P20}}\phantomsection\label{sol:12-P20}
+La media de las diferencias es $\bar d=3$ y los cuadrados centrados suman 10. Por tanto,
+\[
+s_d^2=\frac{10}{4}=2.5,\qquad s_d\approx1.581,
+\qquad SE(\bar d)=\frac{s_d}{\sqrt5}\approx0.7071.
+\]
+El estadístico pareado es $t=3/0.7071\approx4.243$ con cuatro grados, superior a 2.776. El intervalo es $3\pm2.776(0.7071)\approx[1.037,4.963]$ puntos. Hay evidencia de diferencia positiva bajo los supuestos, pero el cambio temporal no puede atribuirse a una intervención sin comparación adicional.
+
+\subsection*{Datos categóricos: ejercicio \ref*{ej:13-P20}}\phantomsection\label{sol:13-P20}
+Los porcentajes afirmativos son $12/20=60\%$ en A y $4/20=20\%$ en B. Los totales de columna son 16 y 24, de modo que en cada fila se esperan 8 afirmativas y 12 negativas; todos los esperados superan cinco. Las contribuciones producen
+\[
+\chi^2=2\left(\frac{16}{8}\right)+2\left(\frac{16}{12}\right)
+=\frac{20}{3}\approx6.667,\qquad gl=1.
+\]
+Supera 3.841 y se rechaza independencia a 5\%. La magnitud descriptiva es $V=\sqrt{(20/3)/40}\approx0.408$. Diferencias previas o factores comunes pueden explicar parte de la asociación; ésta no identifica una causa.

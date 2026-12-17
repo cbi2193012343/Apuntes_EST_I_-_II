@@ -1,0 +1,166 @@
+\documentclass[11pt,openany]{book}
+
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,inner=3.0cm,outer=2.4cm,top=2.7cm,bottom=2.7cm,headheight=15pt]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.},group-separator={,}}
+
+\usepackage[table]{xcolor}
+\definecolor{azulInstitucional}{RGB}{30,70,125}
+\definecolor{azulClaro}{RGB}{235,242,252}
+\definecolor{grisTexto}{RGB}{45,45,45}
+\definecolor{grisClaro}{RGB}{246,247,249}
+\definecolor{verdeSuave}{RGB}{236,248,241}
+\definecolor{rojoSuave}{RGB}{254,240,240}
+\definecolor{colorCentro}{RGB}{30,90,160}
+\definecolor{colorDisp}{RGB}{180,40,40}
+\definecolor{colorPos}{RGB}{20,120,70}
+\definecolor{colorFreq}{RGB}{140,80,20}
+\definecolor{colorCaja}{RGB}{120,60,160}
+\definecolor{azulSuave}{RGB}{235,243,255}
+\definecolor{amarilloSuave}{RGB}{255,249,230}
+\definecolor{moradoSuave}{RGB}{245,238,255}
+\definecolor{grisSuave}{RGB}{245,245,245}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{listings}
+\setlist{itemsep=0.25em,topsep=0.35em}
+
+\usepackage[most]{tcolorbox}
+\tcbset{
+  colback=grisClaro,
+  colframe=azulInstitucional,
+  arc=1.5mm,
+  boxrule=0.5pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small Estadística I y II}
+\fancyhead[RO]{\small Investigación social}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{azulInstitucional}}
+  {\chaptertitlename\ \thechapter}{1ex}{}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{azulInstitucional}}
+  {\thesection}{0.8em}{}
+\titleformat{\paragraph}[block]
+  {\normalfont\normalsize\bfseries}
+  {}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.5ex}{0.5ex}
+
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}[chapter]
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{ejemplo}{Ejemplo}[chapter]
+\newtheorem{ejercicio}{Ejercicio}[chapter]
+\newtheorem{observacion}{Observación}[chapter]
+\newtheorem{proposicion}{Proposición}[chapter]
+
+\newtcolorbox{cajaobjetivo}{colback=azulClaro,colframe=azulInstitucional,title=Objetivo}
+\newtcolorbox{cajanota}{colback=verdeSuave,colframe=black!35,title=Nota}
+\newtcolorbox{cajaalerta}{colback=rojoSuave,colframe=black!35,title=Cuidado}
+\newtcolorbox{cajadefinicion}[1]{colback=azulClaro,colframe=azulInstitucional,title={Definición: #1},breakable}
+\newtcolorbox{cajaformula}[1]{colback=grisClaro,colframe=azulInstitucional,title={Fórmula: #1},breakable}
+\newtcolorbox{cajapropiedad}[1]{colback=verdeSuave,colframe=colorPos,title={Resultado: #1},breakable}
+\newtcolorbox{cajacuidado}[1]{colback=rojoSuave,colframe=colorDisp,title={Cuidado: #1},breakable}
+\newtcblisting{cajacodigo}[1]{
+  listing only,listing engine=listings,breakable,
+  colback=azulClaro,colframe=azulInstitucional,
+  colbacktitle=azulInstitucional,coltitle=white,
+  fonttitle=\bfseries,title={Código en #1},
+  listing options={basicstyle=\ttfamily\small,breaklines=true,
+    columns=fullflexible,keepspaces=true,showstringspaces=false}
+}
+\newtcblisting{cajasalida}{
+  listing only,listing engine=listings,breakable,
+  colback=verdeSuave,colframe=colorPos,
+  colbacktitle=colorPos,coltitle=white,
+  fonttitle=\bfseries,title={Salida de consola},
+  listing options={basicstyle=\ttfamily\small,breaklines=true,
+    columns=fullflexible,keepspaces=true,showstringspaces=false}
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\tema}[1]{\section{#1}}
+\newcommand{\vinculosEjercicios}[2]{%
+  \begin{cajanota}
+  Esta sección se acompaña con los módulos \texttt{#1} y \texttt{#2}.
+  \end{cajanota}
+}
+\newcommand{\termCentro}[1]{\textcolor{colorCentro}{\textbf{#1}}}
+\newcommand{\termDisp}[1]{\textcolor{colorDisp}{\textbf{#1}}}
+\newcommand{\termPos}[1]{\textcolor{colorPos}{\textbf{#1}}}
+\newcommand{\termFreq}[1]{\textcolor{colorFreq}{\textbf{#1}}}
+\newcommand{\termCaja}[1]{\textcolor{colorCaja}{\textbf{#1}}}
+\newcommand{\nota}[1]{\begin{cajanota}#1\end{cajanota}}
+\newcommand{\cajainstruccion}[2]{%
+  \begin{tcolorbox}[colback=grisClaro,colframe=#1,title=Instrucción]
+  #2
+  \end{tcolorbox}
+}
+\newcommand{\espaciocalculos}{%
+  \par\medskip
+  \begin{tcolorbox}[colback=white,colframe=black!35,title=Espacio para cálculos,height=4cm]
+  \end{tcolorbox}
+}
+\newcommand{\espaciografica}[1]{%
+  \par\medskip
+  \begin{tcolorbox}[colback=white,colframe=black!35,title={#1},height=5cm]
+  \end{tcolorbox}
+}
+
+\title{Estadística I y II\\\large División de Ciencias Sociales y Humanidades}
+\author{Alejandro Cruz López \\  Servicio Social}
+\date{\today}
+
+% Ajustes editoriales del libro integrado
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\emergencystretch=2em
+\widowpenalty=10000
+\clubpenalty=10000
+\hypersetup{pdftitle={Estadística I y II: investigación social},pdfauthor={Servicio Social}}
+
+\AtBeginDocument{\spanishlcroman}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3em}}
+\makeatother
+
+\usepackage{needspace}
+\BeforeBeginEnvironment{ejercicio}{\Needspace{7\baselineskip}}
+\raggedbottom
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{2.3em}{}{}
+\makeatother

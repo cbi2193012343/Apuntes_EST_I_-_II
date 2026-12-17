@@ -1,0 +1,330 @@
+\section{Fundamentos antes de programar}
+En R se puede escribir una instrucción en la consola o guardar varias en un archivo \texttt{.R} para repetir el análisis. R distingue mayúsculas de minúsculas: \texttt{zona} y \texttt{Zona} son nombres diferentes. En el código se usa el punto decimal. Los siguientes ejemplos breves emplean registros didácticos de servicios comunitarios; cada bloque define todo lo que necesita.
+
+\subsection*{Variables, operaciones y salida}
+La flecha \texttt{<-} asigna un valor a una variable. Las operaciones básicas son suma, resta, multiplicación, división y potencia: \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/} y \texttt{\textasciicircum}. Los paréntesis fijan el orden de cálculo. Una línea que comienza con \texttt{\#} es un comentario. Los tipos habituales son \texttt{numeric}, \texttt{character} y \texttt{logical}. \texttt{cat} muestra texto y \texttt{sprintf} controla el número de decimales; \texttt{\%\%} escribe el signo de porcentaje.
+\begin{cajacodigo}{R}
+# Resumen de tres visitas a un servicio comunitario
+personas <- 24
+visitas <- 3
+sin_servicio <- 6
+por_visita <- personas / visitas
+porcentaje <- 100 * sin_servicio / personas
+cat(sprintf("por_visita=%.1f; porcentaje=%.1f%%\n",
+            por_visita, porcentaje))
+\end{cajacodigo}
+\begin{cajasalida}
+por_visita=8.0; porcentaje=25.0%
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Vectores, índices y condiciones}
+\texttt{c(...)} reúne valores del mismo tipo en un vector. Las posiciones comienzan en 1, por eso \texttt{tiempos\_min[2]} selecciona el segundo registro. Una comparación como \texttt{>=} produce valores lógicos; \texttt{sum} cuenta cuántas veces se cumple la condición porque suma los valores verdaderos. \texttt{length}, \texttt{mean}, \texttt{median} y \texttt{sd} resumen vectores.
+\begin{cajacodigo}{R}
+tiempos_min <- c(12, 14, 18, 21)
+largos <- tiempos_min >= 18
+cat(sprintf("segundo=%d; media=%.2f; largos=%d\n",
+            tiempos_min[2], mean(tiempos_min), sum(largos)))
+\end{cajacodigo}
+\begin{cajasalida}
+segundo=14; media=16.25; largos=2
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Listas y valores con nombre}
+R no tiene un objeto llamado \emph{diccionario} como Python. Un vector con nombres permite consultar códigos y una lista con nombres reúne campos de tipos distintos. El símbolo \texttt{\$} recupera un campo de la lista. Un texto va entre comillas y un valor lógico se escribe \texttt{TRUE} o \texttt{FALSE}.
+\begin{cajacodigo}{R}
+codigos <- c(si=1, no=0)
+registro <- list(zona="Norte", edad=22, apoyo=TRUE)
+cat(sprintf("codigo_si=%d; zona=%s; edad=%d\n",
+            unname(codigos["si"]), registro$zona,
+            registro$edad))
+\end{cajacodigo}
+\begin{cajasalida}
+codigo_si=1; zona=Norte; edad=22
+\end{cajasalida}
+
+\Needspace{21\baselineskip}
+\subsection*{Tablas, matrices y categorías}
+Un \texttt{data.frame} organiza personas en filas y variables en columnas. Una \texttt{matrix} guarda una tabla numérica; en \texttt{tabla[1,1]} el primer índice indica la fila y el segundo la columna. Un \texttt{factor} declara categorías y su orden mediante \texttt{levels}; \texttt{table} cuenta sus frecuencias.
+\begin{cajacodigo}{R}
+encuesta <- data.frame(zona=c("Norte","Sur"),
+                       respuesta=c("si","no"))
+tabla <- matrix(c(30,20,10,40), nrow=2, byrow=TRUE)
+nivel <- factor(c("bajo","alto"),
+                levels=c("bajo","medio","alto"))
+cat(sprintf("filas=%d; celda=%d; niveles=%s\n",
+            nrow(encuesta), tabla[1,1],
+            paste(levels(nivel), collapse=",")))
+\end{cajacodigo}
+\begin{cajasalida}
+filas=2; celda=30; niveles=bajo,medio,alto
+\end{cajasalida}
+
+\Needspace{18\baselineskip}
+\subsection*{Faltantes y funciones}
+\texttt{NA} representa un dato ausente, no el número cero. \texttt{is.na} identifica faltantes y \texttt{!} niega una condición. Se decide y documenta cuándo excluirlos. \texttt{function} permite dar nombre a un cálculo que se repetirá. Más adelante, \texttt{png} abre un archivo para una gráfica y \texttt{dev.off} lo cierra.
+\begin{cajacodigo}{R}
+horas <- c(2, NA, 4, 6)
+media_valida <- function(x) mean(x[!is.na(x)])
+cat(sprintf("faltantes=%d; media_valida=%.1f\n",
+            sum(is.na(horas)), media_valida(horas)))
+\end{cajacodigo}
+\begin{cajasalida}
+faltantes=1; media_valida=4.0
+\end{cajasalida}
+
+\section*{Ventajas y desventajas para investigación social}
+\textbf{Ventajas.} R ofrece en su instalación base funciones como \texttt{mean}, \texttt{sd}, \texttt{pnorm}, \texttt{t.test} y \texttt{chisq.test}. Los cálculos del apéndice se pueden repetir sin instalar paquetes adicionales. Un guion conserva las decisiones de análisis y permite revisar cómo se obtuvieron las cifras de una encuesta.
+
+\textbf{Desventajas.} Los cálculos sencillos que se muestran aquí no incorporan automáticamente pesos, estratos ni conglomerados de un diseño muestral; esos elementos exigen métodos y código adicionales. Las opciones de cada función, como la corrección de continuidad en \texttt{chisq.test}, deben revisarse antes de interpretar el resultado. Una función tampoco convierte una muestra voluntaria en representativa ni una asociación en un efecto causal. Al compartir resultados se revisan las versiones de los paquetes y la confidencialidad de los registros.
+
+\section{Capítulo 1. Población, muestra y proporción}
+En una encuesta didáctica, 36 de 120 residentes con respuesta válida informan que conocen un servicio comunitario. La unidad es la persona encuestada. Se calcula la proporción entre las 120 respuestas válidas, sin extenderla a toda la colonia.
+\begin{cajacodigo}{R}
+respuestas_validas <- 120
+conocen_servicio <- 36
+proporcion <- conocen_servicio / respuestas_validas
+cat(sprintf("proporcion=%.3f; porcentaje=%.1f%%\n",
+            proporcion, 100 * proporcion))
+\end{cajacodigo}
+\begin{cajasalida}
+proporcion=0.300; porcentaje=30.0%
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 2. Codificación de una escala}
+Cuatro estudiantes contestan un ítem didáctico de barreras para solicitar apoyo en una escala de 1 a 5. El ítem está formulado en sentido inverso y se recodifica con $6-x$. Las respuestas originales, sin faltantes, son 2, 4, 3 y 5.
+\begin{cajacodigo}{R}
+respuesta_original <- c(2, 4, 3, 5)
+respuesta_recodificada <- 6 - respuesta_original
+cat(sprintf("recodificadas=%s; media=%.2f\n",
+            paste(respuesta_recodificada, collapse=","),
+            mean(respuesta_recodificada)))
+\end{cajacodigo}
+\begin{cajasalida}
+recodificadas=4,2,3,1; media=2.50
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 3. Tabla de frecuencias}
+Diez personas califican la información recibida en un servicio como baja, media o alta. Son categorías ordinales y cada persona elige una sola. Las respuestas completas tienen frecuencias 2, 5 y 3 en ese orden.
+\begin{cajacodigo}{R}
+respuesta <- c("bajo", "bajo", rep("medio", 5), rep("alto", 3))
+nivel <- factor(respuesta, levels=c("bajo", "medio", "alto"))
+frecuencia <- table(nivel)
+cat(sprintf("bajo=%d; medio=%d; alto=%d\n",
+            frecuencia[1], frecuencia[2], frecuencia[3]))
+\end{cajacodigo}
+\begin{cajasalida}
+bajo=2; medio=5; alto=3
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 4. Clases de un histograma}
+Doce estudiantes registran minutos de traslado a un servicio universitario. Los intervalos son $[0,10)$, $[10,20)$ y $[20,30)$. El extremo izquierdo pertenece a la clase y el derecho a la siguiente.
+\begin{cajacodigo}{R}
+minutos <- c(4,6,7,9,10,12,14,15,17,18,21,23)
+limites <- c(0,10,20,30)
+frecuencia <- hist(minutos, breaks=limites, right=FALSE,
+                   plot=FALSE)$counts
+cat(sprintf("frecuencias=%s\n",
+            paste(frecuencia, collapse=",")))
+png("histograma_traslados.png")
+hist(minutos, breaks=limites, right=FALSE,
+     col="steelblue", xlab="Minutos de traslado",
+     ylab="Estudiantes", main="")
+invisible(dev.off())
+\end{cajacodigo}
+\begin{cajasalida}
+frecuencias=4,6,2
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-histograma-traslados.pdf}
+\caption{Los doce tiempos de traslado agrupados en clases de diez minutos. Las alturas son 4, 6 y 2 estudiantes.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 5. Media y mediana}
+Cinco hogares rurales registran ingresos mensuales didácticos de 8, 9, 10, 11 y 52 miles de pesos. Los cinco valores están verificados. Se describen estos hogares, sin inferir un ingreso poblacional.
+\begin{cajacodigo}{R}
+ingreso_miles <- c(8,9,10,11,52)
+cat(sprintf("media=%.1f; mediana=%.1f miles de pesos\n",
+            mean(ingreso_miles), median(ingreso_miles)))
+\end{cajacodigo}
+\begin{cajasalida}
+media=18.0; mediana=10.0 miles de pesos
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 6. Varianza y desviación muestrales}
+Tres personas cuidadoras de una muestra didáctica registran 2, 4 y 6 horas semanales de apoyo. Se calculan la varianza y la desviación estándar muestrales, que usan divisor $n-1$.
+\begin{cajacodigo}{R}
+horas <- c(2,4,6)
+cat(sprintf("varianza=%.1f; desviacion=%.1f horas\n",
+            var(horas), sd(horas)))
+\end{cajacodigo}
+\begin{cajasalida}
+varianza=4.0; desviacion=2.0 horas
+\end{cajasalida}
+
+\Needspace{28\baselineskip}
+\subsection*{EDA de tiempos de espera}
+Una muestra didáctica de ocho personas atendidas en un centro comunitario registra tiempos de espera de 12, 14, 14, 16, 18, 20, 22 y 44 minutos. Los ocho registros están completos y el valor de 44 minutos fue confirmado. Un análisis exploratorio de datos (EDA) ordena y resume lo observado antes de elegir un modelo. Aquí la media es 20 minutos, la mediana 17, el rango 32 y la desviación muestral aproximadamente 10.25. La media supera la mediana porque el tiempo de 44 minutos eleva el promedio; el resumen se refiere sólo a estas ocho personas.
+\begin{cajacodigo}{R}
+tiempos_min <- c(12,14,14,16,18,20,22,44)
+n <- length(tiempos_min)
+media <- mean(tiempos_min)
+mediana <- median(tiempos_min)
+rango <- max(tiempos_min) - min(tiempos_min)
+s <- sd(tiempos_min)
+cat(sprintf("n=%d; media=%.1f; mediana=%.1f\n",
+            n, media, mediana))
+cat(sprintf("rango=%.1f; s=%.2f minutos\n", rango, s))
+png("eda_espera.png")
+boxplot(tiempos_min, horizontal=TRUE, xlab="Minutos de espera")
+invisible(dev.off())
+\end{cajacodigo}
+\begin{cajasalida}
+n=8; media=20.0; mediana=17.0
+rango=32.0; s=10.25 minutos
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-eda-espera.pdf}
+\caption{Distribución de los ocho tiempos de espera. El valor de 44 minutos fue comprobado y se conserva en el análisis.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 7. Normal y Chebyshev}
+En una población didáctica, el tiempo diario de traslado tiene media 30 y desviación estándar 5 minutos. Se examina el intervalo de 20 a 40 minutos, equivalente a dos desviaciones a cada lado. Chebyshev da una cota sin suponer normalidad. La segunda cifra corresponde únicamente a un modelo normal.
+\begin{cajacodigo}{R}
+media_min <- 30
+desviacion_min <- 5
+k <- (40 - media_min) / desviacion_min
+cota <- 1 - 1 / k^2
+area_normal <- pnorm(k) - pnorm(-k)
+cat(sprintf("Chebyshev=%.4f; normal=%.4f\n",
+            cota, area_normal))
+png("normal_chebyshev.png")
+curve(dnorm(x, mean=media_min, sd=desviacion_min),
+      from=10, to=50, xlab="Minutos de traslado",
+      ylab="Densidad", main="")
+abline(v=c(20,40), lty=2, col="darkgreen")
+invisible(dev.off())
+\end{cajacodigo}
+\begin{cajasalida}
+Chebyshev=0.7500; normal=0.9545
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-normal-chebyshev.pdf}
+\caption{Intervalo de 20 a 40 minutos bajo el modelo normal: área de 95.45\%. Sin suponer normalidad, Chebyshev garantiza al menos 75\%.}
+\end{figure}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 8. Probabilidades condicionales}
+Se pregunta por orientación institucional recibida este mes. En el grupo A, 30 personas responden sí y 20 no. En B, 10 responden sí y 40 no. Una de las cien personas se selecciona al azar; cada respuesta pertenece a una sola celda.
+\begin{cajacodigo}{R}
+tabla <- matrix(c(30,20,10,40), nrow=2, byrow=TRUE)
+p_si <- sum(tabla[,1]) / sum(tabla)
+p_A_dado_si <- tabla[1,1] / sum(tabla[,1])
+p_si_dado_A <- tabla[1,1] / sum(tabla[1,])
+cat(sprintf("P(si)=%.2f; P(A|si)=%.2f; P(si|A)=%.2f\n",
+            p_si, p_A_dado_si, p_si_dado_A))
+\end{cajacodigo}
+\begin{cajasalida}
+P(si)=0.40; P(A|si)=0.75; P(si|A)=0.60
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 9. Estimación estratificada}
+Una facultad tiene 800 estudiantes en la sede A y 200 en B. Se seleccionan al azar 40 de A y 60 de B, con respuesta completa. Reportan una barrera de acceso a apoyos 20 y 12, respectivamente. La estimación poblacional pondera por el tamaño de cada sede.
+\begin{cajacodigo}{R}
+tamano_sede <- c(800,200)
+muestra_sede <- c(40,60)
+reportan_barrera <- c(20,12)
+p_sede <- reportan_barrera / muestra_sede
+p_ponderada <- sum(tamano_sede / sum(tamano_sede) * p_sede)
+p_bruta <- sum(reportan_barrera) / sum(muestra_sede)
+cat(sprintf("ponderada=%.2f; bruta=%.2f\n",
+            p_ponderada, p_bruta))
+\end{cajacodigo}
+\begin{cajasalida}
+ponderada=0.44; bruta=0.32
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 10. Intervalo para una proporción}
+En una muestra aleatoria simple didáctica de 200 personas adultas independientes, 80 reportan acceso a un servicio durante el último año. Se calcula el intervalo normal aproximado de 95\% para la proporción poblacional. Hay 80 respuestas afirmativas y 120 negativas, suficientes para esta aproximación numérica.
+\begin{cajacodigo}{R}
+n <- 200
+si <- 80
+p <- si / n
+z <- qnorm(0.975)
+margen <- z * sqrt(p * (1-p) / n)
+cat(sprintf("proporcion=%.2f; IC95=[%.4f, %.4f]\n",
+            p, p-margen, p+margen))
+\end{cajacodigo}
+\begin{cajasalida}
+proporcion=0.40; IC95=[0.3321, 0.4679]
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 11. Contraste de una media}
+Una muestra aleatoria didáctica de 64 estudiantes tiene media de 32 horas semanales de estudio. Se contrasta la referencia de 30 horas y se supone conocida una desviación poblacional de 8 horas. El contraste bilateral usa la aproximación normal y observaciones independientes.
+\begin{cajacodigo}{R}
+n <- 64
+media_horas <- 32
+referencia <- 30
+sigma <- 8
+z <- (media_horas-referencia) / (sigma/sqrt(n))
+p_bilateral <- 2 * pnorm(-abs(z))
+cat(sprintf("z=%.3f; p=%.4f\n", z, p_bilateral))
+\end{cajacodigo}
+\begin{cajasalida}
+z=2.000; p=0.0455
+\end{cajasalida}
+
+\Needspace{20\baselineskip}
+\section{Capítulo 12. Medias de grupos independientes}
+Dos muestras didácticas independientes de cinco hogares registran horas mensuales de atención en un servicio. A tiene 4, 5, 6, 7 y 8 horas; B tiene 7, 8, 9, 10 y 11. La prueba de Welch compara medias sin suponer varianzas iguales. Los grupos no se asignaron al azar, por lo que la diferencia no demuestra un efecto causal.
+\begin{cajacodigo}{R}
+horas_A <- c(4,5,6,7,8)
+horas_B <- c(7,8,9,10,11)
+prueba <- t.test(horas_A, horas_B, var.equal=FALSE)
+cat(sprintf("mediaA=%.1f; mediaB=%.1f\n",
+            mean(horas_A), mean(horas_B)))
+cat(sprintf("t=%.3f; p=%.4f\n",
+            unname(prueba$statistic), prueba$p.value))
+\end{cajacodigo}
+\begin{cajasalida}
+mediaA=6.0; mediaB=9.0
+t=-3.000; p=0.0171
+\end{cajasalida}
+
+\Needspace{45\baselineskip}
+\section{Capítulo 13. Asociación entre categorías}
+Una encuesta didáctica compara dos zonas independientes. En A, 30 personas recibieron orientación institucional y 10 no; en B, 20 la recibieron y 40 no. La prueba chi cuadrada examina independencia entre zona y respuesta. Todas las frecuencias esperadas superan cinco. Se desactiva la corrección de continuidad para reproducir el estadístico de Pearson del capítulo.
+\begin{cajacodigo}{R}
+tabla <- matrix(c(30,10,20,40), nrow=2, byrow=TRUE)
+prueba <- chisq.test(tabla, correct=FALSE)
+cat(sprintf("chi2=%.3f; p=%.5f\n",
+            unname(prueba$statistic), prueba$p.value))
+png("orientacion_zonas.png")
+barplot(100*t(prop.table(tabla, 1)), beside=TRUE,
+        names.arg=c("A","B"), col=c("steelblue","seagreen"),
+        ylab="Porcentaje dentro de cada zona")
+legend("topright", legend=c("Si","No"),
+       fill=c("steelblue","seagreen"), bty="n")
+invisible(dev.off())
+\end{cajacodigo}
+\begin{cajasalida}
+chi2=16.667; p=0.00004
+\end{cajasalida}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{Ilustraciones/apendice-orientacion-zonas.pdf}
+\caption{Porcentaje que recibió orientación institucional dentro de cada zona. La comparación es descriptiva y no establece causalidad.}
+\end{figure}
